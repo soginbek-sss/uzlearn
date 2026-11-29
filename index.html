@@ -3333,13 +3333,8 @@ body.kunduzgi-rejim .dict-badge.yaqin-soz {
 }
 
 /* ==========================================================================
-   UZLEARN DESIGN SYSTEM v3 — UNIFIED COMPONENT & LAYOUT ARCHITECTURE
-   --------------------------------------------------------------------------
-   1. Base & Accessibility   2. Minimal Navbar        3. Settings Popover
-   4. Desktop Sidebar Shell  5. Segmented Tabs        6. Page Headers
-   7. Cards & Surfaces       8. Buttons               9. Forms
-   10. Badges & Progress     11. Module Polish        12. Overlays & Modals
-   13. Responsive Breakpoints (1100 / 768 / 400)      14. Reduced Motion
+   UZLEARN DESIGN SYSTEM v3/v4 CONSOLIDATED SEMANTIC & COMPONENT BASE
+   (Duplicates superseded by v4 App Shell below have been pruned cleanly)
    ========================================================================== */
 
 /* ---------- 1. BASE, TYPOGRAPHY & ACCESSIBILITY ---------- */
@@ -3367,7 +3362,7 @@ button:focus:not(:focus-visible) { outline: none; }
   position: fixed;
   top: -100px;
   left: 16px;
-  z-index: 9999;
+  z-index: 999;
   padding: 10px 16px;
   border-radius: var(--radius-md);
   background: var(--primary);
@@ -3380,73 +3375,7 @@ button:focus:not(:focus-visible) { outline: none; }
 }
 .skip-link:focus { top: 12px; }
 
-/* ---------- 2. MINIMAL TOP NAVBAR ---------- */
-.nav {
-  height: var(--nav-h);
-  padding: 0 24px;
-  gap: 16px;
-  background: var(--surface);
-  background: color-mix(in srgb, var(--surface) 90%, transparent);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-  backdrop-filter: saturate(180%) blur(14px);
-  border-bottom: 1px solid var(--border);
-}
-.nav-brand { border-radius: var(--radius-md); padding: 2px 4px; margin: -2px -4px; }
-.nav-logo-svg { width: 34px; height: 34px; border-radius: var(--radius-md); background: var(--primary-soft); }
-.nav-nomi { font-family: var(--font-sans); font-size: 17px; font-weight: 700; letter-spacing: -0.03em; }
-.nav-tagline { font-size: 11.5px; font-weight: 500; color: var(--text-muted); }
-body:not(.kunduzgi-rejim) .nav-level-pill,
-body.kunduzgi-rejim .nav-level-pill {
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: 999px;
-  background: var(--primary-soft);
-  border: 1px solid transparent;
-  color: var(--primary-text);
-  font-size: 13px;
-  font-weight: 600;
-  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
-}
-body .nav-level-pill:hover { border-color: var(--primary); background: var(--primary-soft); }
-.nav-focus-pill {
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: 999px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
-}
-.nav-focus-pill:hover { background: var(--card-alt); border-color: var(--border-strong); }
-.nav-goal-pill, body.kunduzgi-rejim .nav-goal-pill { color: var(--success-text); background: var(--success-soft); border-color: transparent; }
-.nav-streak-badge, body.kunduzgi-rejim .nav-streak-badge { color: var(--warning-text); }
-.nav-xp-badge, body.kunduzgi-rejim .nav-xp-badge { color: var(--primary-text); }
-.nav-icon-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-}
-.nav-icon-btn:hover, .nav-icon-btn.faol, .nav-icon-btn.faol-param {
-  background: var(--card-alt);
-  color: var(--text);
-  border-color: var(--border-strong);
-}
-
-/* ---------- 3. SETTINGS POPOVER ---------- */
-.sozlamalar-backdrop { background: var(--overlay); padding: calc(var(--nav-h) + 8px) 20px 20px; }
-.sozlamalar-popover {
-  max-width: 380px;
-  max-height: calc(100vh - var(--nav-h) - 28px);
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-lg);
-  padding: 16px;
-  gap: 8px;
-}
+/* ---------- 2. SETTINGS POPOVER & CONTROLS ---------- */
 .sozlamalar-header { padding: 2px 2px 12px; }
 .sozlamalar-yop-btn { width: 38px; height: 38px; border-radius: var(--radius-md); background: transparent; }
 .sozlamalar-yop-btn:hover { background: var(--card-alt); color: var(--text); }
@@ -3458,65 +3387,7 @@ body .nav-level-pill:hover { border-color: var(--primary); background: var(--pri
 .param-audio-pill, body.kunduzgi-rejim .param-audio-pill { color: var(--success-text); border-color: transparent; }
 .pwa-install-btn { min-height: var(--touch); border-radius: var(--radius-md); }
 
-/* ---------- 4. SIDEBAR ITEM TYPOGRAPHY & ACCENTS ---------- */
-.asosiy-joy { max-width: 1440px; min-height: calc(100vh - var(--nav-h)); }
-.yon-sarlavha { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); padding: 4px 12px 8px; }
-.modul-tugma {
-  min-height: var(--touch);
-  padding: 9px 12px;
-  gap: 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid transparent;
-  color: var(--text-secondary);
-  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-.modul-tugma:hover { background: var(--card-alt); color: var(--text); }
-.modul-tugma.faol { background: var(--primary-soft); border-color: transparent; color: var(--primary-text); }
-.modul-tugma.faol .modul-icon { color: var(--primary-text); }
-.modul-icon { width: 20px; height: 20px; }
-.modul-nomi { font-size: 14px; font-weight: 600; }
-.modul-tavsif { font-size: 11.5px; font-weight: 500; color: var(--text-muted); }
-.modul-tugma.faol .modul-tavsif { color: var(--text-secondary); }
-.yon-desktop-only { margin-top: 12px; padding-top: 12px; gap: 2px; border-top: 1px solid var(--border); }
-.xp-belgi, body.kunduzgi-rejim .xp-belgi { color: var(--warning-text); background: var(--warning-soft); border-color: transparent; }
-.yon-promo-card { margin-top: 12px; padding: 14px; border-radius: var(--radius-lg); background: var(--card-alt); border: 1px solid var(--border); }
-.yon-promo-card:hover { border-color: var(--border-strong); }
-
-/* ---------- 5. SEGMENTED INNER TABS ---------- */
-.ichki-tab, .alt-tablar {
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  width: max-content;
-  max-width: 100%;
-  gap: 4px;
-  padding: 4px;
-  margin-bottom: 24px;
-  border-radius: 12px;
-  background: var(--card-alt);
-  border: 1px solid var(--border);
-  box-shadow: none;
-  scrollbar-width: none;
-}
-.ichki-tab::-webkit-scrollbar, .alt-tablar::-webkit-scrollbar { display: none; }
-.ichki-tab button {
-  flex: 0 0 auto;
-  min-height: 38px;
-  padding: 0 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 13.5px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.ichki-tab button:hover { color: var(--text); background: transparent; }
-.ichki-tab button.faol { background: var(--card); color: var(--text); border-color: var(--border); box-shadow: var(--shadow-xs); }
-
-/* ---------- 6. PAGE HEADERS ---------- */
-.sahifa-sarlavha { margin-bottom: 24px; }
-.ed-header { padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
+/* ---------- 3. PAGE HEADERS & SURFACES ---------- */
 .ed-header-top { margin-bottom: 8px; }
 .ed-kicker, body.kunduzgi-rejim .ed-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--primary-text); }
 .ed-title, .sahifa-sarlavha h2, .lex-header-row h2, .today-focus-h1 {
@@ -3531,87 +3402,25 @@ body .nav-level-pill:hover { border-color: var(--primary); background: var(--pri
 .ed-section-label { font-family: var(--font-sans); font-weight: 600; }
 .lex-meta-count { color: var(--text-muted); font-weight: 500; }
 
-/* ---------- 7. CARDS & SURFACES ---------- */
-.test-karta, .uz-v2-card, .oy-karta, .sozlik-karta:not(.organgan-karta), .today-focus-card,
-.kunlik-qadam-karta, .spk-karta, .roadmap-card, .trap-item-card, .studio-drawer, .grammatika-element,
-.ielts-karta, .spk-status-bar, .oy-hero, .kunlik-hero, .loop-header-card, .gram-hero, .list-player-card,
-.starter-card, .linear-hero-card, .gram-filtr-panel, .essay-para-card, .fc-card-shell, .tq-kart {
-  background: var(--card);
-  border-color: var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xs);
-}
 .test-karta, .uz-v2-card, .loop-header-card, .gram-hero, .list-player-card, .spk-karta, .oy-hero, .kunlik-hero { padding: 24px; }
-.test-karta { max-width: 720px; }
-.today-focus-card { padding: 24px; margin-bottom: 16px; }
 .uz-v2-subcard, .collocation-box, .manba-eslatma, .kichik-banner, .test-teg { background: var(--card-alt); border-color: var(--border); }
-.oy-karta:hover, .sozlik-karta:hover, .kunlik-qadam-karta:hover { transform: none; border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
 .streak-victory-card { border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-md); }
 .trap-daily-card { border-radius: var(--radius-lg); box-shadow: var(--shadow-xs); }
 .hw-modal-card { border-radius: var(--radius-xl); border-color: var(--border); box-shadow: var(--shadow-lg); }
 
-/* ---------- 8. BUTTONS ---------- */
+/* ---------- 4. BUTTON SIZING & INTERACTIVE STATES ---------- */
 .test-keyingi, .oy-btn, .today-cta-btn, .uz-v2-btn-primary, .spk-mik-katta, .list-play-btn, .yuborish-tugma {
   min-height: var(--touch);
-  border-radius: var(--radius-md);
-  font-family: var(--font-sans);
-  font-weight: 600;
   font-size: 14px;
   letter-spacing: -0.005em;
-  box-shadow: var(--shadow-xs);
-  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
-}
-.test-keyingi, .oy-btn, .today-cta-btn, .uz-v2-btn-primary { background: var(--primary); border: 1px solid var(--primary); color: #FFFFFF; }
-.test-keyingi:hover:not(:disabled), .oy-btn:hover, .today-cta-btn:hover, .uz-v2-btn-primary:hover:not(:disabled) {
-  background: var(--primary-hover);
-  border-color: var(--primary-hover);
-  color: #FFFFFF;
-  transform: none;
 }
 .today-cta-btn { font-size: 15px; min-height: 48px; }
-.spk-mik-katta:hover { transform: none; }
-.test-keyingi:active:not(:disabled), .today-cta-btn:active { transform: translateY(1px); }
-
-.daraja-tugma, .reset-tugma, .uz-v2-btn, .gram-turkum-btn, .test-mode-btn, .k-tugma, .list-retry-btn, .essay-chip {
-  font-family: var(--font-sans);
-  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-.daraja-tugma, .reset-tugma, .uz-v2-btn {
-  min-height: var(--touch);
-  padding: 8px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--text);
-  font-size: 13.5px;
-  font-weight: 600;
-}
-.reset-tugma { color: var(--text-secondary); }
-.daraja-tugma:hover:not(.qulflangan), .uz-v2-btn:hover:not(:disabled) { background: var(--card-alt); border-color: var(--border-strong); transform: none; }
-.reset-tugma:hover { background: var(--card-alt); border-color: var(--border-strong); color: var(--text); }
-.daraja-tugma.tanlangan, .daraja-tugma.faol { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
-.uz-v2-btn.uz-v2-btn-primary { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
-.uz-v2-btn.uz-v2-btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); color: #FFFFFF; }
+.daraja-tugma, .reset-tugma, .uz-v2-btn { min-height: var(--touch); padding: 8px 16px; font-size: 13.5px; }
 .uz-v2-btn.uz-v2-btn-success { background: var(--success); border-color: var(--success); color: #FFFFFF; }
 .uz-v2-btn.uz-v2-btn-success:hover:not(:disabled) { background: var(--success); filter: brightness(1.06); color: #FFFFFF; }
 .uz-v2-btn.uz-v2-btn-warning { background: var(--warning-soft); border-color: var(--warning); color: var(--warning-text); }
-.uz-v2-pill { min-height: var(--touch); background: var(--card); border-color: var(--border); color: var(--text-secondary); }
-.uz-v2-pill:hover { border-color: var(--border-strong); color: var(--text); }
-.uz-v2-pill.faol { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
-
-.test-variant {
-  min-height: 48px;
-  padding: 12px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 500;
-}
-.test-variant:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); transform: none; }
-.test-variant.togri { border-color: var(--success); background: var(--success-soft); color: var(--text); }
-.test-variant.xato, .test-variant.noto-gri { border-color: var(--danger); background: var(--danger-soft); color: var(--text); }
+.uz-v2-pill { min-height: var(--touch); }
+.test-variant { min-height: 48px; background: var(--card); color: var(--text); font-size: 15px; }
 .test-variant.tanlangan-katak { border-color: var(--warning); background: var(--warning-soft); }
 .test-mode-btn { min-height: 56px; border-radius: var(--radius-lg); background: var(--card); border-color: var(--border); }
 .test-mode-btn:hover { background: var(--card-alt); }
@@ -3621,7 +3430,7 @@ body .nav-level-pill:hover { border-color: var(--primary); background: var(--pri
 .javob-joy { border-color: var(--border-strong); background: var(--card-alt); border-radius: var(--radius-lg); }
 .trap-choice-btn { border-radius: var(--radius-lg); background: var(--card); border-color: var(--border-strong); }
 
-/* ---------- 9. FORMS ---------- */
+/* ---------- 5. FORMS ---------- */
 .uz-v2-input, .uz-v2-select, .uz-v2-textarea, .gram-select, .gram-qidiruv, .lex-search-inp,
 .sozlik-search-inp, .list-input, .essay-textarea, .matn-kiritish, .spk-builder-inp, .list-dict-inp,
 body.kunduzgi-rejim input[type="text"], body.kunduzgi-rejim input[type="email"], body.kunduzgi-rejim textarea {
@@ -3643,7 +3452,7 @@ body.kunduzgi-rejim input[type="text"], body.kunduzgi-rejim input[type="email"],
 }
 input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1; }
 
-/* ---------- 10. CHIPS, BADGES & PROGRESS ---------- */
+/* ---------- 6. CHIPS, BADGES & PROGRESS ---------- */
 .belgi { border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 600; background: var(--card-alt); border-color: var(--border); color: var(--text-secondary); }
 .tq-chip, .today-cefr-chip, body.kunduzgi-rejim .today-cefr-chip {
   border-radius: 999px;
@@ -3658,7 +3467,6 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1
 .oy-teg { background: var(--card-alt); border-color: var(--border); color: var(--text-secondary); font-weight: 500; }
 .oy-teg-xp { background: var(--success-soft); border-color: transparent; color: var(--success-text); }
 .oy-teg-tavsiya { background: var(--primary-soft); border-color: transparent; color: var(--primary-text); }
-.oy-ikon { background: var(--card-alt); border-color: var(--border); border-radius: 12px; }
 .test-fikr { border-radius: var(--radius-md); }
 .test-fikr.yaxshi { background: var(--success-soft); border-color: var(--success); color: var(--success-text); }
 .test-fikr.yomon { background: var(--danger-soft); border-color: var(--danger); color: var(--danger-text); }
@@ -3675,28 +3483,24 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1
 .trap-good { color: var(--success-text); }
 .trap-bad { color: var(--danger-text); }
 
-/* ---------- 11. MODULE-SPECIFIC REFINEMENTS ---------- */
+/* ---------- 7. MODULE SEMANTIC REFINEMENTS & MODALS ---------- */
 .focus-path-4 { gap: 10px; margin-bottom: 20px; }
-.focus-step { min-height: 88px; padding: 14px; border-radius: var(--radius-lg); background: var(--card); border-color: var(--border); }
+.focus-step { min-height: 88px; background: var(--card); border-color: var(--border); }
 .focus-step:hover { background: var(--card); border-color: var(--border-strong); }
-.focus-step.hozirgi { border-color: var(--primary); background: var(--primary-soft); }
 .focus-step.bajarildi { border-color: var(--success); }
 .focus-step.hozirgi .focus-step-tag, body.kunduzgi-rejim .focus-step.hozirgi .focus-step-tag { color: var(--primary-text); }
 .focus-step.bajarildi .focus-step-tag { color: var(--success-text); }
 .studio-drawers { gap: 10px; margin-top: 20px; }
 .studio-drawer summary { min-height: 52px; padding: 14px 16px; font-weight: 600; }
 .studio-drawer-body { padding: 14px 16px 16px; }
-.lex-sticky-bar { top: var(--nav-h); background: var(--bg); }
 .lex-pill { min-height: 36px; border-radius: 999px; }
-.lex-pill.faol { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
-.lex-uz, body.kunduzgi-rejim .lex-uz { color: var(--accent-text); }
-.sozlik-karta .uzbekcha { color: var(--accent-text); }
+.lex-uz, body.kunduzgi-rejim .lex-uz, .sozlik-karta .uzbekcha { color: var(--accent-text); }
 .sozlik-karta .daraja-belgi { color: #FFFFFF; background: var(--primary); border-radius: 6px; }
-.sozlik-eshit, .sozlik-mik, .lex-act-btn, .misol-ovoz-btn { border-radius: var(--radius-md); }
-.grammatika-element { overflow: hidden; margin-bottom: 10px; }
+.sozlik-eshit, .sozlik-mik, .misol-ovoz-btn { border-radius: var(--radius-md); }
+.grammatika-element { overflow: hidden; }
 .grammatika-bosh { min-height: 56px; }
 .unit-raqam { font-variant-numeric: tabular-nums; }
-.cheksiz-banner { background: var(--card); border-color: var(--border); border-left-color: var(--primary); border-radius: var(--radius-lg); box-shadow: var(--shadow-xs); }
+.cheksiz-banner { border-left: 4px solid var(--primary); }
 .conv-turn.spk-1 .conv-turn-speaker, body.kunduzgi-rejim .conv-turn.spk-1 .conv-turn-speaker { color: var(--success-text); }
 .conv-turn.spk-2 .conv-turn-speaker, body.kunduzgi-rejim .conv-turn.spk-2 .conv-turn-speaker { color: var(--violet-text); }
 .ed-prose, .ed-reader { color: var(--text); }
@@ -3705,74 +3509,41 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1
 .oy-nom { font-family: var(--font-sans); font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
 .oy-karta-quyi { border-top-color: var(--border); }
 .spk-soz-token { font-family: var(--font-sans); border-radius: var(--radius-md); }
-.spk-soz-token:hover { transform: none; }
 .spk-timer-pill, body.kunduzgi-rejim .spk-timer-pill { color: var(--primary-text); }
 .cefr-skill-tile { background: var(--card-alt); border-color: var(--border); border-radius: var(--radius-md); }
 .cefr-skill-tile .val { font-family: var(--font-sans); letter-spacing: -0.02em; }
 
-/* ---------- 12. OVERLAYS & MODALS ---------- */
-.hw-modal-backdrop, .onb-qat, .spk-modal-fon, .daraja-ochildi-modal { background: var(--overlay); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.hw-modal-backdrop, .onb-qat, .spk-modal-fon, .daraja-ochildi-modal {
+  background: var(--overlay);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  z-index: 500;
+}
 .onb-kart, .spk-modal-karta, .daraja-ochildi-karta { border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); }
-.onb-kart { border-color: var(--border); }
 
-/* ---------- 13. MOBILE COMPONENT SPACING (SHELL RULES IN v4 BELOW) ---------- */
+/* Mobile component spacing & 48px touch targets */
 @media (max-width: 768px) {
   .nav-tagline, .nav-streak-badge, .nav-xp-badge, .nav-progress-btn, .nav-lvl-desc, .nav-goal-long { display: none; }
   .nav-goal-short { display: inline; }
-  body:not(.kunduzgi-rejim) .nav-level-pill, body.kunduzgi-rejim .nav-level-pill, .nav-focus-pill {
-    min-height: 44px;
-    height: 44px;
-    padding: 0 10px;
-    font-size: 12.5px;
-    gap: 4px;
-  }
-  .nav-icon-btn { width: var(--touch); height: var(--touch); border-radius: var(--radius-md); }
   .sozlamalar-backdrop { padding: calc(var(--nav-h) + 8px) 10px 16px; }
   .sozlamalar-popover { max-width: 100%; max-height: calc(100vh - var(--nav-h) - 100px); }
-  .ichki-tab, .alt-tablar { width: 100%; margin-bottom: 16px; }
-  .ichki-tab button { flex: 0 0 auto; font-size: 13px; padding: 0 12px; white-space: nowrap; min-height: 48px; }
-  .ed-header { padding-bottom: 16px; margin-bottom: 16px; }
+  .ichki-tab, .alt-tablar { width: 100%; margin-bottom: 14px; }
+  .ichki-tab button { flex: 0 0 auto; font-size: 13px; padding: 0 12px; white-space: nowrap; min-height: 44px; }
   .test-karta, .uz-v2-card, .loop-header-card, .gram-hero, .list-player-card, .spk-karta, .oy-hero,
   .kunlik-hero, .today-focus-card, .starter-card, .linear-hero-card { padding: 18px 16px; }
   .focus-path-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .focus-step { min-height: 80px; padding: 12px; }
-  .lex-sticky-bar { top: var(--nav-h); }
   input[type="text"], input[type="email"], input[type="search"], input[type="number"], textarea, select { font-size: 16px; }
   .trap-daily-card .sozlik-eshit, .trap-item-card .sozlik-eshit { min-width: 48px; min-height: 48px; width: 48px; height: 48px; }
 }
-@media (max-width: 400px) {
-  .nav { padding: 0 8px; gap: 4px; }
-  .nav-nomi { font-size: 15px; }
-  body:not(.kunduzgi-rejim) .nav-level-pill, body.kunduzgi-rejim .nav-level-pill, .nav-focus-pill { padding: 0 8px; font-size: 12px; }
-}
 
-/* Guaranteed 48px accessible touch targets & Light Mode contrast for v2 controls */
-.uz-v2-btn, .uz-v2-btn-sm, .uz-v2-pill, .backup-box button, .backup-box .uz-v2-textarea {
-  min-height: 48px;
-}
-body.kunduzgi-rejim .backup-box {
-  background: var(--card-alt);
-  border-color: var(--border-strong);
-}
-body.kunduzgi-rejim .trap-choice-btn {
-  background: var(--surface);
-  border-color: var(--border-strong);
-  color: var(--text);
-}
-body.kunduzgi-rejim .trap-choice-btn:hover:not(:disabled) {
-  background: var(--primary-soft);
-  border-color: var(--primary);
-}
-body.kunduzgi-rejim .trap-choice-btn.togri {
-  background: var(--success-soft);
-  border-color: var(--success);
-  color: var(--success-text);
-}
-body.kunduzgi-rejim .trap-choice-btn.noto-gri {
-  background: var(--danger-soft);
-  border-color: var(--danger);
-  color: var(--danger-text);
-}
+/* Guaranteed 48px accessible touch targets & Light Mode contrast */
+.uz-v2-btn, .uz-v2-btn-sm, .uz-v2-pill, .backup-box button, .backup-box .uz-v2-textarea { min-height: 48px; }
+body.kunduzgi-rejim .backup-box { background: var(--card-alt); border-color: var(--border-strong); }
+body.kunduzgi-rejim .trap-choice-btn { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+body.kunduzgi-rejim .trap-choice-btn:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); }
+body.kunduzgi-rejim .trap-choice-btn.togri { background: var(--success-soft); border-color: var(--success); color: var(--success-text); }
+body.kunduzgi-rejim .trap-choice-btn.noto-gri { background: var(--danger-soft); border-color: var(--danger); color: var(--danger-text); }
 
 /* ==========================================================================
    UZLEARN DESIGN SYSTEM v4 — APP SHELL & BENTO ARCHITECTURE
@@ -4806,7 +4577,7 @@ body:not(.kunduzgi-rejim) .home-streak-title strong { color: #FB923C; }
 
 .home-quick-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 13px;
 }
 .home-quick-card {
@@ -5102,22 +4873,30 @@ body:not(.kunduzgi-rejim) .home-quote-text { color: #EFF6FF; }
 .home-premium-btn:hover { transform: translateY(-1px); background: #FEF3C7; }
 
 /* ---------- 5. UNIFIED MODULE-WIDE DESIGN SYSTEM POLISH ---------- */
-/* Segmented Inner Tabs */
+/* Segmented Inner Tabs — zero clipping on desktop, smooth scroll on mobile */
 .ichki-tab, .alt-tablar {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
   background: var(--card-alt) !important;
   border: 1px solid var(--border) !important;
   border-radius: 14px !important;
   padding: 5px !important;
   gap: 4px !important;
-  margin-bottom: 20px !important;
+  margin-bottom: 18px !important;
 }
 .ichki-tab button {
+  flex: 0 0 auto;
   min-height: 38px !important;
-  padding: 0 15px !important;
+  padding: 0 14px !important;
   border-radius: 10px !important;
+  border: 1px solid transparent;
+  background: transparent;
   font-size: 13.5px !important;
   font-weight: 600 !important;
   color: var(--text-secondary) !important;
+  white-space: nowrap;
   transition: background var(--dur-fast), color var(--dur-fast), box-shadow var(--dur-fast);
 }
 .ichki-tab button:hover { color: var(--text) !important; }
@@ -5337,23 +5116,29 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
 
 /* ---------- 6. RESPONSIVE BREAKPOINTS (DESKTOP · TABLET · MOBILE) ---------- */
 @media (max-width: 1280px) {
-  .home-quick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-quick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home-bottom-grid { grid-template-columns: minmax(0, 1.45fr) minmax(190px, 0.85fr) minmax(230px, 1.1fr); }
 }
 
 @media (max-width: 1080px) {
   .yon-panel {
-    transform: translateX(-104%);
-    box-shadow: 16px 0 44px rgba(2, 6, 23, 0.45);
-    width: 264px !important;
+    transform: translateX(-108%);
+    visibility: hidden;
+    box-shadow: none !important;
+    width: 268px !important;
+    transition: transform 240ms var(--ease-ui), visibility 240ms ease;
   }
-  .yon-panel.mobile-ochiq { transform: translateX(0); }
+  .yon-panel.mobile-ochiq {
+    transform: translateX(0);
+    visibility: visible;
+    box-shadow: 16px 0 44px rgba(2, 6, 23, 0.45) !important;
+  }
   .yon-close-mobile { display: inline-flex; }
   .app-main-col { margin-left: 0 !important; }
   .mobile-menu-btn { display: inline-flex; }
   .mobile-brand-mini { display: inline-flex; }
   .nav { padding: 0 18px !important; }
-  .kontent { padding: 14px 18px 80px !important; }
+  .kontent { padding: 14px 18px 88px !important; }
   .home-top-grid { grid-template-columns: 1fr; }
   .home-quick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home-extra-tray { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -6171,6 +5956,156 @@ body:not(.kunduzgi-rejim) .oy-karta .oy-ikon { background: var(--primary-soft) !
   .wk-day-pip { padding: 7px 2px; font-size: 10px; }
 }
 
+/* ---------- 16. v4.2 PLATFORM POLISH, SIDEBAR GROUPS, COACH CARD & ACTIVE RECALL ---------- */
+.yon-sec-lbl {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.56);
+  padding: 7px 12px 2px;
+  user-select: none;
+}
+.yon-sec-lbl:first-child { padding-top: 0; }
+.yon-panel .modul-tugma { min-height: 34px; padding: 5px 11px; }
+.oy-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+@media (max-width: 720px) { .oy-grid-4 { grid-template-columns: 1fr !important; } }
+
+/* Smart Coach Card replacing legacy paywall card on Bosh sahifa */
+.home-coach-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(145deg, #0F1D3A 0%, #172B52 60%, #1D3E78 100%);
+  border: 1px solid rgba(96, 165, 250, 0.24);
+  color: #F8FAFC;
+  box-shadow: var(--shadow-card);
+}
+.home-coach-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.24);
+  border: 1px solid rgba(147, 197, 253, 0.30);
+  color: #BFDBFE;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.home-coach-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 6px 0 4px;
+  line-height: 1.25;
+}
+.home-coach-card p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #CBD5E1;
+  margin: 0;
+}
+.home-coach-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: none;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-ui), background var(--dur-fast);
+}
+.home-coach-btn:hover { transform: translateY(-1px); background: #EFF6FF; }
+
+/* Active Recall Typing Exercise */
+.ar-type-card {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 26px 24px;
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+.ar-uz-prompt {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3.2vw, 30px);
+  font-weight: 800;
+  color: var(--text);
+  margin: 10px 0 6px;
+}
+.ar-hint-letters {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: var(--card-alt);
+  border: 1px dashed var(--border-strong);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--primary-text);
+  margin: 8px 0 14px;
+}
+.ar-type-inp {
+  width: 100%;
+  max-width: 420px;
+  min-height: 52px;
+  padding: 12px 16px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 14px;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+.ar-type-inp:focus { outline: none; border-color: var(--primary); box-shadow: var(--focus-ring); }
+.ar-type-inp.togri { border-color: var(--success); background: var(--success-soft); }
+.ar-type-inp.xato { border-color: var(--danger); background: var(--danger-soft); }
+
+/* Mobile viewport obstruction fixes */
+@media (max-width: 768px) {
+  .lex-sticky-bar {
+    position: static !important;
+    top: auto !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: transparent !important;
+    border-bottom: none !important;
+    padding: 4px 0 10px !important;
+  }
+  .ichki-tab, .alt-tablar {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    width: 100% !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .yon-panel .modul-tugma { min-height: 44px; padding: 9px 13px; }
+  .home-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
 /* ---------- 14. REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -6211,6 +6146,7 @@ body:not(.kunduzgi-rejim) .oy-karta .oy-ikon { background: var(--primary-soft) !
     </div>
 
     <nav class="yon-nav-scroll" aria-label="Platforma bo'limlari">
+      <div class="yon-sec-lbl">Asosiy</div>
       <button type="button" class="modul-tugma faol" id="g-bosh" onclick="modulAlmashtir('bosh');mobileDrawerYop();">
         <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></span>
         <span class="modul-nomi">Bosh sahifa</span>
@@ -6219,6 +6155,8 @@ body:not(.kunduzgi-rejim) .oy-karta .oy-ikon { background: var(--primary-soft) !
         <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2.5"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg></span>
         <span class="modul-nomi">Kunlik reja</span>
       </button>
+
+      <div class="yon-sec-lbl">O'rganish</div>
       <button type="button" class="modul-tugma" id="g-sozlik" onclick="modulAlmashtir('sozlik');mobileDrawerYop();">
         <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>
         <span class="modul-nomi">Lug'at</span>
@@ -6230,7 +6168,7 @@ body:not(.kunduzgi-rejim) .oy-karta .oy-ikon { background: var(--primary-soft) !
       </button>
       <button type="button" class="modul-tugma" id="g-matnlar" onclick="modulAlmashtir('matnlar');mobileDrawerYop();">
         <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
-        <span class="modul-nomi">Matnlar</span>
+        <span class="modul-nomi">Reading &amp; Writing</span>
       </button>
       <button type="button" class="modul-tugma" id="g-listening" onclick="modulAlmashtir('listening');mobileDrawerYop();">
         <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span>
@@ -6240,26 +6178,30 @@ body:not(.kunduzgi-rejim) .oy-karta .oy-ikon { background: var(--primary-soft) !
         <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></span>
         <span class="modul-nomi">Speaking</span>
       </button>
-      <button type="button" class="modul-tugma" id="g-ielts" onclick="modulAlmashtir('ielts');mobileDrawerYop();">
-        <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></span>
-        <span class="modul-nomi">IELTS</span>
+
+      <div class="yon-sec-lbl">Amaliyot &amp; Imtihon</div>
+      <button type="button" class="modul-tugma" id="g-kartochkalar" onclick="modulAlmashtir('kartochkalar');mobileDrawerYop();">
+        <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="14" rx="2"/><path d="M6 2h12a2 2 0 0 1 2 2v12"/></svg></span>
+        <span class="modul-nomi">Kartochkalar (SRS)</span>
       </button>
-      <button type="button" class="modul-tugma" id="g-mock" onclick="modulAlmashtir('mock');mobileDrawerYop();">
-        <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12h6M9 16h4M9 8h6"/></svg></span>
-        <span class="modul-nomi">Mock Exams</span>
+      <button type="button" class="modul-tugma" id="g-oyinlar" onclick="modulAlmashtir('oyinlar');mobileDrawerYop();">
+        <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+        <span class="modul-nomi">Amaliy Mashqlar</span>
       </button>
       <button type="button" class="modul-tugma" id="g-test" onclick="modulAlmashtir('test');mobileDrawerYop();">
         <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
         <span class="modul-nomi">Testlar</span>
       </button>
-      <button type="button" class="modul-tugma" id="g-oyinlar" onclick="modulAlmashtir('oyinlar');mobileDrawerYop();">
-        <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span>
-        <span class="modul-nomi">O'yinlar</span>
+      <button type="button" class="modul-tugma" id="g-ielts" onclick="modulAlmashtir('ielts');mobileDrawerYop();">
+        <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></span>
+        <span class="modul-nomi">IELTS Hub</span>
       </button>
-      <button type="button" class="modul-tugma" id="g-kartochkalar" onclick="modulAlmashtir('kartochkalar');mobileDrawerYop();">
-        <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="14" rx="2"/><path d="M6 2h12a2 2 0 0 1 2 2v12"/></svg></span>
-        <span class="modul-nomi">Kartochkalar</span>
+      <button type="button" class="modul-tugma" id="g-mock" onclick="modulAlmashtir('mock');mobileDrawerYop();">
+        <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12h6M9 16h4M9 8h6"/></svg></span>
+        <span class="modul-nomi">Mock Exams</span>
       </button>
+
+      <div class="yon-sec-lbl">Natija</div>
       <button type="button" class="modul-tugma" id="g-taraqqiyot-desk" onclick="modulAlmashtir('taraqqiyot');mobileDrawerYop();">
         <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span>
         <span class="modul-nomi">Taraqqiyot</span>
@@ -6277,7 +6219,7 @@ body:not(.kunduzgi-rejim) .oy-karta .oy-ikon { background: var(--primary-soft) !
         <span class="yon-theme-moon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
       </button>
       <div class="yon-version-row">
-        <span class="yon-version-left"><span class="yon-heart" aria-hidden="true">♥</span><span>UzLearn v4.0</span></span>
+        <span class="yon-version-left"><span class="yon-heart" aria-hidden="true">♥</span><span>UzLearn v4.2 · Oflayn</span></span>
         <span class="yon-sr-keep" id="xpYonPanel">🔥 0 kun · ⭐ 0 XP</span>
       </div>
     </div>
@@ -6477,6 +6419,14 @@ body:not(.kunduzgi-rejim) .oy-karta .oy-ikon { background: var(--primary-soft) !
         <span>Kunlik daraja</span>
       </div>
       <span class="param-badge" id="param-daraja-val">A1 ▾</span>
+    </div>
+
+    <div class="param-qator" onclick="parametrlarYop();ustozVazifaModalOch();">
+      <div class="param-nom">
+        <span>📋</span>
+        <span>Ustozlar uchun uy vazifa</span>
+      </div>
+      <span class="param-badge">Ochish →</span>
     </div>
 
     <button type="button" id="pwa-install-btn" class="pwa-install-btn" onclick="pwaOrnatish()">📲 Ilovani o'rnatish (Offline App)</button>
@@ -7445,17 +7395,34 @@ function aralashtir(arr){
   return a;
 }
 
-/* ── BO'LIMLAR: 14 ta sidebar yo'nalishi + ichki tablar ── */
+/* ── BO'LIMLAR: Toza platforma iyerarxiyasi (takroriy tabsiz, 0 clipping) ── */
 const BOLIMLAR={
   bosh:{tugma:'g-bosh',tab:null},
   kunlik:{tugma:'g-kunlik',tab:null},
-  sozlik:{tugma:'g-sozlik',tab:[['sozlik',`📖 Lug'at (${JAMI_SOZLAR})`],['tuzoqlar',"⚠️ O'zbekcha tuzoqlar"],['phrasal_verbs',"🔗 Phrasal Verbs"],['klinika',"🩺 Xatolar Klinikasi"],['kartochkalar','🃏 Kartochkalar'],['morfologiya',"🧩 So'z yasalishi"],['sinonim',"🔁 Sinonim / Antonim"]]},
-  grammatika:{tugma:'g-grammatika',tab:[['grammatika',"📘 Grammatika (90)"],['notogri_fellar',"🔄 Noto'g'ri fe'llar"]]},
-  matnlar:{tugma:'g-matnlar',tab:[['matnlar',"📖 Reading"],['listening',"🎧 Listening"],['dictation',"✍️ Dictation (Eshitib yozish)"],['mock',"⏱️ Real Mock Exam"],['yozish',"✍️ Essay Architect"],['ielts',"🎓 IELTS Hub"]]},
-  oyinlar:{tugma:'g-oyinlar',tab:[['oyinlar',"🎮 Mini-o'yinlar & Speaking"],['test','🎯 Test va Imtihon']]},
+  sozlik:{tugma:'g-sozlik',tab:[['sozlik',`📖 Lug'at (${JAMI_SOZLAR})`],['phrasal_verbs',"🔗 Phrasal Verbs"],['tuzoqlar',"⚠️ O'zbekcha tuzoqlar"],['klinika',"🩺 Xatolar Klinikasi"],['sinonim',"🧩 So'z boyligi"]]},
+  grammatika:{tugma:'g-grammatika',tab:[['grammatika',"📘 Grammatika (90)"],['notogri_fellar',"🔄 Noto'g'ri fe'llar"],['alifbo',"🔤 Alifbo"]]},
+  matnlar:{tugma:'g-matnlar',tab:[['matnlar',"📖 Reading"],['yozish',"✍️ Writing (Task 1 & 2)"]]},
+  listening:{tugma:'g-listening',tab:[['listening',"🎧 Listening"],['dictation',"✍️ Dictation"]]},
+  ielts:{tugma:'g-ielts',tab:[['ielts',"🎓 IELTS Hub"],['mock',"⏱️ Real Mock Exam"]]},
+  gapir:{tugma:'g-speaking-desk',tab:null},
+  kartochkalar:{tugma:'g-kartochkalar',tab:null},
+  oyinlar:{tugma:'g-oyinlar',tab:null},
+  test:{tugma:'g-test',tab:null},
   taraqqiyot:{tugma:'g-taraqqiyot-desk',tab:null}
 };
-const MOD_BOLIM={bosh:'bosh',kunlik:'kunlik',gapir:'oyinlar',alifbo:'grammatika',notogri_fellar:'grammatika',phrasal_verbs:'sozlik',morfologiya:'sozlik',klinika:'sozlik',tuzoqlar:'sozlik',matnlar:'matnlar',listening:'matnlar',dictation:'matnlar',mock:'matnlar',ielts:'matnlar',yozish:'matnlar',sozlik:'sozlik',kartochkalar:'sozlik',sinonim:'sozlik',omonim:'sozlik',antonim:'sozlik',grammatika:'grammatika',oyinlar:'oyinlar',cheksiz:'oyinlar',vazifa:'oyinlar',test:'oyinlar',taraqqiyot:'taraqqiyot'};
+const MOD_BOLIM={
+  bosh:'bosh', kunlik:'kunlik',
+  sozlik:'sozlik', tuzoqlar:'sozlik', phrasal_verbs:'sozlik', klinika:'sozlik', morfologiya:'sozlik', sinonim:'sozlik', omonim:'sozlik', antonim:'sozlik',
+  grammatika:'grammatika', notogri_fellar:'grammatika', alifbo:'grammatika',
+  matnlar:'matnlar', yozish:'matnlar',
+  listening:'listening', dictation:'listening',
+  ielts:'ielts', mock:'ielts',
+  gapir:'gapir',
+  kartochkalar:'kartochkalar',
+  oyinlar:'oyinlar', cheksiz:'oyinlar', vazifa:'oyinlar',
+  test:'test',
+  taraqqiyot:'taraqqiyot'
+};
 const MOD_SIDEBAR_ID={
   bosh:'g-bosh', kunlik:'g-kunlik',
   sozlik:'g-sozlik', tuzoqlar:'g-sozlik', phrasal_verbs:'g-sozlik', klinika:'g-sozlik', morfologiya:'g-sozlik', sinonim:'g-sozlik', omonim:'g-sozlik', antonim:'g-sozlik',
@@ -7500,19 +7467,31 @@ function bolimBelgila(mod){
   const joy = document.getElementById('ichki-tab-joy');
   if (!joy) return;
   const tb = BOLIMLAR[b].tab;
-  const aktivTab = (mod === 'omonim' || mod === 'antonim') ? 'sinonim' : mod;
+  const aktivTab = (mod === 'omonim' || mod === 'antonim' || mod === 'morfologiya') ? 'sinonim' : mod;
   const tabHTML = tb ? '<div class="ichki-tab">' + tb.map(([m, n]) => '<button class="' + (m === aktivTab ? 'faol' : '') + '" onclick="modulAlmashtir(\'' + m + '\')">' + n + '</button>').join('') + '</div>' : '';
   joy.innerHTML = tabHTML;
 }
-const MUN_TABLAR=[['sinonim',"🔁 Sinonim"],['omonim',"🔀 Omonim"],['antonim',"↔️ Antonim"]];
+const MUN_TABLAR=[['sinonim',"🔁 Sinonim"],['antonim',"↔️ Antonim"],['omonim',"🔀 Omonim"],['morfologiya',"🧩 So'z yasalishi"]];
 function altTabQoshish(tablar,aktiv){
   const j=document.getElementById('kontent-joy'); if(!j) return;
   j.insertAdjacentHTML('afterbegin',`<div class="alifbo-tablar alt-tablar">${tablar.map(([k,n])=>`<button class="daraja-tugma ${k===aktiv?'tanlangan':''}" onclick="modulAlmashtir('${k}')">${n}</button>`).join('')}</div>`);
 }
+function barchaTaymerlarniToxtat(){
+  if (typeof ttsToxtat === 'function') ttsToxtat();
+  if (typeof mikToxtatStream === 'function') mikToxtatStream();
+  if (typeof _spkSprintStop === 'function') _spkSprintStop();
+  if (typeof cueCardToxtat === 'function') cueCardToxtat(false);
+  if (typeof tezkorToxtat === 'function') tezkorToxtat();
+  if (typeof testTaymerId !== 'undefined' && testTaymerId) { clearInterval(testTaymerId); testTaymerId = null; }
+  if (typeof _shadowTimerId !== 'undefined' && _shadowTimerId) { clearInterval(_shadowTimerId); _shadowTimerId = null; }
+  if (typeof _spkWaveTimer !== 'undefined' && _spkWaveTimer) { clearInterval(_spkWaveTimer); _spkWaveTimer = null; }
+  if (typeof _mockHolat !== 'undefined' && _mockHolat && _mockHolat.timerId) { clearInterval(_mockHolat.timerId); _mockHolat.timerId = null; }
+  if (typeof bildirishnomaYop === 'function') bildirishnomaYop();
+  if (typeof focusTaymerYop === 'function') focusTaymerYop();
+  if (typeof globalQidiruvYop === 'function') globalQidiruvYop();
+}
 function modulAlmashtir(mod){
-  if(typeof ttsToxtat==='function') ttsToxtat();
-  if(typeof _spkSprintStop==='function') _spkSprintStop();
-  if(typeof cueCardToxtat==='function') cueCardToxtat(false);
+  barchaTaymerlarniToxtat();
   if(alifboQulfli() && !(['alifbo','taraqqiyot','bosh'].includes(mod))){ ovozXabar("Avval alifbo darslarini va yakuniy testni (85%) yakunlang."); mod='alifbo'; }
   if(mod==='alifbo'){ bolimBelgila('alifbo'); try{ if(window.scrollTo) window.scrollTo(0,0); }catch(e){} alifboXarita(); return; }
   bolimBelgila(mod);
@@ -7523,7 +7502,7 @@ function modulAlmashtir(mod){
   else if(mod==='grammatika') grammatikaKo_rsatish();
   else if(mod==='test') testYangiBoshlash();
   else if(mod==='kartochkalar') kartochaYangiBoshlash();
-  else if(mod==='morfologiya'){ MORF_SAVOLLAR=[]; morfologiyaKo_rsatish(); }
+  else if(mod==='morfologiya'){ MORF_SAVOLLAR=[]; morfologiyaKo_rsatish(); altTabQoshish(MUN_TABLAR,'morfologiya'); }
   else if(mod==='sinonim'){ sinonimKo_rsatish(); altTabQoshish(MUN_TABLAR,'sinonim'); }
   else if(mod==='omonim'){ omonimKo_rsatish(); altTabQoshish(MUN_TABLAR,'omonim'); }
   else if(mod==='antonim'){ antonimKo_rsatish(); altTabQoshish(MUN_TABLAR,'antonim'); }
@@ -8709,7 +8688,7 @@ function sozlikKo_rsatish(){
             <div class="lex-uz">${akEsc(uz)}</div>
             <div class="lex-col"><strong>${akEsc(bir.col)}</strong> · ${akEsc(bir.gap)}</div>
             ${trap ? `<div class="lex-trap-inline">⚠️ ${akEsc(trap)}</div>` : ''}
-            <div class="lex-meta-foot">${belgi} · ${sozTakrorMatni(dLvl, en)}${isWeak ? ' · 🩺 Klinika' : ''}</div>
+            <div class="lex-meta-foot">${(() => { const tm = sozTakrorMatni(dLvl, en); return tm === 'yangi' ? belgi : `${belgi} · ${tm}`; })()}${isWeak ? ' · 🩺 Klinika' : ''}</div>
           </div>
           <div class="lex-actions">
             <button type="button" class="lex-act-btn" onclick="gapirtir('${enEsc}', null, 'female_mature')" title="British talaffuz (👩 UK)" aria-label="Tinglash">🔊</button>
@@ -10917,13 +10896,24 @@ function kartochkalarKo_rsatish(){
       </div>`;
   }
 
+  const { due: _fcDueList, yangi: _fcNewList } = sozlarDueRoyxati(kartochaDaraja);
+  const _fcWeakCnt = (typeof _adaptiveZaifSozlar === 'function') ? _adaptiveZaifSozlar(kartochaDaraja, 50).length : 0;
+
   document.getElementById('kontent-joy').innerHTML = `
     <div class="lex-header-row">
-      <h2>🃏 Active Recall Kartochkalar</h2>
+      <h2>🃏 Active Recall Kartochkalar (SM-2)</h2>
       <span class="lex-meta-count">${kartochaIndeksi+1} / ${kartochaRoyxat.length} · ✅ ${kartochaBildim}</span>
     </div>
-    <div class="lex-cefr-strip" style="margin-bottom:14px;">
-      ${DARAJA_TARTIBI.map(d => { const ochiq = darajaOchiqmi(d); return `<button type="button" class="lex-pill ${kartochaDaraja===d?'faol':''} ${ochiq?'':'qulflangan'}" onclick="${ochiq?`kartochaDarajaTanlash('${d}')`:`darajaQulfXabari('${d}')`}">${ochiq?d:'🔒 '+d}</button>`; }).join('')}
+    <div class="uz-v2-between" style="margin-bottom:12px;gap:10px;">
+      <div class="lex-cefr-strip" style="margin:0;">
+        ${DARAJA_TARTIBI.map(d => { const ochiq = darajaOchiqmi(d); return `<button type="button" class="lex-pill ${kartochaDaraja===d?'faol':''} ${ochiq?'':'qulflangan'}" onclick="${ochiq?`kartochaDarajaTanlash('${d}')`:`darajaQulfXabari('${d}')`}">${ochiq?d:'🔒 '+d}</button>`; }).join('')}
+      </div>
+      <button type="button" class="daraja-tugma" style="min-height:38px;padding:6px 12px;font-size:12.5px;" onclick="activeTypeBoshlash('${kartochaDaraja}')">⌨️ Yozib eslash rejimi</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+      <span class="belgi">📅 Bugun takror: ${_fcDueList.length} ta</span>
+      ${_fcWeakCnt > 0 ? `<span class="belgi" style="color:var(--danger-text);background:var(--danger-soft);">🩺 Zaif ustuvor: ${_fcWeakCnt} ta</span>` : ''}
+      <span class="belgi">🆕 O'rganilmagan: ${_fcNewList.length} ta</span>
     </div>
     <div class="kartochka-qobiq" style="gap:12px;">
       <div class="kbd-hint-bar">
@@ -10937,7 +10927,11 @@ function kartochkalarKo_rsatish(){
     </div>`;
 }
 function kartochaDarajaTanlash(d){if(!darajaOchiqmi(d)){darajaQulfXabari(d);return;}kartochaDaraja=d;kartochaYangiBoshlash();}
-function kartochaAylantir(){kartochaAylangan=!kartochaAylangan;const el=document.getElementById('kartochaEl');if(el)el.classList.toggle('aylangan');}
+function kartochaAylantir(){
+  kartochaAylangan = !kartochaAylangan;
+  if (_fcCardState) _fcCardState.revealed = !_fcCardState.revealed;
+  kartochkalarKo_rsatish();
+}
 function kartochaBildimni(){
   ovozEfekt('togri');
   const [en]=kartochaRoyxat[kartochaIndeksi];
@@ -12074,37 +12068,41 @@ function oyinlarKo_rsatish(){
   if (typeof _spkSprintStop === 'function') _spkSprintStop();
   const bugun=(PROGRESS.kunlik||{})[bugunSana()]||{savol:0,xp:0};
   const weakCnt = (typeof klinikaUmumiyRoyxat === 'function') ? klinikaUmumiyRoyxat().length : 0;
-  const kartalar=[
-    ['gapirish','🎙️',"3 Daqiqalik Speaking & Gap Tuzish","O'zbekcha real vaziyat + tayanch so'zlar: ovozda ayting yoki yozib tuzing, 2 British ayol ovozida namuna tinglang","Speaking & Builder",["3 daqiqa · 5 vazifa"],"🔥 Tavsiya","Mikrofon + Yozish + 2 UK ovoz"],
-    ['cheksiz_tartib','♾️',"Cheksiz Mashqlar: So'z tartibi","90 ta grammatika mavzusidagi 1000+ gapdan cheksiz so'z tartibi mashqi + audio va +5 XP","Cheksiz Generator",["Har savolga +5 XP"],"🔥 Yangi","1000+ gap · A1–C1"],
-    ['cheksiz_cloze','✏️',"Cheksiz Mashqlar: Bo'sh joy (Auto-Cloze)","Fe'l, artikl, predlog va modallarni avtomatik yashirib aqlli chalg'ituvchilar bilan sinaydi","Cheksiz Cloze",["Har savolga +5 XP"],"Adaptiv","Xatolar Klinikasiga ulanadi"],
-    ['gap','🧩',"Gap tuzish","Aralashgan so'zlardan to'g'ri inglizcha gap yig'ing; xatolarda «Nega xato bo'ldi?» tahlili chiqadi","Tartib va grammatika",["Har savolga +5 XP"],"Adaptiv","Zaif qoidalar birinchi"],
-    ['tinglash','🎧',"Tinglab top","British English talaffuzni eshiting va to'g'ri o'zbekcha ma'nosini tanlang","Tinglab tushunish",["Har savolga +5 XP"],"Listening","0.7x qayta eshitish"],
-    ['juftlik','🧠',"Juftlikni top","Inglizcha so'zlar va o'zbekcha tarjimasini tezkor juftlang — zaif so'zlar birinchi chiqadi","Xotira mashqi",["Raund uchun +18 XP"],"Adaptiv","Xatolar klinikasi bilan bog'liq"],
-    ['harf','🔠',"Harf terish (Spelling)","Aralash harflardan inglizcha so'zni bexato yig'ing va aniq imlo tahlilini oling","Imlo aniqligi",["Har so'zga +5 XP"],"Writing & Imlo","Zaif so'zlar ustuvor"],
-    ['tezkor','⚡',"Tezkor so'z (30 soniya)","30 soniyalik tarjima refleksi — Xatolar Klinikasidagi so'zlarga 60% ustuvorlik beriladi","Refleks sinovi",["Seriya uchun XP"],"Adaptiv","Tez eslab qolish"]
+  const curLvl = (PROGRESS.kunlikReja && PROGRESS.kunlikReja.daraja) || 'A1';
+  const dueCnt = typeof sozlarDueRoyxati === 'function' ? (sozlarDueRoyxati(curLvl).due || []).length : 0;
+
+  // 4 ta yuqori samarali, ilmiy asoslangan faol mashq (Active Recall + Context + Syntax + Listening)
+  const asosiyMashqlar=[
+    ['active_type','⌨️',"Faol Eslash (Yozib tarjima)","O'zbekcha ma'no va kontekst beriladi — inglizcha so'zni xotiradan yozib chiqarasiz. Passiv testga qaraganda 2× samarali eslab qolish!","Active Recall",["Har so'zga +8 XP"],"🔥 Tavsiya",dueCnt ? `${dueCnt} ta SRS so'z tayyor` : `${curLvl} · SM-2 ulangan`],
+    ['cheksiz_cloze','✏️',"Kontekstual Bo'sh Joy (Auto-Cloze)","90 ta grammatika qoidasidan fe'l, artikl, predlog va modallarni real gap ichida to'g'ri qo'llash mashqi","Grammatika & Kontekst",["Har savolga +5 XP"],"Adaptiv","Xatolar Klinikasiga ulanadi"],
+    ['cheksiz_tartib','🧩',"Gap Tuzish (1000+ Cheksiz Tartib)","Aralashgan so'zlardan to'g'ri inglizcha gap yig'ish — sintaksis, so'z tartibi va British audio bilan mustahkamlash","Sintaksis & Tartib",["Har savolga +5 XP"],"1000+ gap","A1–C1 barcha mavzular"],
+    ['tinglash','🎧',"Tinglab Tushunish (Tez Audio)","British English talaffuzni eshiting va ma'nosini tez aniqlang — 0.7x sekin qayta tinglash imkoni bilan","Eshitish refleksi",["Har savolga +5 XP"],"British TTS","2 ayol ovozida"]
   ];
+
+  // Qo'shimcha yengil tanaffus o'yinlari (asosiy metodikani chalg'itmasligi uchun yig'ma panelda)
+  const yengilOyinlar=[
+    ['juftlik','🧠',"Juftlikni top","Inglizcha-o'zbekcha tezkor juftlash","+18 XP"],
+    ['harf','🔠',"Harf terish","Aralash harflardan so'z yig'ish","+5 XP"],
+    ['tezkor','⚡',"Tezkor 30 soniya","30 soniyalik tarjima sprinti","Seriya XP"]
+  ];
+
   document.getElementById('kontent-joy').innerHTML=`
     <header class="ed-header">
       <div class="ed-header-top">
-        <span class="ed-kicker">Amaliyot va Adaptiv O'yinlar</span>
+        <span class="ed-kicker">Amaliy Mashqlar · Faol Eslash Metodikasi</span>
         <span class="lex-meta-count">Bugun: ${bugun.savol} mashq · +${bugun.xp} XP${weakCnt ? ` · 🩺 ${weakCnt} zaif ustuvor` : ''}</span>
       </div>
-      <div class="uz-v2-between" style="margin-top:4px;">
-        <div>
-          <h2 class="ed-title">Speaking va Mini-O'yinlar</h2>
-          <p class="ed-lead">Barcha o'yinlar Xatolar Klinikasiga ulangan — zaif so'z va qoidalar avtomatik birinchi chiqadi.</p>
-        </div>
-        <button type="button" class="uz-v2-btn uz-v2-btn-primary" onclick="ustozVazifaModalOch()">📋 Vazifa yaratish (Ustozlar uchun)</button>
-      </div>
+      <h2 class="ed-title" style="margin:2px 0 4px;">Amaliy Mashqlar Markazi</h2>
+      <p class="ed-lead" style="margin:0;">Faqat yuqori natija beruvchi 4 ta asosiy mashq: xotiradan yozish, kontekstual cloze, gap tuzish va audio tushunish. Barchasi Xatolar Klinikasiga ulangan.</p>
     </header>
-    <div class="oy-bolim-sarl"><h3>Barcha ${kartalar.length} ta o'quv mashqi</h3><span class="belgi">${kartalar.length} ta faol rejim</span></div>
-    <div class="oy-grid">
-      ${kartalar.map(([id,ikon,nom,tavsif,fokus,teglar,tavsiya,pastki])=>`
-        <div class="oy-karta" style="${id==='gapirish'?'border-color:var(--success);':''}">
+
+    <div class="oy-bolim-sarl"><h3>Asosiy metodik mashqlar</h3><span class="belgi">4 ta samarali rejim</span></div>
+    <div class="oy-grid oy-grid-4">
+      ${asosiyMashqlar.map(([id,ikon,nom,tavsif,fokus,teglar,tavsiya,pastki])=>`
+        <div class="oy-karta" style="${id==='active_type'?'border-color:var(--primary);':''}">
           <div>
             <div class="oy-karta-ust">
-              <div class="oy-ikon" style="${id==='gapirish'?'background:var(--success-soft);border-color:var(--success);':''}">${ikon}</div>
+              <div class="oy-ikon" style="${id==='active_type'?'background:var(--primary-soft);border-color:var(--primary);':''}">${ikon}</div>
               <div class="oy-karta-matn">
                 <div class="oy-nom">${nom}</div>
                 <div class="oy-teglar">
@@ -12118,10 +12116,27 @@ function oyinlarKo_rsatish(){
           </div>
           <div class="oy-karta-quyi">
             <span class="oy-pastki">${pastki}</span>
-            <button class="oy-btn" style="${id==='gapirish'?'background:var(--success);':''}" onclick="oyinBoshlash('${id}')">${id==='gapirish'?'🎙️ Speaking boshlash →':'Boshlash →'}</button>
+            <button type="button" class="oy-btn" onclick="oyinBoshlash('${id}')">Boshlash →</button>
           </div>
         </div>`).join('')}
-    </div>`;
+    </div>
+
+    <details class="studio-drawer" style="margin-top:18px;">
+      <summary><span>🎮 Qo'shimcha yengil o'yinlar (ixtiyoriy tanaffus · 3 ta)</span></summary>
+      <div class="studio-drawer-body">
+        <p style="font-size:13px;color:var(--text-secondary);margin:0 0 12px;">Asosiy darsdan so'ng yengil dam olish va tezlikni sinash uchun ixtiyoriy mini-o'yinlar:</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
+          ${yengilOyinlar.map(([id,ikon,nom,izoh,xpLbl])=>`
+            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--card-alt);">
+              <div>
+                <div style="font-weight:700;font-size:14.5px;color:var(--text);">${ikon} ${nom}</div>
+                <div style="font-size:12px;color:var(--text-secondary);margin-top:3px;">${izoh} · <span style="color:var(--success-text);font-weight:700;">${xpLbl}</span></div>
+              </div>
+              <button type="button" class="uz-v2-btn uz-v2-btn-sm" onclick="oyinBoshlash('${id}')">O'ynash →</button>
+            </div>`).join('')}
+        </div>
+      </div>
+    </details>`;
 }
 function _adaptiveIboraRoyxat(son){
   zaifTayyorla();
@@ -12142,6 +12157,7 @@ function _adaptiveIboraRoyxat(son){
 function oyinBoshlash(k){
   ttsToxtat();
   mikToxtatStream();
+  if(k==='active_type'){activeTypeBoshlash();return;}
   if(k==='cheksiz_tartib'){cheksizBoshlash('tartib');return;}
   if(k==='cheksiz_cloze'){cheksizBoshlash('cloze');return;}
   if(k==='juftlik'){juftBoshlash();return;}
@@ -12150,6 +12166,164 @@ function oyinBoshlash(k){
   if(k==='gapirish'){gapirStudioBoshlash();return;}
   O={tur:k,royxat:_adaptiveIboraRoyxat(8),i:0,togri:0,xp:0};O.jami=O.royxat.length;
   if(k==='gap')gapRaund();else if(k==='tinglash')tingRaund();else gapirStudioBoshlash();
+}
+
+/* ── FAOL ESLASH (ACTIVE RECALL — YOZIB TARJIMA) ── */
+let _AR_STATE = { daraja: 'A1', list: [], idx: 0, ok: 0, xp: 0, hintLevel: 0, done: false, result: null, userVal: '' };
+function activeTypeBoshlash(darajaArg){
+  const d = darajaArg || (PROGRESS.kunlikReja && PROGRESS.kunlikReja.daraja) || 'A1';
+  const zaif = typeof _adaptiveZaifSozlar === 'function' ? _adaptiveZaifSozlar(d, 5).map(([en, uz]) => [en, uz, d]) : [];
+  const seen = new Set(zaif.map(x => x[0].toLowerCase()));
+  const { due, yangi } = sozlarDueRoyxati(d);
+  const pool = [...zaif];
+  due.forEach(([en, uz]) => { if (!seen.has(en.toLowerCase()) && pool.length < 10) { seen.add(en.toLowerCase()); pool.push([en, uz, d]); } });
+  yangi.forEach(([en, uz]) => { if (!seen.has(en.toLowerCase()) && pool.length < 10) { seen.add(en.toLowerCase()); pool.push([en, uz, d]); } });
+  if (pool.length < 10) {
+    aralashtir(SOZLAR_DB[d] || SOZLAR_DB.A1).forEach(([en, uz]) => {
+      if (!seen.has(en.toLowerCase()) && pool.length < 10) { seen.add(en.toLowerCase()); pool.push([en, uz, d]); }
+    });
+  }
+  _AR_STATE = { daraja: d, list: pool, idx: 0, ok: 0, xp: 0, hintLevel: 0, done: false, result: null, userVal: '' };
+  activeTypeChiz();
+}
+function _arMask(word, revealCount){
+  return word.split('').map((ch, idx) => {
+    if (ch === ' ' || ch === '-' || ch === "'") return ch;
+    if (idx < revealCount) return ch;
+    return '_';
+  }).join('');
+}
+function _arLevenshtein(a, b){
+  const m = a.length, n = b.length;
+  const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1] : 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]);
+    }
+  }
+  return dp[m][n];
+}
+function activeTypeChiz(){
+  const st = _AR_STATE;
+  if (st.idx >= st.list.length) {
+    streakYangilash();
+    const pct = st.list.length ? Math.round((st.ok / st.list.length) * 100) : 0;
+    document.getElementById('kontent-joy').innerHTML = `
+      <div class="ar-type-card">
+        <div style="font-size:46px;margin-bottom:8px;">🏆</div>
+        <h2 style="margin:0 0 6px;">Faol Eslash sessiyasi tugadi!</h2>
+        <p style="color:var(--text-secondary);margin:0 0 16px;">To'g'ri yozilgan: <strong>${st.ok} / ${st.list.length} (${pct}%)</strong> · <strong>+${st.xp} XP</strong></p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="test-keyingi" style="margin:0;" onclick="activeTypeBoshlash('${st.daraja}')">🔄 Yana 10 ta so'z</button>
+          <button type="button" class="daraja-tugma" onclick="oyinlarKo_rsatish()">← Mashqlarga qaytish</button>
+        </div>
+      </div>`;
+    return;
+  }
+  const [en, uz, dLvl] = st.list[st.idx];
+  const bir = sozBirikmaGeneratsiya(en, uz, dLvl);
+  const enEsc = en.replace(/'/g, "\\'");
+  const clozeGap = bir.gap.replace(new RegExp('\\b' + en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i'), '______');
+  const inpCls = st.done ? (st.result === 'ok' || st.result === 'close' ? 'togri' : 'xato') : '';
+
+  document.getElementById('kontent-joy').innerHTML = `
+    <div class="sahifa-sarlavha">
+      <div class="uz-v2-between">
+        <div>
+          <h2>⌨️ Faol Eslash (Active Recall)</h2>
+          <p>O'zbekcha ma'no va kontekstga qarab inglizcha so'zni xotiradan yozing (${st.daraja})</p>
+        </div>
+        <button type="button" class="reset-tugma" onclick="oyinlarKo_rsatish()">← Mashqlar</button>
+      </div>
+    </div>
+    <div class="lex-cefr-strip" style="margin-bottom:14px;">
+      ${DARAJA_TARTIBI.map(lv => `<button type="button" class="lex-pill ${st.daraja===lv?'faol':''}" onclick="activeTypeBoshlash('${lv}')">${lv}</button>`).join('')}
+    </div>
+    <div class="test-progress" style="max-width:680px;margin:0 auto 14px;">
+      <div class="progress-chiziq"><div class="progress-toʻlgan" style="width:${(st.idx/st.list.length)*100}%"></div></div>
+      <div class="test-ball">${st.idx + 1}/${st.list.length} · ⭐ ${st.xp}</div>
+    </div>
+    <div class="ar-type-card">
+      <span class="tq-chip">🇺🇿 O'ZBEKCHA MA'NO · ${dLvl}</span>
+      <div class="ar-uz-prompt">${akEsc(uz)}</div>
+      <div style="font-size:13.5px;color:var(--text-secondary);margin-bottom:8px;">💬 Kontekst: <em>"${akEsc(clozeGap)}"</em></div>
+      ${st.hintLevel > 0 ? `<div class="ar-hint-letters">${akEsc(_arMask(en, st.hintLevel))}</div>` : ''}
+      <div style="margin:12px 0;">
+        <input id="ar-type-input" class="ar-type-inp ${inpCls}" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+          placeholder="Inglizcha so'zni yozing..." value="${akEsc(st.userVal)}" ${st.done ? 'disabled' : ''}
+          onkeydown="if(event.key==='Enter'){event.preventDefault();${st.done ? 'activeTypeKeyingi()' : 'activeTypeTekshir()'}}"/>
+      </div>
+      ${!st.done ? `
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+          <button type="button" class="daraja-tugma" onclick="activeTypeHint()">💡 Harf ochish (${st.hintLevel}/${Math.max(1, Math.min(3, en.length-1))})</button>
+          <button type="button" class="daraja-tugma" onclick="gapirtir('${enEsc}', null, 'female_mature')">🔊 Audio yordam</button>
+          <button type="button" class="test-keyingi" style="margin:0;" onclick="activeTypeTekshir()">Tekshirish ✓</button>
+        </div>
+      ` : `
+        <div class="test-fikr ${st.result==='bad'?'yomon':'yaxshi'}" style="margin:14px 0;text-align:left;">
+          ${st.result === 'ok'
+            ? `✅ Ajoyib! (+8 XP) <strong>${akEsc(en)}</strong> — ${akEsc(bir.col)}`
+            : st.result === 'close'
+              ? `🟡 Deyarli to'g'ri! (+5 XP) Aniq imlosi: <strong>${akEsc(en)}</strong> (siz: "${akEsc(st.userVal)}")`
+              : `❌ To'g'ri javob: <strong>${akEsc(en)}</strong> (${akEsc(bir.col)}) — Xatolar Klinikasiga qo'shildi.`}
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="daraja-tugma" onclick="gapirtir('${enEsc}', null, 'female_mature')">🔊 Talaffuzni eshitish</button>
+          <button type="button" class="test-keyingi" style="margin:0;" onclick="activeTypeKeyingi()">Keyingi so'z →</button>
+        </div>
+      `}
+    </div>`;
+  const inp = document.getElementById('ar-type-input');
+  if (inp && !st.done) setTimeout(() => inp.focus(), 30);
+}
+function activeTypeHint(){
+  const st = _AR_STATE;
+  if (st.done) return;
+  const en = st.list[st.idx][0];
+  const maxH = Math.max(1, Math.min(3, en.length - 1));
+  if (st.hintLevel < maxH) st.hintLevel++;
+  const inp = document.getElementById('ar-type-input');
+  if (inp) st.userVal = inp.value;
+  activeTypeChiz();
+}
+function activeTypeTekshir(){
+  const st = _AR_STATE;
+  if (st.done) return;
+  const inp = document.getElementById('ar-type-input');
+  const val = (inp ? inp.value : '').trim();
+  if (!val) { if (inp) inp.focus(); return; }
+  const [en, , dLvl] = st.list[st.idx];
+  st.userVal = val;
+  st.done = true;
+  const norm = s => s.toLowerCase().replace(/[^a-z' -]/g, '').replace(/\s+/g, ' ').trim();
+  const a = norm(val), b = norm(en);
+  const dist = _arLevenshtein(a, b);
+  if (a === b) {
+    st.result = 'ok'; st.ok++; st.xp += 8;
+    sozYangilash(dLvl, en, true);
+    if (PROGRESS.zaif && PROGRESS.zaif[sozKaliti(dLvl, en)]) zaifBelgila('soz', sozKaliti(dLvl, en), true);
+    xpQoshish(8, 'soz'); kunlikQayd(0, 1, 1, 'oyin'); ovozEfekt('togri');
+    gapirtir(en, null, 'female_mature');
+  } else if (b.length >= 5 && dist === 1) {
+    st.result = 'close'; st.ok++; st.xp += 5;
+    sozYangilash(dLvl, en, true);
+    xpQoshish(5, 'soz'); kunlikQayd(0, 1, 1, 'oyin'); ovozEfekt('togri');
+    gapirtir(en, null, 'female_mature');
+  } else {
+    st.result = 'bad';
+    sozYangilash(dLvl, en, false);
+    kunlikQayd(0, 1, 0, 'oyin'); ovozEfekt('xato');
+  }
+  activeTypeChiz();
+}
+function activeTypeKeyingi(){
+  _AR_STATE.idx++;
+  _AR_STATE.hintLevel = 0;
+  _AR_STATE.done = false;
+  _AR_STATE.result = null;
+  _AR_STATE.userVal = '';
+  activeTypeChiz();
 }
 function oyinTugadi(){
   streakYangilash();
@@ -13976,8 +14150,47 @@ function qaydYuborishAdminGA(user){
 let _smartDiagIdx = 0;
 let _smartDiagScore = 0;
 
-// 2. Tabiiy So'z Birikmalari (Collocations) bazasi va Aqlli Kontekstual Generator
+// 2. Tabiiy So'z Birikmalari (Collocations) bazasi va Lingvistik Kontekst Generator
 const MAXSUS_BIRIKMALAR = {
+  "hello": { col: "say hello", uz: "salom bermoq", gap: "Hello! It is lovely to meet you today." },
+  "hi": { col: "say hi to someone", uz: "kimgadir salom aytmoq", gap: "Hi, how has your week been so far?" },
+  "goodbye": { col: "say goodbye", uz: "xayrlashmoq", gap: "Goodbye for now — see you tomorrow morning!" },
+  "bye": { col: "wave bye", uz: "xayr deb qo'l silkitmoq", gap: "Bye! Have a safe journey home." },
+  "yes": { col: "say yes to", uz: "rozi bo'lmoq", gap: "Yes, I would love to join the English club." },
+  "no": { col: "say no politely", uz: "muloyimlik bilan rad etmoq", gap: "No, thank you — I have already eaten." },
+  "please": { col: "yes, please", uz: "ha, iltimos", gap: "Could you speak a little more slowly, please?" },
+  "thank you": { col: "thank you very much", uz: "katta rahmat", gap: "Thank you very much for your kind help." },
+  "thanks": { col: "many thanks", uz: "ko'p rahmat", gap: "Thanks a lot for sending me the notes." },
+  "sorry": { col: "feel sorry / say sorry", uz: "uzr so'ramoq", gap: "I am sorry I am late — the bus was delayed." },
+  "excuse me": { col: "excuse me, please", uz: "kechirasiz, ruxsat bersangiz", gap: "Excuse me, could you tell me the way to the station?" },
+  "welcome": { col: "you're welcome", uz: "arzimaydi / xush kelibsiz", gap: "Welcome to our class — please take a seat." },
+  "tea": { col: "a cup of tea", uz: "bir piyola choy", gap: "Would you like a cup of tea with milk?" },
+  "water": { col: "a glass of water", uz: "bir stakan suv", gap: "Please drink plenty of water during the day." },
+  "milk": { col: "fresh milk", uz: "yangi sut", gap: "We need to buy some fresh milk and bread." },
+  "bread": { col: "a slice of bread", uz: "bir bo'lak non", gap: "She had a slice of warm bread for breakfast." },
+  "food": { col: "healthy food", uz: "foydali ovqat", gap: "Eating healthy food gives you more energy to study." },
+  "music": { col: "listen to music", uz: "musiqa tinglamoq", gap: "I like to listen to calm music while reading." },
+  "weather": { col: "nice weather", uz: "yaxshi ob-havo", gap: "The weather in London changes very quickly." },
+  "work": { col: "go to work / hard work", uz: "ishga bormoq / mehnat", gap: "Consistent hard work always brings great results." },
+  "news": { col: "good news", uz: "yaxshi xabar", gap: "I have some good news — I passed my English exam!" },
+  "information": { col: "useful information", uz: "foydali ma'lumot", gap: "This guide provides useful information for beginners." },
+  "morning": { col: "in the morning", uz: "ertalab", gap: "I review ten new English words every morning." },
+  "evening": { col: "in the evening", uz: "kechqurun", gap: "We usually watch a British film in the evening." },
+  "night": { col: "at night", uz: "kechasi", gap: "Getting enough sleep at night helps your memory." },
+  "today": { col: "today's lesson", uz: "bugungi dars", gap: "Today I am focusing on grammar and pronunciation." },
+  "tomorrow": { col: "see you tomorrow", uz: "ertaga ko'rishguncha", gap: "Tomorrow we will practise an IELTS speaking topic." },
+  "yesterday": { col: "yesterday evening", uz: "kecha kechqurun", gap: "Yesterday I finished two reading passages." },
+  "home": { col: "at home / go home", uz: "uyda / uyga bormoq", gap: "I practise speaking English aloud at home." },
+  "school": { col: "go to school", uz: "maktabga bormoq", gap: "Children learn foreign languages quickly at school." },
+  "book": { col: "read a book", uz: "kitob o'qimoq", gap: "She reads a short English book before bedtime." },
+  "phone": { col: "answer the phone", uz: "telefonni ko'tarmoq", gap: "Could you answer the phone? My hands are full." },
+  "car": { col: "drive a car", uz: "mashina haydamoq", gap: "He learned to drive a car last summer." },
+  "house": { col: "live in a house", uz: "uyda yashamoq", gap: "They live in a quiet house near the park." },
+  "family": { col: "spend time with family", uz: "oila bilan vaqt o'tkazmoq", gap: "My family supports my goal of learning English." },
+  "mother": { col: "call my mother", uz: "onamga qo'ng'iroq qilmoq", gap: "My mother makes the best traditional plov." },
+  "father": { col: "my father's advice", uz: "otamning maslahati", gap: "My father always encourages me to read more." },
+  "english": { col: "speak English fluently", uz: "ingliz tilida ravon gapirmoq", gap: "Practising daily will help you speak English fluently." },
+  "language": { col: "learn a language", uz: "til o'rganmoq", gap: "Learning a new language opens doors to the world." },
   "mistake": { col: "make a mistake", uz: "xato qilmoq", gap: "Don't be afraid to make a mistake when you speak English." },
   "photo": { col: "take a photo", uz: "rasmga olmoq", gap: "Can you take a photo of us in front of the museum?" },
   "decision": { col: "make a decision", uz: "qaror qabul qilmoq", gap: "We need to make a decision before Friday." },
@@ -13999,11 +14212,14 @@ const MAXSUS_BIRIKMALAR = {
   "knowledge": { col: "acquire knowledge", uz: "bilim egallamoq", gap: "Reading books is the best way to acquire knowledge." },
   "advice": { col: "give advice", uz: "maslahat bermoq", gap: "My father always gives me useful advice." },
   "break": { col: "take a break", uz: "tanaffus qilmoq", gap: "Let's take a short break after this lesson." },
-  "progress": { col: "make progress", uz: "o'sishga / natijaga erishmoq", gap: "You will make progress if you practice 15 minutes every day." },
+  "progress": { col: "make progress", uz: "o'sishga / natijaga erishmoq", gap: "You will make progress if you practise 15 minutes every day." },
   "effort": { col: "make an effort", uz: "harakat qilmoq", gap: "Please make an effort to use these new phrases today." },
   "chance": { col: "take a chance", uz: "imkoniyatdan foydalanmoq", gap: "You should take a chance and speak in English." },
   "habit": { col: "build a habit", uz: "odat shakllantirmoq", gap: "Studying 10 words a day helps you build a strong habit." }
 };
+
+const _SOZ_UNCOUNTABLES = new Set(['water','tea','coffee','milk','bread','sugar','rice','salt','butter','cheese','meat','food','air','rain','snow','weather','music','money','time','work','homework','information','advice','news','furniture','luggage','traffic','knowledge','progress','energy','help','fun','luck','health','safety','research','education','technology','pollution','nature','art','history','science','math','maths','english','uzbek']);
+const _SOZ_FUNCTION_WORDS = new Set(['i','you','he','she','it','we','they','me','him','her','us','them','my','your','his','its','our','their','this','that','these','those','who','what','where','when','why','how','which','and','or','but','because','if','so','then','very','too','also','here','there','now','always','never','often','sometimes','usually','already','yet','still','in','on','at','to','for','from','with','about','under','over','between','before','after','during','without','one','two','three','four','five','six','seven','eight','nine','ten','hundred','thousand','first','second','third','monday','tuesday','wednesday','thursday','friday','saturday','sunday','january','february','march','april','may','june','july','august','september','october','november','december','red','blue','green','yellow','white','black','brown','orange','pink','grey','gray','purple']);
 
 function sozBirikmaGeneratsiya(en, uz, daraja){
   const w = String(en || '').trim().toLowerCase();
@@ -14011,48 +14227,64 @@ function sozBirikmaGeneratsiya(en, uz, daraja){
   if (MAXSUS_BIRIKMALAR[w]) {
     return MAXSUS_BIRIKMALAR[w];
   }
-  const uAsos = u.split(/[,;\/]/)[0].trim();
+  const uAsos = u.split(/[,;\/(]/)[0].trim();
 
-  // 1. Fe'l (agar o'zbekcha tarjimasi -moq bilan tugasa)
+  // 1. Fe'l (-moq bilan tugasa)
   if (uAsos.endsWith('moq')) {
-    const ildiz = uAsos.slice(0, -3);
     if (w.startsWith('be ')) {
-      return { col: `${en} every day`, uz: `har kuni ${uAsos}`, gap: `Try to ${en} in your daily conversations.` };
+      return { col: `try to ${en}`, uz: `${uAsos}ga harakat qilmoq`, gap: `Try to ${en} whenever you practise with others.` };
     }
     return {
-      col: `${en} effectively`,
-      uz: `samarali ${uAsos}`,
-      gap: `We need to ${en} effectively in real-life situations.`
+      col: `learn to ${en}`,
+      uz: `${uAsos}ni o'rganmoq`,
+      gap: `Students often need to ${en} clearly in everyday situations.`
     };
   }
-  // 2. Sifat (agar -li, -siz, -iy, -gi yoki sifat ma'nosida bo'lsa)
-  if (/(li|siz|iy|gi|chan|kor|mand)$/.test(uAsos) || ['good','bad','big','small','new','old','young','important','different','easy','hard','difficult','happy','sad','fast','slow','early','late','modern','natural','global','local'].includes(w)) {
+  // 2. Sifat (-li, -siz, -iy, -gi, -chan yoki mashhur inglizcha sifatlar)
+  if (/(li|siz|iy|gi|chan|kor|mand|roq)$/.test(uAsos) || /(ful|less|ous|ive|able|ible|al|ic|ish|ary|ory)$/.test(w) || ['good','bad','big','small','new','old','young','important','different','easy','hard','difficult','happy','sad','fast','slow','early','late','modern','natural','global','local','hot','cold','warm','cool','long','short','tall','high','low','clean','dirty','rich','poor','free','busy','ready','safe','true','false','right','wrong','nice','kind','strong','weak','clear','dark','light','quiet','loud','open','close','full','empty','red','blue','green','yellow','white','black'].includes(w)) {
     return {
-      col: `a very ${en} choice`,
-      uz: `juda ${uAsos} tanlov / holat`,
-      gap: `Learning this expression is a very ${en} step for your English.`
+      col: `quite ${en}`,
+      uz: `ancha ${uAsos}`,
+      gap: `That sounds quite ${en} — let's discuss it in detail.`
     };
   }
   // 3. Ravish (-ly bilan tugasa)
   if (w.endsWith('ly') && w.length > 4) {
     return {
-      col: `speak ${en}`,
-      uz: `${uAsos} gapirmoq / bajarmoq`,
-      gap: `With daily practice, you will be able to speak ${en}.`
+      col: `work ${en}`,
+      uz: `${uAsos} ishlamoq / bajarmoq`,
+      gap: `With steady practice, you can communicate ${en}.`
     };
   }
-  // 4. Ot (Noun) — tabiiy fe'lli yoki sifatli birikma
-  const artikl = /^[aeiou]/i.test(w) ? 'an' : 'a';
+  // 4. Yordamchi so'zlar, kunlar, sonlar, olmoshlar (hech qachon "have a ..." qilinmaydi!)
+  if (_SOZ_FUNCTION_WORDS.has(w) || w.includes(' ')) {
+    return {
+      col: `use "${en}" naturally`,
+      uz: `«${uAsos}» ni tabiiy qo'llash`,
+      gap: `Try making a short English sentence using "${en}" right now.`
+    };
+  }
+  // 5. Sanalmaydigan otlar (uncountable nouns — artiklsiz!)
+  if (_SOZ_UNCOUNTABLES.has(w) || /(tion|sion|ment|ness|ity|ism|ance|ence|ship)$/.test(w)) {
+    return {
+      col: `modern ${en}`,
+      uz: `zamonaviy / muhim ${uAsos}`,
+      gap: `Good ${en} plays an important role in everyday life.`
+    };
+  }
+  // 6. Sanaladigan ot (Countable noun) — to'g'ri a/an artikli bilan tabiiy ibora
+  const anUse = /^[aeiou]/i.test(w) && !/^(uni|use|eu|one)/i.test(w);
+  const artikl = anUse ? 'an' : 'a';
   return {
-    col: `have ${artikl} ${en}`,
-    uz: `${uAsos}ga ega bo'lmoq / ${uAsos}dan foydalanmoq`,
-    gap: `In everyday life, it is useful to know how to use the word "${en}" in context.`
+    col: `${artikl} ${en}`,
+    uz: `bitta ${uAsos}`,
+    gap: `Can you describe ${artikl} ${en} in two simple English sentences?`
   };
 }
 
 // 3. Kunlik 10 ta so'z, SRS ro'yxat, Mikro-Grammatika va Shadowing holati
 let _loopHolat = {
-  bosqich: 1, // 1: SRS (3m), 2: 10 Yangi So'z + Collocation (5m), 3: Mikro-Grammatika (4m), 4: Shadowing (3m)
+  bosqich: 0, // 0 = avtomatik birinchi tugallanmagan qadamdan (1-qadam: Yangi so'zlar) boshlaydi!
   srsRejim: 'quiz', // 'quiz' (4 variantli) | 'card' (kartochka)
   srsRoyxat: [],
   srsIdx: 0,
@@ -14348,7 +14580,7 @@ function kunlikDarajaBelgila(d, aniqLabel){
   joriySozlikDaraja = d;
   joriyMatnDaraja = d;
   safeStorageSet('uzlearn_onb_v2', d);
-  _loopHolat.bosqich = 1;
+  _loopHolat.bosqich = 2; // 1-qadam: Yangi so'zlar + kontekst
   _loopHolat.srsIdx = 0;
   _loopHolat.gramJavoblar = {};
   _loopHolat.shadowIdx = 0;
@@ -14386,10 +14618,10 @@ function kunlikRejaEkraniKo_rsatish(){
   const aniqD = (PROGRESS.kunlikReja && PROGRESS.kunlikReja.aniqDaraja) || d;
   const isNew = _yangiFoydalanuvchimi();
 
-  // 4-step clean linear path
+  // 4-step clean pedagogical path: 1. Yangi so'zlar -> 2. SRS Takror -> 3. Grammatika -> 4. Gapirish
   const linearSteps = [
-    { num: 1, b: 2, title: "1. So'zlar", desc: "Yangi so'zlar + audio", ctaName: "1-qadam: Yangi so'zlar", done: m.b2 },
-    { num: 2, b: 1, title: "2. Tinglash", desc: "Eshitish va takror", ctaName: "2-qadam: Tinglash", done: m.b1 },
+    { num: 1, b: 2, title: "1. Yangi so'zlar", desc: "10 ta so'z + kontekst", ctaName: "1-qadam: Yangi so'zlar", done: m.b2 },
+    { num: 2, b: 1, title: "2. SRS Takror", desc: "Faol eslash + audio", ctaName: "2-qadam: SRS Takror", done: m.b1 },
     { num: 3, b: 3, title: "3. Grammatika", desc: "1 ta qoida + mashq", ctaName: "3-qadam: Grammatika", done: m.b3 },
     { num: 4, b: 4, title: "4. Gapirish", desc: "Talaffuz va dialog", ctaName: "4-qadam: Gapirish", done: m.b4 }
   ];
@@ -14516,12 +14748,12 @@ function _renderLoopStep1(info){
     return `
       <div class="test-karta" style="max-width:none;text-align:center;padding:26px;border:2px solid #10b981;">
         <div style="font-size:40px;margin-bottom:8px;">🧠✅</div>
-        <h3 style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:6px;">1-Bosqich Yakunlandi! Xotira faollashtirildi (+3 daq)</h3>
+        <h3 style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:6px;">2-Bosqich Yakunlandi! Xotira faollashtirildi (+3 daq)</h3>
         <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:16px;">
-          ${ro.length} ta so'zni muvaffaqiyatli takrorladingiz. Endi bugungi <b>10 ta yangi so'z va tabiiy so'z birikmalari (Collocations)</b> ga o'tamiz!
+          ${ro.length} ta so'zni muvaffaqiyatli takrorladingiz. Endi <b>3-Bosqich: Mikro-Grammatika</b>ga o'tamiz!
         </p>
-        <button class="test-keyingi" style="margin:0;padding:12px 26px;font-size:15px;" onclick="loopBosqichYakunla(1, 2)">
-          2-Bosqichga o'tish: 10 ta Yangi So'z + Birikma →
+        <button class="test-keyingi" style="margin:0;padding:12px 26px;font-size:15px;" onclick="loopBosqichYakunla(1, 3)">
+          3-Bosqichga o'tish: Mikro-Grammatika →
         </button>
       </div>
     `;
@@ -14540,7 +14772,7 @@ function _renderLoopStep1(info){
         <div>
           <span class="tq-chip">SRS XOTIRA TIKLASH${info.weakWordCount ? ` · 🩺 ${info.weakWordCount} zaif ustuvor` : ''}</span>
           <h3 style="font-size:17.5px;font-weight:700;color:var(--text);margin:5px 0 0;">
-            Kecha va 3 kun oldin o'rganilgan so'zlar (${_loopHolat.srsIdx + 1} / ${ro.length})
+            ${Object.keys(PROGRESS.sozlar || {}).length > 0 ? "Avval o'rganilgan va takrorlashga tayyor so'zlar" : "Bugungi asosiy so'zlarni faol eslash"} (${_loopHolat.srsIdx + 1} / ${ro.length})
           </h3>
         </div>
         <div style="display:flex;gap:6px;">
@@ -14583,7 +14815,7 @@ function _renderLoopStep1(info){
 
       <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;">
         <span style="font-size:12px;color:var(--text-muted);">Xotira tiklash: ${_loopHolat.srsIdx} / ${ro.length}</span>
-        <button class="reset-tugma" style="font-size:12px;padding:5px 12px;" onclick="loopBosqichYakunla(1, 2)">Bosqichni yakunlash →</button>
+        <button class="reset-tugma" style="font-size:12px;padding:5px 12px;" onclick="loopBosqichYakunla(1, 3)">3-Bosqichga o'tish →</button>
       </div>
     </div>
   `;
@@ -14602,7 +14834,7 @@ function loopSrsJavob(togri, en){
   _loopHolat.srsAylangan = false;
   _loopHolat.srsIdx++;
   if (_loopHolat.srsIdx >= (_loopHolat.srsRoyxat || []).length) {
-    loopBosqichYakunla(1, 2);
+    loopBosqichYakunla(1, 3);
   } else {
     kunlikRejaEkraniKo_rsatish();
   }
@@ -14683,7 +14915,7 @@ function _renderLoopStep2(info){
     <div class="test-karta" style="max-width:none;text-align:left;margin-bottom:16px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <span class="tq-chip">2-BOSQICH · 5 DAQIQA · 10 TA YANGI SO'Z + COLLOCATION</span>
+          <span class="tq-chip">1-BOSQICH · 5 DAQIQA · 10 TA YANGI SO'Z + COLLOCATION</span>
           <h3 style="font-size:19px;font-weight:800;color:var(--text);margin:6px 0 2px;">
             Bugungi 10 ta Faol So'z va Tabiiy Qoliplar (${tanishSoni} / 10 o'rganildi)
           </h3>
@@ -14692,7 +14924,7 @@ function _renderLoopStep2(info){
           </p>
         </div>
         <button class="test-keyingi" style="margin:0;" onclick="loopBarcha10SozYakunla()">
-          ✅ 10 ta so'zni o'rgandim → 3-Bosqich (Mikro-Grammatika)
+          ✅ 10 ta so'zni o'rgandim → 2-Bosqich (SRS Takror)
         </button>
       </div>
     </div>
@@ -14728,7 +14960,7 @@ function loopBarcha10SozYakunla(){
       sozYangilash(d, en, true);
     }
   });
-  loopBosqichYakunla(2, 3);
+  loopBosqichYakunla(2, 1);
 }
 
 // -------------------------------------------------------------------------
@@ -16680,6 +16912,9 @@ function parametrlarUIYangila(){
 
 function parametrlarToggle(ev){
   if (ev && ev.stopPropagation) ev.stopPropagation();
+  if (typeof bildirishnomaYop === 'function') bildirishnomaYop();
+  if (typeof focusTaymerYop === 'function') focusTaymerYop();
+  if (typeof globalQidiruvYop === 'function') globalQidiruvYop();
   window._paramPanelOchiq = !window._paramPanelOchiq;
   const bd = document.getElementById('sozlamalar-backdrop');
   const btn = document.getElementById('top-btn-parametrlar');
@@ -16713,24 +16948,8 @@ function ovozEfektToggle(){
    🧠 UPGRADE 3: «ZAIF SO'ZLAR KLINIKASI» (XATOLAR USTIDA AQLLI ISHLASH)
    ========================================================================= */
 function zaifKlinikaTayyorla(){
+  // Faqat foydalanuvchining haqiqiy xatolari va 🩺 bilan belgilagan so'zlari saqlanadi (soxta oldindan to'ldirish yo'q)
   zaifTayyorla();
-  if (Object.keys(PROGRESS.zaif).length === 0 && !safeStorageGet('uzlearn_klinika_seeded', '')) {
-    const boshlangichZaif = [
-      ['A1', (SOZLAR_DB.A1[15] && SOZLAR_DB.A1[15][0]) || 'important'],
-      ['A1', (SOZLAR_DB.A1[32] && SOZLAR_DB.A1[32][0]) || 'different'],
-      ['A2', (SOZLAR_DB.A2[10] && SOZLAR_DB.A2[10][0]) || 'experience'],
-      ['A2', (SOZLAR_DB.A2[24] && SOZLAR_DB.A2[24][0]) || 'environment'],
-      ['B1', (SOZLAR_DB.B1[8]  && SOZLAR_DB.B1[8][0])  || 'opportunity'],
-      ['B1', (SOZLAR_DB.B1[19] && SOZLAR_DB.B1[19][0]) || 'government'],
-      ['B2', (SOZLAR_DB.B2[5]  && SOZLAR_DB.B2[5][0])  || 'consequence'],
-      ['C1', (SOZLAR_DB.C1[4]  && SOZLAR_DB.C1[4][0])  || 'inevitable']
-    ];
-    boshlangichZaif.forEach(([d, en]) => {
-      PROGRESS.zaif[sozKaliti(d, en)] = 2;
-    });
-    safeStorageSet('uzlearn_klinika_seeded', '1');
-    progressSaqlash(PROGRESS);
-  }
 }
 
 function zaifSozPinToggle(daraja, en){
@@ -16835,11 +17054,17 @@ function zaifKlinikaKo_rsatish(){
           </p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="test-keyingi" style="margin:0;background:var(--danger);" onclick="testRejim='xato';modulAlmashtir('test')">
-            🎯 Xatolardan 10 savolli Test
-          </button>
-          <button class="daraja-tugma" onclick="modulAlmashtir('kartochkalar')">🃏 Kartochkada mashq</button>
-          <button class="daraja-tugma" onclick="oyinBoshlash('juftlik')">🎮 O'yinda mustahkamlash</button>
+          ${royxat.length > 0 ? `
+            <button class="test-keyingi" style="margin:0;background:var(--danger);" onclick="testRejim='xato';modulAlmashtir('test')">
+              🎯 Xatolardan 10 savolli Test
+            </button>
+            <button class="daraja-tugma" onclick="modulAlmashtir('kartochkalar')">🃏 Kartochkada mashq</button>
+            <button class="daraja-tugma" onclick="oyinBoshlash('active_type')">⌨️ Yozma takrorlash</button>
+          ` : `
+            <button class="test-keyingi" style="margin:0;" onclick="modulAlmashtir('kunlik')">📅 Kunlik darsga o'tish →</button>
+            <button class="daraja-tugma" onclick="modulAlmashtir('tuzoqlar')">⚠️ O'zbekcha tuzoqlar</button>
+            <button class="daraja-tugma" onclick="modulAlmashtir('kunlik');kunlikDarajaTanlashKo_rsatish();">🎯 Darajani aniqlash</button>
+          `}
         </div>
       </div>
     </div>
@@ -20396,39 +20621,76 @@ function boshSahifaKo_rsatish(){
   const dayIdx = Math.max(0, (new Date().getDate() - 29)) % UZ_HOME_QUOTES.length;
   const quote = UZ_HOME_QUOTES[dayIdx] || UZ_HOME_QUOTES[0];
   const weakCnt = typeof klinikaUmumiyRoyxat === 'function' ? klinikaUmumiyRoyxat().length : 0;
+  const dueCnt = typeof sozlarDueRoyxati === 'function' ? (sozlarDueRoyxati(d).due || []).length : 0;
+  const hasPlacement = !!safeStorageGet('uzlearn_onb_v2', '');
 
+  // Aqlli murabbiy tavsiyasi (haqiqiy progressga qarab 1 ta aniq keyingi qadam)
+  let coach = {
+    badge: "🎯 AQLLI MURABBIY",
+    title: "3 daqiqada CEFR darajangizni aniqlang",
+    desc: "12 savollik adaptiv test sizning aniq darajangizni (A1–C1) topib, shaxsiy o'quv rejangizni sozlaydi.",
+    btnText: "Darajani aniqlash",
+    action: "modulAlmashtir('kunlik');kunlikDarajaTanlashKo_rsatish();"
+  };
+  if (weakCnt > 0) {
+    coach = {
+      badge: "🩺 USTUVOR TAKROR",
+      title: `${weakCnt} ta xatoni davolash vaqti`,
+      desc: "Avvalgi mashqlarda xato qilingan so'z va qoidalarni mustahkamlang — shunda xotirada qoladi.",
+      btnText: "Xatolar Klinikasi",
+      action: "modulAlmashtir('klinika');"
+    };
+  } else if (dueCnt > 0) {
+    coach = {
+      badge: "🃏 SM-2 TAKRORLASH",
+      title: `${dueCnt} ta so'z takrorlashga tayyor`,
+      desc: "Unutish egri chizig'idan oldin bugungi SM-2 kartochkalarni qaytarib chiqing.",
+      btnText: "Kartochkalarni boshlash",
+      action: "modulAlmashtir('kartochkalar');"
+    };
+  } else if (hasPlacement && doneSteps < 4) {
+    coach = {
+      badge: "📅 BUGUNGI REJA",
+      title: `Kunlik sessiya (${doneSteps}/4 qadam)`,
+      desc: `${aniqD} darajasi ${kun}-darsini yakunlang: 10 ta so'z, SRS takror, grammatika va talaffuz.`,
+      btnText: "Darsni davom ettirish",
+      action: "modulAlmashtir('kunlik');"
+    };
+  } else if (doneSteps >= 4) {
+    coach = {
+      badge: "🎙️ IELTS AMALIYOTI",
+      title: "IELTS Cue Card (Part 2) sinovi",
+      desc: "Bugungi reja bajarildi! Endi 60s tayyorgarlik + 120s ovoz yozish bilan nutq tezligingizni (WPM) oshiring.",
+      btnText: "Cue Card boshlash",
+      action: "spkRejim='cuecard';modulAlmashtir('gapir');"
+    };
+  }
+
+  // 6 ta asosiy ko'nikma yo'nalishi (sidebar takrorisiz, toza platforma ko'rinishi)
   const quickItems = [
-    { mod: 'sozlik', title: "Lug'at", sub: `${JAMI_SOZLAR}+ so'z`, cls: 'c-blue',
+    { mod: 'sozlik', title: "Lug'at & Phrasal", sub: `${JAMI_SOZLAR} so'z · 70 phrasal`, cls: 'c-blue',
       svg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>` },
-    { mod: 'grammatika', title: 'Grammatika', sub: `${GRAMMATIKA_20.length} ta mavzu`, cls: 'c-purple',
+    { mod: 'grammatika', title: "Grammatika & Fe'llar", sub: `${GRAMMATIKA_20.length} qoida · 110 fe'l`, cls: 'c-purple',
       svg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>` },
-    { mod: 'matnlar', title: 'Matnlar', sub: 'Badiiy va ilmiy', cls: 'c-green',
+    { mod: 'matnlar', title: 'Reading & Writing', sub: 'Matnlar · Task 1 & 2', cls: 'c-green',
       svg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>` },
-    { mod: 'listening', title: 'Listening', sub: 'Audio dialoglar', cls: 'c-amber',
+    { mod: 'listening', title: 'Listening & Dictation', sub: '2 British ayol ovozi', cls: 'c-amber',
       svg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>` },
-    { mod: 'gapir', title: 'Speaking', sub: 'Nutq amaliyoti', cls: 'c-violet',
+    { mod: 'gapir', title: 'Speaking Studio', sub: '3-daq · IELTS Cue Card', cls: 'c-violet',
       svg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>` },
-    { mod: 'ielts', title: 'IELTS', sub: 'Muvaffaqiyat sari', cls: 'c-rose',
-      svg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>` },
-    { mod: 'test', title: 'Testlar', sub: 'Bilimingizni sinang', cls: 'c-emerald',
-      svg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>` },
-    { mod: 'oyinlar', title: "O'yinlar", sub: "Qiziqarli o'yinlar", cls: 'c-indigo',
-      svg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>` },
-    { mod: 'kartochkalar', title: 'Kartochkalar', sub: 'Flashcards', cls: 'c-orange',
-      svg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="14" rx="2"/><path d="M6 2h12a2 2 0 0 1 2 2v12"/></svg>` },
-    { mod: 'taraqqiyot', title: 'Taraqqiyot', sub: 'Natijalar va statistika', cls: 'c-teal',
-      svg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>` }
+    { mod: 'ielts', title: 'IELTS & Mock Exam', sub: '40 savol · Sertifikat', cls: 'c-rose',
+      svg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>` }
   ];
 
   const extraItems = [
-    { mod: 'klinika', title: 'Xatolar Klinikasi', sub: weakCnt ? `${weakCnt} ta zaif element` : "Xatolar savatchasi", cls: 'c-rose', ic: '🩺' },
+    { mod: 'notogri_fellar', title: "Noto'g'ri fe'llar", sub: '110 ta V1-V2-V3 mashq', cls: 'c-purple', ic: '🔄' },
+    { mod: 'phrasal_verbs', title: 'Phrasal Verbs', sub: '70 ta ibora + matritsa', cls: 'c-blue', ic: '🔗' },
     { mod: 'tuzoqlar', title: "O'zbekcha tuzoqlar", sub: "40 ta ko'p xato", cls: 'c-amber', ic: '⚠️' },
-    { mod: 'dictation', title: 'Dictation', sub: 'Eshitib yozish', cls: 'c-blue', ic: '✍️' },
-    { mod: 'mock', title: 'Real Mock Exam', sub: '40 savol · IELTS', cls: 'c-indigo', ic: '⏱️' },
-    { mod: 'yozish', title: 'Essay Architect', sub: 'IELTS Writing', cls: 'c-purple', ic: '📝' },
-    { mod: 'morfologiya', title: "So'z yasalishi", sub: 'Prefiks va suffiks', cls: 'c-emerald', ic: '🧩' },
-    { mod: 'sinonim', title: 'Sinonim / Antonim', sub: "Lug'at boyligi", cls: 'c-teal', ic: '🔁' },
-    { mod: 'alifbo', title: 'Alifbo (0-daraja)', sub: 'Harflar va tovushlar', cls: 'c-orange', ic: '🔤' }
+    { mod: 'klinika', title: 'Xatolar Klinikasi', sub: weakCnt ? `${weakCnt} ta zaif element` : "Xatolar savatchasi", cls: 'c-rose', ic: '🩺' },
+    { mod: 'kartochkalar', title: 'Kartochkalar (SRS)', sub: dueCnt ? `${dueCnt} ta bugun takror` : 'Active Recall', cls: 'c-orange', ic: '🃏' },
+    { mod: 'oyinlar', title: 'Amaliy Mashqlar', sub: 'Faol eslash & Cloze', cls: 'c-indigo', ic: '⌨️' },
+    { mod: 'yozish', title: 'Writing Task 1 & 2', sub: '4 SVG grafik + tahlilchi', cls: 'c-emerald', ic: '✍️' },
+    { mod: 'alifbo', title: 'Alifbo (0-daraja)', sub: 'Harflar va tovushlar', cls: 'c-teal', ic: '🔤' }
   ];
 
   const chevSVG = `<svg class="hq-arrow" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -20593,16 +20855,14 @@ function boshSahifaKo_rsatish(){
           </svg>
         </button>
 
-        <section class="home-premium-card" aria-label="Premium imkoniyatlar">
-          <div class="home-premium-inner">
-            <span class="home-crown-badge" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v2H3v-2zm0-2L1 6l6 4 5-6 5 6 6-4-2 10H3z"/></svg>
-            </span>
-            <h3>Premium imkoniyatlar</h3>
-            <p>IELTS Mock, Xatolar Klinikasi va 2 British ovoz — barchasi bepul!</p>
+        <section class="home-coach-card" aria-label="Aqlli Murabbiy tavsiyasi">
+          <div>
+            <span class="home-coach-badge">${coach.badge}</span>
+            <h3>${akEsc(coach.title)}</h3>
+            <p>${akEsc(coach.desc)}</p>
           </div>
-          <button type="button" class="home-premium-btn" onclick="premiumImkoniyatlarOch()">
-            <span>Batafsil</span>
+          <button type="button" class="home-coach-btn" onclick="${coach.action}">
+            <span>${akEsc(coach.btnText)}</span>
             <span aria-hidden="true">→</span>
           </button>
         </section>
@@ -20813,6 +21073,8 @@ function bildirishnomaYop(){
 }
 function bildirishnomaToggle(ev){
   if (ev && ev.stopPropagation) ev.stopPropagation();
+  if (typeof focusTaymerYop === 'function') focusTaymerYop();
+  if (typeof globalQidiruvYop === 'function') globalQidiruvYop();
   _notifPanelOpen = !_notifPanelOpen;
   if (_notifPanelOpen) bildirishnomaYangila();
   const p = document.getElementById('notif-popover');
