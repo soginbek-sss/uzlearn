@@ -1172,21 +1172,12 @@ body.kunduzgi-rejim .spk-badge-young { background: rgba(79, 70, 229, 0.12); colo
 .belgi { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 20px; font-size: 11px; font-weight: 600; background: var(--card-alt); border: 1px solid var(--chegara); color: var(--osmon); }
 .jonli-belgi { background: var(--success-soft); border: 1px solid var(--yashil); color: var(--yashil); font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
 .jonli-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--yashil); animation: yilt 2s infinite; display: inline-block; }
-.chat-qobiq { display: flex; flex-direction: column; height: calc(100vh - 310px); min-height: 380px; }
-.chat-xabarlar { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 13px; padding-right: 4px; padding-bottom: 8px; }
-.xabar { display: flex; align-items: flex-start; gap: 9px; }
-.xabar.foydalanuvchi { flex-direction: row-reverse; }
-.xabar-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; box-shadow: var(--shadow-sm); }
-.xabar-matn { max-width: 72%; padding: 12px 16px; font-size: 13.5px; line-height: 1.8; border: 1px solid var(--chegara); background: var(--karta); border-radius: 4px 14px 14px 14px; }
-.xabar.foydalanuvchi .xabar-matn { background: var(--primary); color: #ffffff; border: 1px solid var(--primary); border-radius: 14px 4px 14px 14px; }
-.yozish-qatori { display: flex; gap: 10px; margin-top: 14px; }
 .matn-kiritish { flex: 1; background: var(--karta); border: 1px solid var(--chegara); border-radius: 12px; padding: 12px 16px; color: var(--oq); font-size: 14px; font-family: 'Inter', sans-serif; resize: none; outline: none; transition: border-color 0.2s; line-height: 1.5; }
 .matn-kiritish:focus { border-color: var(--primary); }
 .yuborish-tugma { padding: 12px 22px; background: var(--success); border-radius: 12px; color: #ffffff; font-weight: 700; font-size: 14px; transition: transform 0.12s ease, opacity 0.15s ease; white-space: nowrap; border: none; }
 .yuborish-tugma:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.94; }
 .yuborish-tugma:active:not(:disabled) { transform: translateY(1px); }
 .yuborish-tugma:disabled { opacity: 0.4; }
-.yozmoqda { display: flex; gap: 5px; align-items: center; padding: 4px 0; }
 .nuqta { width: 7px; height: 7px; border-radius: 50%; background: var(--osmon); animation: sakra 0.9s infinite; }
 .nuqta:nth-child(2) { animation-delay: 0.15s; }
 .nuqta:nth-child(3) { animation-delay: 0.3s; }
@@ -1486,13 +1477,6 @@ body.kunduzgi-rejim .spk-badge-young { background: rgba(79, 70, 229, 0.12); colo
 /* ==========================================================================
    9. MINI-GAMES & SPEAKING STUDIO
    ========================================================================== */
-.stsenariy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 11px; margin-bottom: 26px; }
-.stsenariy-karta { background: var(--karta); border: 1px solid var(--chegara); border-radius: 12px; padding: 16px; cursor: pointer; text-align: center; transition: all 0.2s; }
-.stsenariy-karta:hover { border-color: var(--primary); background: var(--card-alt); }
-.stsenariy-karta.faol { border-color: var(--primary); background: var(--card-alt); }
-.stsenariy-icon { font-size: 28px; margin-bottom: 7px; }
-.stsenariy-nomi { font-size: 13px; font-weight: 600; color: var(--text); }
-.stsenariy-uz { font-size: 11px; color: var(--kulrang); margin-top: 3px; }
 .chip { padding: 9px 15px; border-radius: 10px; border: 1px solid var(--chegara); background: var(--asosiy2); color: var(--oq); font-size: 14px; font-weight: 500; transition: all 0.15s; }
 .chip:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
 .javob-joy { min-height: 58px; border: 1px dashed var(--chegara); border-radius: 12px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
@@ -1839,12 +1823,15 @@ body.kunduzgi-rejim .spk-badge-young { background: rgba(79, 70, 229, 0.12); colo
   flex-shrink: 0;
 }
 
-/* Speaking Studio 3-Mode Switcher & Guided Response */
+/* Speaking Studio 4-Mode Switcher & Guided Response */
 .spk-mode-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 14px;
+}
+@media (max-width: 980px) {
+  .spk-mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .spk-mode-tab {
   min-height: 46px;
@@ -3787,9 +3774,6 @@ body.kunduzgi-rejim .yon-theme-moon { opacity: 0.45; }
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.30);
   transform: translateX(0);
   transition: transform 200ms var(--ease-ui);
-}
-body:not(.kunduzgi-rejim) .yon-theme-thumb {
-  transform: translateX(22px);
 }
 body:not(.kunduzgi-rejim) .yon-theme-thumb {
   transform: translateX(20px);
@@ -6106,6 +6090,102 @@ body:not(.kunduzgi-rejim) .oy-karta .oy-ikon { background: var(--primary-soft) !
   .home-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
 
+/* ---------- 17. v4.3 OFFLINE FEATURES: WAVEFORM COMPARATOR, BLITZ DUEL & IELTS QUOTA ---------- */
+.wf-panel {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--card-alt);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+.wf-canvas {
+  width: 100%;
+  height: 82px;
+  display: block;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  margin-top: 8px;
+}
+.wf-rec-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--danger);
+  animation: yilt 1s infinite;
+  margin-right: 6px;
+}
+.duel-banner {
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary-soft) 75%, var(--card)) 0%, var(--card) 100%);
+  border: 1.5px solid var(--primary);
+  margin-bottom: 16px;
+  text-align: left;
+}
+.blitz-timer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  border: 1px solid var(--primary);
+}
+.blitz-timer-chip.xavf {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  border-color: var(--danger);
+}
+.duel-vs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.duel-vs-box {
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--border);
+  background: var(--card-alt);
+  text-align: center;
+}
+.duel-vs-box.golib {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+.ielts-quota-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.ielts-quota-tile {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--card-alt);
+  text-align: center;
+}
+.ielts-quota-num {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--primary-text);
+  line-height: 1.15;
+}
+@media (max-width: 640px) {
+  .duel-vs-grid { grid-template-columns: 1fr; }
+  .ielts-quota-grid { grid-template-columns: 1fr; }
+}
+
 /* ---------- 14. REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -6160,7 +6240,7 @@ body:not(.kunduzgi-rejim) .oy-karta .oy-ikon { background: var(--primary-soft) !
       <button type="button" class="modul-tugma" id="g-sozlik" onclick="modulAlmashtir('sozlik');mobileDrawerYop();">
         <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>
         <span class="modul-nomi">Lug'at</span>
-        <span class="modul-badge-mini" id="sozSoni">2350</span>
+        <span class="modul-badge-mini" id="sozSoni"></span>
       </button>
       <button type="button" class="modul-tugma" id="g-grammatika" onclick="modulAlmashtir('grammatika');mobileDrawerYop();">
         <span class="modul-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
@@ -6394,21 +6474,21 @@ body:not(.kunduzgi-rejim) .oy-karta .oy-ikon { background: var(--primary-soft) !
     </div>
 
     <div class="param-audio-pill" id="tts-status-pill" role="status">
-      <span>🎧 Audio tayyor · 2 British ayol ovozi (40–45 yosh + 20–25 yosh)</span>
+      <span>🎧 Audio tayyor · Clara (40–45) va Sophie (20–25) · British English</span>
     </div>
 
     <div class="param-qator" style="cursor:default;flex-direction:column;align-items:stretch;gap:8px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-        <div class="param-nom"><span>👩</span><span>1-ovoz — Ayol (40–45 yosh, British)</span></div>
-        <button type="button" class="param-speed-btn" style="white-space:nowrap;flex-shrink:0;" onclick="gapirtir('Good morning. Welcome to UzLearn — let us practise calm, natural British English together.', null, 'female_mature')" title="1-ovoz (40–45 yosh, British ayol) ni sinash">🔊 Sinash</button>
+        <div class="param-nom"><span>👩</span><span>1-ovoz — Clara (40–45 yosh, British · Asosiy)</span></div>
+        <button type="button" class="param-speed-btn" style="white-space:nowrap;flex-shrink:0;" onclick="gapirtir('Good morning. I am Clara. Welcome to UzLearn — let us practise calm, natural British English together.', null, 'female_mature')" title="1-ovoz — Clara (40–45 yosh, British ayol)">🔊 Sinash</button>
       </div>
       <select id="voice-select-female-mature" class="gram-select" style="width:100%;min-height:38px;font-size:13px;" onchange="ttsOvozTanla('female_mature', this.value)"></select>
     </div>
 
     <div class="param-qator" style="cursor:default;flex-direction:column;align-items:stretch;gap:8px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-        <div class="param-nom"><span>👧</span><span>2-ovoz — Qiz (20–25 yosh, British)</span></div>
-        <button type="button" class="param-speed-btn" style="white-space:nowrap;flex-shrink:0;" onclick="gapirtir('Hi there! That sounds lovely — shall we practise a lively conversation right now?', null, 'female_young')" title="2-ovoz (20–25 yosh, British qiz) ni sinash">🔊 Sinash</button>
+        <div class="param-nom"><span>👧</span><span>2-ovoz — Sophie (20–25 yosh, British)</span></div>
+        <button type="button" class="param-speed-btn" style="white-space:nowrap;flex-shrink:0;" onclick="gapirtir('Hi there, I am Sophie! That sounds lovely — shall we practise a lively conversation right now?', null, 'female_young')" title="2-ovoz — Sophie (20–25 yosh, British qiz)">🔊 Sinash</button>
       </div>
       <select id="voice-select-female-young" class="gram-select" style="width:100%;min-height:38px;font-size:13px;" onchange="ttsOvozTanla('female_young', this.value)"></select>
     </div>
@@ -7211,6 +7291,7 @@ function validateProgressSchema(p){
   if (p.ieltsCueCards !== undefined && !_isPlainObj(p.ieltsCueCards)) p.ieltsCueCards = {};
   if (p.writingStats !== undefined && !_isPlainObj(p.writingStats)) p.writingStats = {};
   if (p.certificates !== undefined && !_isPlainObj(p.certificates)) p.certificates = {};
+  if (p.ieltsGoal !== undefined && !_isPlainObj(p.ieltsGoal)) delete p.ieltsGoal;
   if (p.focusSessions !== undefined) {
     p.focusSessions = (typeof p.focusSessions === 'number' && Number.isFinite(p.focusSessions) && p.focusSessions >= 0) ? Math.floor(p.focusSessions) : 0;
   }
@@ -7221,10 +7302,12 @@ function validateAccountSchema(u){
   if (!_isPlainObj(u)) return null;
   const ism = String(u.ism || '').trim().slice(0, 60);
   if (!ism) return null;
+  const rawSub = String(u.sub || u.id || ('user_' + Date.now())).slice(0, 120);
   const out = {
     ism: ism,
     rasm: safeURL(u.rasm),
-    id: String(u.id || ('user_' + Date.now())).slice(0, 120)
+    id: rawSub,
+    sub: rawSub
   };
   if (typeof u.email === 'string' && u.email.trim()) {
     out.email = u.email.trim().slice(0, 120);
@@ -7232,8 +7315,127 @@ function validateAccountSchema(u){
   return out;
 }
 
-/* ================= SAQLASH TIZIMI (localStorage) + SRS + STREAK ================= */
+/* ================= SAQLASH TIZIMI (localStorage) + SRS + STREAK + GOOGLE SUB SYNC ================= */
 const SAQLASH_KALITI='uzlearn_progress_v2';
+function _userStorageKey(subId){
+  const clean = String(subId || '').trim().replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 100);
+  return clean ? ('uzlearn_user_' + clean) : '';
+}
+function _mergeProgressData(localRaw, savedRaw){
+  const a = validateProgressSchema(_isPlainObj(localRaw) ? Object.assign({}, localRaw) : _defaultProgress());
+  const b = validateProgressSchema(_isPlainObj(savedRaw) ? Object.assign({}, savedRaw) : _defaultProgress());
+  const out = validateProgressSchema(Object.assign({}, b, a));
+
+  out.xp = Math.max(a.xp || 0, b.xp || 0);
+  out.jami_takrorlash = Math.max(a.jami_takrorlash || 0, b.jami_takrorlash || 0);
+  out.focusSessions = Math.max(a.focusSessions || 0, b.focusSessions || 0);
+
+  // Streak: eng uzun seriya va eng yangi sana saqlanadi
+  const aDate = (a.streak && a.streak.oxirgi_kun) || '';
+  const bDate = (b.streak && b.streak.oxirgi_kun) || '';
+  out.streak = {
+    joriy: aDate === bDate
+      ? Math.max((a.streak && a.streak.joriy) || 0, (b.streak && b.streak.joriy) || 0)
+      : (aDate > bDate ? ((a.streak && a.streak.joriy) || 0) : ((b.streak && b.streak.joriy) || 0)),
+    eng_uzun: Math.max((a.streak && a.streak.eng_uzun) || 0, (b.streak && b.streak.eng_uzun) || 0),
+    oxirgi_kun: aDate >= bDate ? (aDate || bDate || null) : (bDate || null)
+  };
+  if (out.streak.joriy > out.streak.eng_uzun) out.streak.eng_uzun = out.streak.joriy;
+
+  // Ochilgan darajalar (A1–C1 birlashmasi)
+  out.ochilgan = Array.from(new Set(['A1', ...(b.ochilgan || []), ...(a.ochilgan || [])]));
+
+  // SRS so'zlar: yuqori daraja va keyingi muddatni saqlash
+  const mergedSoz = Object.assign({}, b.sozlar || {});
+  Object.entries(a.sozlar || {}).forEach(([k, v]) => {
+    const prev = mergedSoz[k];
+    if (!prev || (v && (v.level || 0) > (prev.level || 0)) || (v && (v.level || 0) === (prev.level || 0) && (v.keyingi || 0) > (prev.keyingi || 0))) {
+      mergedSoz[k] = v;
+    }
+  });
+  out.sozlar = mergedSoz;
+
+  // SM-2 ma'lumotlari
+  const mergedSm2 = Object.assign({}, b.sm2 || {});
+  Object.entries(a.sm2 || {}).forEach(([k, v]) => {
+    const prev = mergedSm2[k];
+    if (!prev || (v && (v.reps || 0) >= (prev.reps || 0))) mergedSm2[k] = v;
+  });
+  out.sm2 = mergedSm2;
+
+  // Bajarilgan darslar, mashqlar va zaif ro'yxatlar
+  ['gramYechilgan','matnJavob','listeningJavob','gram','alifboDone','irregularVerbs','phrasalVerbs','ieltsCueCards','zaif','zaifGram','zaifIrregular','zaifPhrasal'].forEach(key => {
+    if (_isPlainObj(b[key]) || _isPlainObj(a[key])) {
+      out[key] = Object.assign({}, b[key] || {}, a[key] || {});
+    }
+  });
+
+  // Kunlik statistika (har bir kun bo'yicha maksimal qiymatlar)
+  const mergedKunlik = Object.assign({}, b.kunlik || {});
+  Object.entries(a.kunlik || {}).forEach(([day, rec]) => {
+    const prev = mergedKunlik[day];
+    if (!prev) { mergedKunlik[day] = rec; return; }
+    mergedKunlik[day] = Object.assign({}, prev, rec, {
+      xp: Math.max(prev.xp || 0, rec.xp || 0),
+      savol: Math.max(prev.savol || 0, rec.savol || 0),
+      togri: Math.max(prev.togri || 0, rec.togri || 0)
+    });
+  });
+  out.kunlik = mergedKunlik;
+
+  // Kunlik reja (yuqori kun/daraja + barcha qadamlar birlashmasi)
+  if (_isPlainObj(a.kunlikReja) || _isPlainObj(b.kunlikReja)) {
+    const krA = a.kunlikReja || {};
+    const krB = b.kunlikReja || {};
+    const lvlOrder = ['A1','A2','B1','B2','C1'];
+    const bestLvl = lvlOrder.indexOf(krA.daraja || 'A1') >= lvlOrder.indexOf(krB.daraja || 'A1') ? (krA.daraja || krB.daraja || 'A1') : (krB.daraja || 'A1');
+    const mergedTanish = Object.assign({}, krB.tanishSozlar || {});
+    Object.entries(krA.tanishSozlar || {}).forEach(([k, v]) => {
+      mergedTanish[k] = Object.assign({}, mergedTanish[k] || {}, v || {});
+    });
+    out.kunlikReja = Object.assign({}, krB, krA, {
+      daraja: bestLvl,
+      kun: Math.max(krA.kun || 1, krB.kun || 1),
+      qadamlar: Object.assign({}, krB.qadamlar || {}, krA.qadamlar || {}),
+      tanishSozlar: mergedTanish
+    });
+  }
+
+  // Test tarixi (dublikatlarsiz)
+  const seenT = new Set();
+  const mergedTests = [];
+  [...(Array.isArray(a.testTarix) ? a.testTarix : []), ...(Array.isArray(b.testTarix) ? b.testTarix : [])].forEach(t => {
+    if (!t) return;
+    const sig = `${t.sana}|${t.daraja}|${t.rejim}|${t.togri}|${t.savol}|${t.foiz}`;
+    if (!seenT.has(sig)) { seenT.add(sig); mergedTests.push(t); }
+  });
+  out.testTarix = mergedTests.slice(0, 200);
+
+  // Sertifikatlar birlashmasi (kod bo'yicha yo'qolmaydi)
+  const certA = _isPlainObj(a.certificates) ? a.certificates : {};
+  const certB = _isPlainObj(b.certificates) ? b.certificates : {};
+  const seenC = new Set();
+  const issued = [];
+  [...(Array.isArray(certA.issued) ? certA.issued : []), ...(Array.isArray(certB.issued) ? certB.issued : [])].forEach(c => {
+    if (!c || !c.code || seenC.has(c.code)) return;
+    seenC.add(c.code);
+    issued.push(c);
+  });
+  out.certificates = { name: certA.name || certB.name || '', issued: issued.slice(0, 40) };
+
+  // Writing & IELTS Goal
+  if (_isPlainObj(a.writingStats) || _isPlainObj(b.writingStats)) {
+    const wsA = a.writingStats || {}, wsB = b.writingStats || {};
+    out.writingStats = Object.assign({}, wsB, wsA, {
+      task1Drafts: Object.assign({}, wsB.task1Drafts || {}, wsA.task1Drafts || {})
+    });
+  }
+  if (_isPlainObj(a.ieltsGoal) || _isPlainObj(b.ieltsGoal)) {
+    out.ieltsGoal = Object.assign({}, b.ieltsGoal || {}, a.ieltsGoal || {});
+  }
+
+  return validateProgressSchema(out);
+}
 const SRS_OYLIQ_KUN=[0,1,3,7,14,30]; // level 0..5 -> keyingi ko'rinishgacha necha kun
 const DARAJA_TARTIBI=['A1','A2','B1','B2','C1'];
 /* Grammatika: A1 dan C1 gacha tartib (raqam ID si o'zgarmaydi — taraqqiyot va bog'lanishlar shunga tayanadi) */
@@ -7253,7 +7455,36 @@ function progressYuklash(){
   return safeJSONParse(xom, _defaultProgress(), validateProgressSchema);
 }
 function progressSaqlash(p){
-  try { safeStorageSet(SAQLASH_KALITI, JSON.stringify(p)); } catch(e){}
+  try {
+    const serialized = JSON.stringify(p);
+    safeStorageSet(SAQLASH_KALITI, serialized);
+    if (typeof AKKAUNT !== 'undefined' && AKKAUNT && (AKKAUNT.sub || AKKAUNT.id)) {
+      const uk = _userStorageKey(AKKAUNT.sub || AKKAUNT.id);
+      if (uk) safeStorageSet(uk, serialized);
+    }
+  } catch(e){}
+}
+function googleSubSyncYuklash(subId, silent){
+  const uk = _userStorageKey(subId);
+  if (!uk) return false;
+  const rawSaved = safeStorageGet(uk, '');
+  if (rawSaved) {
+    const savedProg = safeJSONParse(rawSaved, null, validateProgressSchema);
+    if (savedProg) {
+      PROGRESS = _mergeProgressData(PROGRESS, savedProg);
+    }
+  }
+  if (PROGRESS.kunlikReja && PROGRESS.kunlikReja.daraja) {
+    if (typeof joriySozlikDaraja !== 'undefined') joriySozlikDaraja = PROGRESS.kunlikReja.daraja;
+    if (typeof joriyMatnDaraja !== 'undefined') joriyMatnDaraja = PROGRESS.kunlikReja.daraja;
+  }
+  progressSaqlash(PROGRESS);
+  if (typeof xpKorsatkichniYangilash === 'function') xpKorsatkichniYangilash();
+  if (typeof parametrlarUIYangila === 'function') parametrlarUIYangila();
+  if (!silent && typeof _joriyFaolModul !== 'undefined' && typeof modulAlmashtir === 'function') {
+    modulAlmashtir(_joriyFaolModul || 'bosh');
+  }
+  return true;
 }
 let PROGRESS = progressYuklash();
 
@@ -7481,6 +7712,8 @@ function barchaTaymerlarniToxtat(){
   if (typeof mikToxtatStream === 'function') mikToxtatStream();
   if (typeof _spkSprintStop === 'function') _spkSprintStop();
   if (typeof cueCardToxtat === 'function') cueCardToxtat(false);
+  if (typeof ozingniEshitToxtat === 'function') ozingniEshitToxtat(false);
+  if (typeof blitzToxtat === 'function') blitzToxtat();
   if (typeof tezkorToxtat === 'function') tezkorToxtat();
   if (typeof testTaymerId !== 'undefined' && testTaymerId) { clearInterval(testTaymerId); testTaymerId = null; }
   if (typeof _shadowTimerId !== 'undefined' && _shadowTimerId) { clearInterval(_shadowTimerId); _shadowTimerId = null; }
@@ -9158,7 +9391,7 @@ const ALIFBO_OGIZ = {
 };
 /* suhbatlar (7-dars tugagach ochiladi) */
 const ALIFBO_SUHBAT = [
- {nom:"Tanishuv", qator:[["Hi! My name is Ali.","Salom! Mening ismim Ali."],["Nice to meet you, Ali.","Tanishganimdan xursandman, Ali."],["Where are you from?","Qayerdansiz?"],["I am from Uzbekistan.","Men O'zbekistondanman."]]},
+ {nom:"Tanishuv", qator:[["Hi! My name is Sophie.","Salom! Mening ismim Sophie."],["Nice to meet you, Sophie.","Tanishganimdan xursandman, Sophie."],["Where are you from?","Qayerdansiz?"],["I am from London.","Men Londondanman."]]},
  {nom:"Do'konda", qator:[["Hello! Can I help you?","Salom! Yordam bera olamanmi?"],["Yes, I want a book, please.","Ha, menga kitob kerak, iltimos."],["Here you are.","Mana, marhamat."],["Thank you very much.","Katta rahmat."]]},
  {nom:"Yo'lda", qator:[["Excuse me, where is the park?","Kechirasiz, bog' qayerda?"],["Go straight, then turn left.","To'g'ri boring, keyin chapga buriling."],["Thank you!","Rahmat!"],["You are welcome.","Arzimaydi."]]}
 ];
@@ -10544,8 +10777,26 @@ function testKo_rsatish(){
     let ochildiXabar='';
     if(testRejim==='yakuniy' && foiz>=OCHISH_CHEGARASI && darajaTayyor(testDaraja)){
       const keyingi = keyingiDaraja(testDaraja);
+      const cIsm = (PROGRESS.certificates && PROGRESS.certificates.name) || (AKKAUNT && AKKAUNT.ism) || "UzLearn O'quvchisi";
+      const cCode = typeof _sertifikatKodiYasash === 'function' ? _sertifikatKodiYasash(testDaraja, cIsm, bugunSana()) : '';
       if(keyingi && darajaniOchish(keyingi)){
-        ochildiXabar = `<div style="margin-top:18px;padding:14px;background:var(--success-soft);border:1px solid var(--yashil);border-radius:10px;color:var(--yashil);font-weight:600;">🔓 Tabriklaymiz! <strong>${keyingi}</strong> darajasi ochildi!</div>`;
+        ochildiXabar = `<div style="margin-top:18px;padding:16px;background:var(--success-soft);border:1px solid var(--yashil);border-radius:12px;color:var(--success-text);font-weight:600;">
+          🔓 Tabriklaymiz! <strong>${testDaraja}</strong> yakunlandi va <strong>${keyingi}</strong> darajasi ochildi!
+          ${cCode ? `<div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;">
+            <code style="padding:5px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);font-weight:800;color:var(--primary-text);">${akEsc(cCode)}</code>
+            <button type="button" class="reset-tugma" style="min-height:34px;padding:4px 10px;font-size:12px;" onclick="sertifikatKodNusxala('${akEsc(cCode)}', this)">📋 Kodni nusxalash</button>
+            <button type="button" class="uz-v2-btn uz-v2-btn-primary uz-v2-btn-sm" style="min-height:34px;" onclick="sertifikatYuklabOlish('${testDaraja}','cefr')">⬇️ ${testDaraja} Sertifikat</button>
+          </div>` : ''}
+        </div>`;
+      } else if (testDaraja === 'C1' && cCode) {
+        ochildiXabar = `<div style="margin-top:18px;padding:16px;background:var(--warning-soft);border:1.5px solid var(--warning);border-radius:12px;color:var(--warning-text);font-weight:700;">
+          👑 Tabriklaymiz! Siz <strong>CEFR C1 Master</strong> darajasini muvaffaqiyatli yakunladingiz!
+          <div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;">
+            <code style="padding:5px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);font-weight:800;color:var(--primary-text);">${akEsc(cCode)}</code>
+            <button type="button" class="reset-tugma" style="min-height:34px;padding:4px 10px;font-size:12px;" onclick="sertifikatKodNusxala('${akEsc(cCode)}', this)">📋 Kodni nusxalash</button>
+            <button type="button" class="uz-v2-btn uz-v2-btn-primary uz-v2-btn-sm" style="min-height:34px;" onclick="sertifikatYuklabOlish('C1','cefr')">⬇️ C1 Sertifikat (PNG)</button>
+          </div>
+        </div>`;
       }
     }
     document.getElementById('kontent-joy').innerHTML=`
@@ -10986,8 +11237,13 @@ let _ttsKeepAliveTimer = null;
 let _ttsIOSUnlocked = false;
 const _ttsIsMobile = (typeof navigator !== 'undefined') && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
 
-// Exclude male voices when selecting British female voices (only used as last-resort if device has 1 voice total)
-const _TTS_AVOID_MALE_RX = /(^|[^e])\bmale\b|Google UK English Male|Microsoft George|Microsoft Ryan|Microsoft David|Microsoft Mark|Microsoft Guy|Microsoft Andrew|Microsoft Brian|Microsoft Christopher|Microsoft Richard|Microsoft Eric|Microsoft Steffan|\b(Daniel|Arthur|Oliver|George|Ryan|David|Mark|Andrew|Guy|Brian|Christopher|Eric|Aaron|Fred|Gordon|Tom|Rishi|Liam|Richard|Malcolm|Alfie|James|William)\b|en[-_]gb[-_]x[-_](rjs|gbd|gbb)|en[-_]us[-_]x[-_](iol|iom|tpd|iob)/i;
+// QAT'IY ERKAK OVOZLARINI BLOKLASH FILTRI (100% faqat 2 ta British ayol ovozi: Clara & Sophie)
+const _TTS_BLOCK_MALE_RX = /\b(male|man|daniel|george|ryan|oliver|arthur|thomas|james|harry|alfie|charlie|william|david|mark|paul|peter|simon|edward|leo|jack|noah)\b/i;
+const _TTS_AVOID_MALE_RX = /\b(male|man|daniel|george|ryan|oliver|arthur|thomas|james|harry|alfie|charlie|william|david|mark|paul|peter|simon|edward|leo|jack|noah|andrew|guy|brian|christopher|eric|aaron|fred|gordon|tom|rishi|liam|richard|malcolm|steffan)\b|en[-_]gb[-_]x[-_](rjs|gbd|gbb)|en[-_]us[-_]x[-_](iol|iom|tpd|iob)/i;
+function _ttsIsBlockedMaleVoice(v){
+  const key = _voiceKey(v);
+  return _TTS_BLOCK_MALE_RX.test(key) || _TTS_AVOID_MALE_RX.test(key);
+}
 
 // Priority patterns for Voice 1 (female_mature — 40–45yo calm, articulate British woman)
 const TTS_MATURE_PATTERNS = [
@@ -11053,9 +11309,9 @@ function _ttsNormalizeSpeed(val){
 }
 
 function _ttsNormalizeRole(role){
-  if (role === 'male1' || role === 'male') return 'male1';
-  if (role === 'female2' || role === 'female_young' || role === 'young' || role === 'spk2') return 'female_young';
-  // Default narrator across the entire platform: 40–45yo British woman (female_mature / female1)
+  // Faqat 2 ta British ayol ovozi: Sophie (female_young) va Clara (female_mature — default)
+  if (role === 'female2' || role === 'female_young' || role === 'young' || role === 'spk2' || role === 'sophie') return 'female_young';
+  // Barcha qolgan (jumladan bo'sh, noma'lum yoki eski) rollar -> Clara (female_mature)
   return 'female_mature';
 }
 
@@ -11071,13 +11327,13 @@ function _ttsSpeakerMeta(spk, isDialogue){
     return {
       role: 'female_young',
       cls: 'spk-2',
-      badge: '<span class="spk-badge spk-badge-young">👧 Qiz (20–25)</span>'
+      badge: '<span class="spk-badge spk-badge-young">👧 Sophie (20–25)</span>'
     };
   }
   return {
     role: 'female_mature',
     cls: 'spk-1',
-    badge: '<span class="spk-badge spk-badge-mature">👩 Ayol (40–45)</span>'
+    badge: '<span class="spk-badge spk-badge-mature">👩 Clara (40–45)</span>'
   };
 }
 
@@ -11097,16 +11353,14 @@ function _isBritishVoice(v){
 
 function _getEnglishVoices(){
   const all = _ovozlar || [];
-  const primary = all.filter(v => /^en[-_](GB|AU|IE|NZ|US|CA|ZA|IN)/i.test(v.lang || ''));
-  const anyEn = all.filter(v => /^en\b|^en[-_]/i.test(v.lang || ''));
-  const list = primary.length ? primary : anyEn;
-  // Sort British (en-GB) female voices to the top for clean selection & dropdown display
+  const primary = all.filter(v => /^en[-_](GB|AU|IE|NZ|US|CA|ZA|IN)/i.test(v.lang || '') && !_ttsIsBlockedMaleVoice(v));
+  const anyEnFemale = all.filter(v => /^en\b|^en[-_]/i.test(v.lang || '') && !_ttsIsBlockedMaleVoice(v));
+  const list = primary.length ? primary : anyEnFemale;
+  // Sort British (en-GB) female voices strictly to the top
   return [...list].sort((a, b) => {
     const aGB = _isBritishVoice(a) ? 2 : 0;
     const bGB = _isBritishVoice(b) ? 2 : 0;
-    const aNonMale = _TTS_AVOID_MALE_RX.test(_voiceKey(a)) ? 0 : 1;
-    const bNonMale = _TTS_AVOID_MALE_RX.test(_voiceKey(b)) ? 0 : 1;
-    return (bGB + bNonMale) - (aGB + aNonMale);
+    return bGB - aGB;
   });
 }
 
@@ -11297,17 +11551,16 @@ function ttsOvozSelectYangila(){
     const hasGB = enList.some(_isBritishVoice);
     pill.textContent = supported
       ? (hasGB
-        ? '🎧 Audio tayyor · 2 British (en-GB) ayol ovozi (40–45 + 20–25 yosh)'
-        : '🎧 Audio tayyor · 2 ayol ovozi (40–45 yosh ayol + 20–25 yosh qiz)')
+        ? '🎧 Audio tayyor · Clara (40–45) & Sophie (20–25) · British (en-GB)'
+        : '🎧 Audio tayyor · Clara (40–45) & Sophie (20–25) · Faqat ayol ovozlari')
       : "🔇 Bu brauzer ovoz sintezini qo'llamaydi";
   }
   const selMature = document.getElementById('voice-select-female-mature');
   const selYoung = document.getElementById('voice-select-female-young');
   if (!selMature && !selYoung) return;
 
-  // Prefer displaying non-male voices first; include all English voices so users can override if desired
-  const displayVoices = enList.filter(v => !_TTS_AVOID_MALE_RX.test(_voiceKey(v)));
-  const finalList = displayVoices.length ? displayVoices : enList;
+  // Sozlamalar ro'yxatida QAT'IY faqat ayol ovozlari ko'rsatiladi (erkak ovozlari 100% bloklangan)
+  const finalList = enList.filter(v => !_ttsIsBlockedMaleVoice(v));
 
   const sig = finalList.map(v => _voiceId(v)).join('|');
   if (sig !== _ttsLastSelectSig || (selMature && selMature.options.length === 0)) {
@@ -11321,7 +11574,7 @@ function ttsOvozSelectYangila(){
             : `${gbTag}${v.name} (${v.lang})`;
           return `<option value="${escapeHTML(vid)}">${escapeHTML(label)}</option>`;
         }).join('')
-      : '<option value="">British English ovozlari yuklanmoqda...</option>';
+      : '<option value="">British English ayol ovozlari yuklanmoqda...</option>';
     if (selMature) selMature.innerHTML = opts;
     if (selYoung) selYoung.innerHTML = opts;
   }
@@ -11332,6 +11585,11 @@ function ttsOvozSelectYangila(){
 function ttsOvozTanla(role, id){
   ttsToxtat();
   const cleanId = String(id || '').slice(0, 200);
+  // Bloklangan erkak ovozi ID si berilsa qabul qilinmaydi
+  if (_TTS_BLOCK_MALE_RX.test(cleanId) || _TTS_AVOID_MALE_RX.test(cleanId)) {
+    ovozYukla();
+    return;
+  }
   if (_ttsNormalizeRole(role) === 'female_young') {
     safeStorageSet('uzlearn_voice_female_young', cleanId);
   } else {
@@ -11349,24 +11607,11 @@ function inglizOvozProfili(inputRole, currentSpeed){
 
   const sharedVoice = !_ttsHasDistinctYoung;
 
-  if (role === 'male1') {
-    const enVoices = (_ovozlar || []).filter(v => /^en\b/i.test(v.lang || ''));
-    const maleVoice = enVoices.find(v => _isBritishVoice(v) && /Daniel|George|Ryan|Arthur|Oliver|Male/i.test(_voiceKey(v)))
-      || enVoices.find(v => /Daniel|George|Ryan|Arthur|Oliver|David|Mark|Guy|James|Male/i.test(_voiceKey(v)))
-      || _ttsMatureVoice || _ttsYoungVoice || null;
-    const isFallback = !maleVoice || maleVoice === _ttsMatureVoice || maleVoice === _ttsYoungVoice;
-    return {
-      role: 'male1',
-      voice: maleVoice,
-      lang: (maleVoice && maleVoice.lang) ? maleVoice.lang : 'en-GB',
-      pitch: isFallback ? 0.78 : 0.94,
-      rate: Number((spd * 0.96).toFixed(3)),
-      usingSingleVoiceFallback: isFallback
-    };
-  }
-
+  // 2-darajali ovoz: Sophie (female_young, 20–25 yosh, British)
   if (role === 'female_young') {
-    const voice = _ttsYoungVoice || _ttsMatureVoice || null;
+    const voice = (_ttsYoungVoice && !_ttsIsBlockedMaleVoice(_ttsYoungVoice))
+      ? _ttsYoungVoice
+      : ((_ttsMatureVoice && !_ttsIsBlockedMaleVoice(_ttsMatureVoice)) ? _ttsMatureVoice : null);
     return {
       role: 'female_young',
       voice: voice,
@@ -11377,7 +11622,10 @@ function inglizOvozProfili(inputRole, currentSpeed){
     };
   }
 
-  const voice = _ttsMatureVoice || _ttsYoungVoice || null;
+  // Asosiy / default ovoz: Clara (female_mature, 40–45 yosh, British)
+  const voice = (_ttsMatureVoice && !_ttsIsBlockedMaleVoice(_ttsMatureVoice))
+    ? _ttsMatureVoice
+    : ((_ttsYoungVoice && !_ttsIsBlockedMaleVoice(_ttsYoungVoice)) ? _ttsYoungVoice : null);
   return {
     role: 'female_mature',
     voice: voice,
@@ -11714,11 +11962,16 @@ function gKirishJavob(resp){
   try{
     const d=jwtDekod(resp && resp.credential);
     if(!d || !d.sub) throw new Error('sub');
-    AKKAUNT = validateAccountSchema({ism: d.name || d.given_name || 'Foydalanuvchi', rasm: d.picture || '', id: d.sub});
+    AKKAUNT = validateAccountSchema({ism: d.name || d.given_name || 'Foydalanuvchi', rasm: d.picture || '', id: d.sub, sub: d.sub});
     if (!AKKAUNT) throw new Error('account');
     akkauntSaqlash(AKKAUNT);
+    const gm = document.getElementById('google-auth-modal');
+    if (gm) gm.remove();
+    const pf = document.getElementById('profil-forma');
+    if (pf) pf.remove();
+    googleSubSyncYuklash(AKKAUNT.sub);
     akkauntKo_rsatish();
-    ovozXabar('Xush kelibsiz, '+AKKAUNT.ism+'!');
+    ovozXabar('Xush kelibsiz, '+AKKAUNT.ism+'! Progressingiz sinxronlandi.');
   }catch(e){ ovozXabar("Kirishda xato bo'ldi. Qayta urinib ko'ring."); }
 }
 /* Google kutubxonasi yuklangach chaqiriladi (script onload) */
@@ -11816,20 +12069,24 @@ function googleHisobniFaollashtir(){
     if (email && email.includes('@')) ism = email.split('@')[0].slice(0, 60);
     else ism = "O'rganuvchi";
   }
+  const normEmail = (email || (ism.toLowerCase() + '@gmail.com')).toLowerCase().trim();
+  const detSub = 'g_' + (typeof _hwHash4 === 'function' ? _hwHash4(normEmail) : '') + '_' + normEmail.replace(/[^a-z0-9]/g, '').slice(0, 28);
   AKKAUNT = validateAccountSchema({
     ism: ism,
-    email: email || (ism.toLowerCase() + '@gmail.com'),
-    rasm: 'https://lh3.googleusercontent.com/a/default-user',
-    id: 'g_' + Date.now()
+    email: normEmail,
+    rasm: '',
+    id: detSub,
+    sub: detSub
   });
   akkauntSaqlash(AKKAUNT);
+  if (AKKAUNT) googleSubSyncYuklash(AKKAUNT.sub);
   akkauntKo_rsatish();
   qaydYuborishAdminGA(AKKAUNT);
   const m = document.getElementById('google-auth-modal');
   if (m) m.remove();
   const pf = document.getElementById('profil-forma');
   if (pf) pf.remove();
-  ovozXabar("Google orqali muvaffaqiyatli kirdingiz, " + (AKKAUNT ? AKKAUNT.ism : ism) + "!");
+  ovozXabar("Google profili tiklandi va sinxronlandi, " + (AKKAUNT ? AKKAUNT.ism : ism) + "!");
 }
 
 function profilFormaKo_rsatish(){
@@ -11891,9 +12148,11 @@ function profilSaqla(){
   ovozXabar("Xush kelibsiz, " + (AKKAUNT ? AKKAUNT.ism : ism) + "!");
 }
 function akkauntChiqish(){
+  // Chiqishdan oldin joriy progressni uzlearn_user_<sub_id> kalitiga ishonchli saqlab qo'yamiz
+  if (AKKAUNT && (AKKAUNT.sub || AKKAUNT.id)) progressSaqlash(PROGRESS);
   AKKAUNT=null; akkauntSaqlash(null);
   try{ if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); }catch(e){}
-  akkauntKo_rsatish(); ovozXabar('Hisobdan chiqdingiz.');
+  akkauntKo_rsatish(); ovozXabar('Hisobdan chiqdingiz. Progressingiz qurilmada xavfsiz saqlandi.');
   profilFormaKo_rsatish();
 }
 
@@ -11952,7 +12211,7 @@ function gapirtirSekin(soz, jins){ return gapirtir(soz, TTS_SPEED_PRESETS.slow, 
 
 /* ================= O'YINLAR (suhbatga yo'naltirilgan, backend kerak emas) ================= */
 const IBORALAR=[
-["Hello, my name is Ali.","Salom, mening ismim Ali."],["Nice to meet you.","Tanishganimdan xursandman."],["Where are you from?","Siz qayerdansiz?"],["I am from Uzbekistan.","Men O'zbekistondanman."],
+["Hello, my name is Sophie.","Salom, mening ismim Sophie."],["Nice to meet you.","Tanishganimdan xursandman."],["Where are you from?","Siz qayerdansiz?"],["I am from Uzbekistan.","Men O'zbekistondanman."],
 ["How old are you?","Siz necha yoshdasiz?"],["I am twenty years old.","Men yigirma yoshdaman."],["What do you do?","Siz nima bilan shug'ullanasiz?"],["I am a student.","Men talabaman."],
 ["How much is this?","Bu necha pul?"],["It is too expensive.","Bu juda qimmat."],["Do you have a smaller size?","Kichikroq o'lchamingiz bormi?"],["I will take it.","Men buni olaman."],
 ["Can I pay by card?","Karta bilan to'lasam bo'ladimi?"],["A table for two, please.","Ikki kishilik stol, iltimos."],["Can I see the menu, please?","Menyuni ko'rsam bo'ladimi, iltimos?"],["The bill, please.","Hisobni keltiring, iltimos."],
@@ -12046,7 +12305,7 @@ const IBORALAR=[
 
 /* O'yin iboralari qaysi grammatika mavzusiga tegishli (inglizcha matn bo'yicha) */
 const IBORA_MAVZU={
-"Hello, my name is Ali.":6,"Where are you from?":12,"I am from Uzbekistan.":1,"How old are you?":12,"I am twenty years old.":1,
+"Hello, my name is Sophie.":6,"Where are you from?":12,"I am from Uzbekistan.":1,"How old are you?":12,"I am twenty years old.":1,
 "What do you do?":12,"I am a student.":1,"How much is this?":5,"It is too expensive.":32,"Do you have a smaller size?":13,
 "I will take it.":17,"Can I pay by card?":10,"Can I see the menu, please?":10,"This is delicious.":5,
 "Excuse me, where is the station?":12,"Turn left at the corner.":8,"Is it far from here?":1,"How can I get to the airport?":12,
@@ -12071,12 +12330,13 @@ function oyinlarKo_rsatish(){
   const curLvl = (PROGRESS.kunlikReja && PROGRESS.kunlikReja.daraja) || 'A1';
   const dueCnt = typeof sozlarDueRoyxati === 'function' ? (sozlarDueRoyxati(curLvl).due || []).length : 0;
 
-  // 4 ta yuqori samarali, ilmiy asoslangan faol mashq (Active Recall + Context + Syntax + Listening)
+  // Yuqori samarali faol mashqlar (Active Recall + Blitz Duel + Cloze + Syntax + Listening)
   const asosiyMashqlar=[
+    ['tuzoq_blitz','⚡',"O'zbekcha Tuzoqlar: 60s Blitz & Duel","60 soniyada 10 ta eng ko'p uchraydigan o'zbekcha xatoni (I agree, his/her, Did you go) tezkor yeching va #duel havolasi orqali kursdoshingiz bilan bellashing!","60s Blitz & URL Duel",["+10 XP / savol"],"⚔️ Bellashuv","100% oflayn · URL Duel"],
     ['active_type','⌨️',"Faol Eslash (Yozib tarjima)","O'zbekcha ma'no va kontekst beriladi — inglizcha so'zni xotiradan yozib chiqarasiz. Passiv testga qaraganda 2× samarali eslab qolish!","Active Recall",["Har so'zga +8 XP"],"🔥 Tavsiya",dueCnt ? `${dueCnt} ta SRS so'z tayyor` : `${curLvl} · SM-2 ulangan`],
     ['cheksiz_cloze','✏️',"Kontekstual Bo'sh Joy (Auto-Cloze)","90 ta grammatika qoidasidan fe'l, artikl, predlog va modallarni real gap ichida to'g'ri qo'llash mashqi","Grammatika & Kontekst",["Har savolga +5 XP"],"Adaptiv","Xatolar Klinikasiga ulanadi"],
     ['cheksiz_tartib','🧩',"Gap Tuzish (1000+ Cheksiz Tartib)","Aralashgan so'zlardan to'g'ri inglizcha gap yig'ish — sintaksis, so'z tartibi va British audio bilan mustahkamlash","Sintaksis & Tartib",["Har savolga +5 XP"],"1000+ gap","A1–C1 barcha mavzular"],
-    ['tinglash','🎧',"Tinglab Tushunish (Tez Audio)","British English talaffuzni eshiting va ma'nosini tez aniqlang — 0.7x sekin qayta tinglash imkoni bilan","Eshitish refleksi",["Har savolga +5 XP"],"British TTS","2 ayol ovozida"]
+    ['tinglash','🎧',"Tinglab Tushunish (Tez Audio)","British English talaffuzni eshiting va ma'nosini tez aniqlang — 0.7x sekin qayta tinglash imkoni bilan","Eshitish refleksi",["Har savolga +5 XP"],"British TTS","Clara & Sophie"]
   ];
 
   // Qo'shimcha yengil tanaffus o'yinlari (asosiy metodikani chalg'itmasligi uchun yig'ma panelda)
@@ -12093,16 +12353,16 @@ function oyinlarKo_rsatish(){
         <span class="lex-meta-count">Bugun: ${bugun.savol} mashq · +${bugun.xp} XP${weakCnt ? ` · 🩺 ${weakCnt} zaif ustuvor` : ''}</span>
       </div>
       <h2 class="ed-title" style="margin:2px 0 4px;">Amaliy Mashqlar Markazi</h2>
-      <p class="ed-lead" style="margin:0;">Faqat yuqori natija beruvchi 4 ta asosiy mashq: xotiradan yozish, kontekstual cloze, gap tuzish va audio tushunish. Barchasi Xatolar Klinikasiga ulangan.</p>
+      <p class="ed-lead" style="margin:0;">Faqat yuqori natija beruvchi 5 ta asosiy mashq: 60s O'zbekcha tuzoqlar blitz &amp; duel, xotiradan yozish, kontekstual cloze, gap tuzish va audio tushunish. Barchasi Xatolar Klinikasiga ulangan.</p>
     </header>
 
-    <div class="oy-bolim-sarl"><h3>Asosiy metodik mashqlar</h3><span class="belgi">4 ta samarali rejim</span></div>
+    <div class="oy-bolim-sarl"><h3>Asosiy metodik mashqlar</h3><span class="belgi">${asosiyMashqlar.length} ta samarali rejim</span></div>
     <div class="oy-grid oy-grid-4">
       ${asosiyMashqlar.map(([id,ikon,nom,tavsif,fokus,teglar,tavsiya,pastki])=>`
-        <div class="oy-karta" style="${id==='active_type'?'border-color:var(--primary);':''}">
+        <div class="oy-karta" style="${id==='tuzoq_blitz'?'grid-column:1 / -1;border-color:var(--primary);':(id==='active_type'?'border-color:var(--primary);':'')}">
           <div>
             <div class="oy-karta-ust">
-              <div class="oy-ikon" style="${id==='active_type'?'background:var(--primary-soft);border-color:var(--primary);':''}">${ikon}</div>
+              <div class="oy-ikon" style="${id==='tuzoq_blitz'||id==='active_type'?'background:var(--primary-soft);border-color:var(--primary);':''}">${ikon}</div>
               <div class="oy-karta-matn">
                 <div class="oy-nom">${nom}</div>
                 <div class="oy-teglar">
@@ -12157,6 +12417,7 @@ function _adaptiveIboraRoyxat(son){
 function oyinBoshlash(k){
   ttsToxtat();
   mikToxtatStream();
+  if(k==='tuzoq_blitz'){tuzoqBlitzBoshlash(null);return;}
   if(k==='active_type'){activeTypeBoshlash();return;}
   if(k==='cheksiz_tartib'){cheksizBoshlash('tartib');return;}
   if(k==='cheksiz_cloze'){cheksizBoshlash('cloze');return;}
@@ -12529,8 +12790,13 @@ function gapirStudioBoshlash(){
   mikToxtatStream();
   _spkSprintStop();
   if (typeof cueCardToxtat === 'function') cueCardToxtat(false);
+  if (typeof ozingniEshitToxtat === 'function') ozingniEshitToxtat(false);
   if (spkRejim === 'cuecard') {
     if (typeof ieltsCueCardRender === 'function') ieltsCueCardRender();
+    return;
+  }
+  if (spkRejim === 'ozingni_eshit') {
+    if (typeof ozingniEshitRender === 'function') ozingniEshitRender();
     return;
   }
   const allList = spkRoyxatTuz();
@@ -13229,6 +13495,8 @@ function spkSubmitTyped(){
 }
 
 function gapirChiz(){
+  if (spkRejim === 'ozingni_eshit') { ozingniEshitRender(); return; }
+  if (spkRejim === 'cuecard') { ieltsCueCardRender(); return; }
   const aslSozlar = String(O.en).split(/\s+/);
   const normTarget = sozlarTozala(O.en);
   const isGuided = (spkRejim === 'guided3' || spkRejim === 'javob');
@@ -13387,9 +13655,10 @@ function gapirChiz(){
     </div>
 
     <div class="spk-mode-tabs" role="tablist" aria-label="Speaking mashq rejimi">
-      <button type="button" class="spk-mode-tab ${spkRejim==='guided3'||spkRejim==='javob'?'faol':''}" onclick="spkRejim='guided3';gapirStudioBoshlash()">⚡ 3-Daqiqalik Mashq & Gap Tuzish</button>
-      <button type="button" class="spk-mode-tab ${spkRejim==='takrorlash'?'faol':''}" onclick="spkRejim='takrorlash';gapirStudioBoshlash()">🗣️ Tinglab Takrorlash (Shadowing)</button>
-      <button type="button" class="spk-mode-tab ${spkRejim==='cuecard'?'faol':''}" onclick="spkRejim='cuecard';gapirStudioBoshlash()">🎙️ IELTS Cue Card (Part 2)</button>
+      <button type="button" class="spk-mode-tab ${spkRejim==='guided3'||spkRejim==='javob'?'faol':''}" onclick="spkRejim='guided3';gapirStudioBoshlash()">⚡ 3-Daqiqalik Mashq</button>
+      <button type="button" class="spk-mode-tab ${spkRejim==='takrorlash'?'faol':''}" onclick="spkRejim='takrorlash';gapirStudioBoshlash()">🗣️ Shadowing</button>
+      <button type="button" class="spk-mode-tab ${spkRejim==='ozingni_eshit'?'faol':''}" onclick="spkRejim='ozingni_eshit';gapirStudioBoshlash()">🎧 O'zingni eshit</button>
+      <button type="button" class="spk-mode-tab ${spkRejim==='cuecard'?'faol':''}" onclick="spkRejim='cuecard';gapirStudioBoshlash()">🎙️ IELTS Cue Card</button>
     </div>
 
     <details class="studio-drawer" style="margin-bottom:12px;">
@@ -13408,8 +13677,8 @@ function gapirChiz(){
       ${targetSectionHTML}
 
       <div class="spk-voice-row">
-        <button type="button" class="daraja-tugma" style="min-height:38px;padding:6px 12px;font-size:12.5px;" onclick="gapirtir(O.en, null, 'female_mature')">🔊 👩 Ayol (40–45, UK)</button>
-        <button type="button" class="daraja-tugma" style="min-height:38px;padding:6px 12px;font-size:12.5px;" onclick="gapirtir(O.en, null, 'female_young')">🔊 👧 Qiz (20–25, UK)</button>
+        <button type="button" class="daraja-tugma" style="min-height:38px;padding:6px 12px;font-size:12.5px;" onclick="gapirtir(O.en, null, 'female_mature')">🔊 👩 Clara (40–45, UK)</button>
+        <button type="button" class="daraja-tugma" style="min-height:38px;padding:6px 12px;font-size:12.5px;" onclick="gapirtir(O.en, null, 'female_young')">🔊 👧 Sophie (20–25, UK)</button>
         <button type="button" class="daraja-tugma" style="min-height:38px;padding:6px 12px;font-size:12.5px;" onclick="gapirtirSekin(O.en, 'female_mature')">🐢 0.7x</button>
       </div>
 
@@ -13773,15 +14042,15 @@ function tezkorToxtat(){if(O&&O.timer){clearInterval(O.timer);O.timer=null;}}
 
 /* ── MATNLAR: o'qish matnlari (B2, C1) — ingliz tilida, asl matnlar; savol va izohlar o'zbekcha ── */
 const MATNLAR_DB = {
-"A1":[{"id":"a1-1","sarlavha":"My day","matn":"My name is Ali. I am 20 years old. I live in Tashkent. I have a small room. I get up at seven. I eat bread and drink tea. I go to school by bus. School is good. I like my teacher.","savollar":[{"s":"Where does Ali live?","togri":"In Tashkent","chalg":["In Samarkand","In Bukhara","At school"],"izoh":"Matnda Ali Toshkentda yashashi aytilgan."},{"s":"How old is Ali?","togri":"20 years old","chalg":["17 years old","30 years old","12 years old"],"izoh":"'I am 20 years old' — Ali 20 yoshda."},{"s":"What does Ali drink in the morning?","togri":"Tea","chalg":["Milk","Juice","Water"],"izoh":"'I drink tea' — u choy ichadi."},{"s":"How does Ali go to school?","togri":"By bus","chalg":["By car","On foot","By train"],"izoh":"'I go to school by bus' — avtobusda boradi."}]},{"id":"a1-2","sarlavha":"My family","matn":"I have a family. My father is a driver. My mother is a teacher. I have one brother and one sister. My brother is ten. He likes football. My sister likes books. We eat dinner together every evening. We are happy.","savollar":[{"s":"What is the mother's job?","togri":"She is a teacher","chalg":["She is a doctor","She is a driver","She is a cook"],"izoh":"'My mother is a teacher' — onasi o'qituvchi."},{"s":"How many brothers does the speaker have?","togri":"One","chalg":["Two","Three","None"],"izoh":"'I have one brother' — bitta akasi bor."},{"s":"Who likes books?","togri":"The sister","chalg":["The brother","The father","The mother"],"izoh":"'My sister likes books' — opasi kitob yoqtiradi."},{"s":"When do they eat dinner together?","togri":"Every evening","chalg":["Every morning","On Sunday","Never"],"izoh":"'Every evening' — har kechqurun."}]},{"id":"a1-3","sarlavha":"The shop","matn":"Anna goes to the shop. She needs milk, eggs and bread. The shop is near her house. It is open every day. Anna pays with money. The milk is cheap. Anna is happy.","savollar":[{"s":"Where does Anna go?","togri":"To the shop","chalg":["To school","To the park","To the bank"],"izoh":"'Anna goes to the shop' — do'konga boradi."},{"s":"What does she need?","togri":"Milk, eggs and bread","chalg":["Meat and rice","Tea and sugar","Apples and water"],"izoh":"Matnda sut, tuxum va non aytilgan."},{"s":"Is the shop far from her house?","togri":"No, it is near","chalg":["Yes, it is far","It is in another city","It is closed"],"izoh":"'The shop is near her house' — yaqin."},{"s":"Is the milk expensive?","togri":"No, it is cheap","chalg":["Yes, it is expensive","It is free","It is hot"],"izoh":"'The milk is cheap' — sut arzon."}]},{"id":"a1-4","sarlavha":"The weather","matn":"Today it is sunny. The sky is blue. It is warm. I like sunny days. My friend likes winter. He likes snow. Now I am in the park. The birds are singing.","savollar":[{"s":"What is the weather today?","togri":"Sunny","chalg":["Rainy","Snowy","Windy"],"izoh":"'Today it is sunny' — bugun quyoshli."},{"s":"What color is the sky?","togri":"Blue","chalg":["Grey","Red","Black"],"izoh":"'The sky is blue' — osmon ko'k."},{"s":"What season does the friend like?","togri":"Winter","chalg":["Summer","Spring","Autumn"],"izoh":"'My friend likes winter' — do'sti qishni yoqtiradi."},{"s":"Where is the speaker now?","togri":"In the park","chalg":["At school","At home","In the shop"],"izoh":"'Now I am in the park' — hozir bog'da."}]},{"id":"a1-5","sarlavha":"My room","matn":"This is my room. There is a bed, a table and a chair. There is a window too. The window is big. There are three books on the table. My pen is red. My room is clean.","savollar":[{"s":"How many books are on the table?","togri":"Three","chalg":["Two","Five","One"],"izoh":"'There are three books' — uchta kitob."},{"s":"What color is the pen?","togri":"Red","chalg":["Blue","Green","Black"],"izoh":"'My pen is red' — ruchka qizil."},{"s":"Is the window big?","togri":"Yes, it is big","chalg":["No, it is small","It is not there","It is broken"],"izoh":"'The window is big' — deraza katta."},{"s":"What furniture is in the room?","togri":"A bed, a table and a chair","chalg":["A sofa and a TV","A bed and a wardrobe","Two tables"],"izoh":"Matnda karavot, stol va stul aytilgan."}]},{"id":"a1-6","sarlavha":"My friend Bobur","matn":"Bobur is my friend. He is tall and thin. He has black hair. He likes football. He plays football on Sunday. We are in the same class. He is very funny.","savollar":[{"s":"What sport does Bobur like?","togri":"Football","chalg":["Tennis","Swimming","Basketball"],"izoh":"'He likes football' — futbolni yoqtiradi."},{"s":"What color is his hair?","togri":"Black","chalg":["Brown","Blond","Red"],"izoh":"'He has black hair' — sochi qora."},{"s":"When does he play football?","togri":"On Sunday","chalg":["On Monday","Every day","On Friday"],"izoh":"'He plays football on Sunday' — yakshanba kuni."},{"s":"Are they in the same class?","togri":"Yes","chalg":["No","They are in different schools","They are teachers"],"izoh":"'We are in the same class' — bir sinfda."}]}],
-"A2":[{"id":"a2-1","sarlavha":"Last weekend","matn":"Last weekend I visited my grandmother in Samarkand. We went to the market in the morning. I bought some fruit and bread. In the afternoon we cooked lunch together. She told me many stories about her childhood. On Sunday I came back home by train. It was a wonderful trip.","savollar":[{"s":"Where did the speaker go last weekend?","togri":"To Samarkand","chalg":["To Bukhara","To Tashkent","To the sea"],"izoh":"'I visited my grandmother in Samarkand' — Samarqandga borgan."},{"s":"What did they buy at the market?","togri":"Fruit and bread","chalg":["Meat and milk","Clothes and shoes","Books and pens"],"izoh":"'I bought some fruit and bread' — meva va non sotib olgan."},{"s":"How did the speaker come back home?","togri":"By train","chalg":["By bus","By car","On foot"],"izoh":"'I came back home by train' — poyezdda qaytgan."},{"s":"What did the grandmother do?","togri":"She told stories","chalg":["She went to school","She sold fruit","She cooked dinner alone"],"izoh":"'She told me many stories' — hikoyalar aytgan."}]},{"id":"a2-2","sarlavha":"A job interview","matn":"Last month Sara had a job interview at a big company. She was nervous before the interview. She wore her best dress and arrived early. The manager asked her many questions about her experience. She answered clearly and smiled a lot. A week later, the company called her. They offered her the job, and she accepted it.","savollar":[{"s":"How did Sara feel before the interview?","togri":"Nervous","chalg":["Bored","Angry","Very tired"],"izoh":"'She was nervous' — u xavotirda edi."},{"s":"When did the company call her?","togri":"A week later","chalg":["The same day","The next morning","Last year"],"izoh":"'A week later, the company called her' — bir haftadan keyin."},{"s":"What did the company offer her?","togri":"The job","chalg":["A holiday","A new car","A house"],"izoh":"'They offered her the job' — ish taklif qilishgan."},{"s":"What did Sara do early?","togri":"She arrived early","chalg":["She cancelled","She wrote a letter","She called the manager"],"izoh":"'She arrived early' — erta kelgan."}]},{"id":"a2-3","sarlavha":"Learning a new language","matn":"I have been learning English for two years. At first it was very difficult. I could not understand native speakers. Now I can read books and watch films with subtitles. My best method is to practise every day, even for ten minutes. I also make mistakes, but I learn from them. I think English will help me find a better job.","savollar":[{"s":"How long has the speaker been learning English?","togri":"Two years","chalg":["Six months","Ten years","Five days"],"izoh":"'For two years' — ikki yil."},{"s":"What can the speaker do now?","togri":"Read books and watch films with subtitles","chalg":["Speak perfectly","Write a novel","Teach at a university"],"izoh":"'Now I can read books and watch films' — hozir kitob o'qiy oladi."},{"s":"What is the speaker's best method?","togri":"Practise every day","chalg":["Study only on weekends","Watch TV without subtitles","Take a long course once"],"izoh":"'My best method is to practise every day' — har kuni mashq."},{"s":"Why does the speaker want English?","togri":"To find a better job","chalg":["To travel to Japan","To learn a new sport","To read Russian books"],"izoh":"'English will help me find a better job' — yaxshiroq ish topish."}]},{"id":"a2-4","sarlavha":"The plan for next year","matn":"Next year I am going to start my own business. I am going to study marketing in the evenings. My sister is going to help me with the website. We are going to open a small cafe in the city centre. I think it will be hard, but I am excited. My parents are going to support me.","savollar":[{"s":"What is the speaker going to start?","togri":"Their own business","chalg":["A new school","A sports club","A magazine"],"izoh":"'I am going to start my own business' — o'z biznesi."},{"s":"Where will the cafe be?","togri":"In the city centre","chalg":["Near the sea","In the village","At the airport"],"izoh":"'In the city centre' — shahar markazida."},{"s":"Who will help with the website?","togri":"The sister","chalg":["The parents","A friend","A teacher"],"izoh":"'My sister is going to help me' — opasi yordam beradi."},{"s":"How does the speaker feel about the plan?","togri":"Excited, but it will be hard","chalg":["Bored and tired","Angry","Certain it will be easy"],"izoh":"'I think it will be hard, but I am excited' — hayajonli, lekin qiyin."}]},{"id":"a2-5","sarlavha":"A problem at work","matn":"Murat was late for work three times last week. His manager was angry and asked him to come to the office. Murat explained that his bus was always late. The manager listened and offered him a new schedule. Murat was very grateful. Now he arrives on time and his work is better than before.","savollar":[{"s":"How many times was Murat late last week?","togri":"Three times","chalg":["Once","Five times","Twice"],"izoh":"'Three times last week' — uch marta kechikkan."},{"s":"Why was Murat late?","togri":"His bus was always late","chalg":["He overslept every day","He was sick","He lost his keys"],"izoh":"'His bus was always late' — avtobus doim kechikkan."},{"s":"What did the manager offer?","togri":"A new schedule","chalg":["A pay cut","A new office","A holiday"],"izoh":"'Offered him a new schedule' — yangi jadval taklif qilgan."},{"s":"How is Murat's work now?","togri":"Better than before","chalg":["Worse than before","The same as before","He quit"],"izoh":"'His work is better than before' — ishi yaxshilangan."}]},{"id":"a2-6","sarlavha":"A holiday trip","matn":"Last summer my family went to the sea. The weather was hot and the water was clear. We stayed in a small hotel near the beach. Every morning I swam, and in the afternoon I read a book. The food was delicious, but it was more expensive than we thought. It was the best holiday we have ever had.","savollar":[{"s":"Where did the family go last summer?","togri":"To the sea","chalg":["To the mountains","To another country","To their grandparents"],"izoh":"'Went to the sea' — dengizga borishgan."},{"s":"What did the speaker do every morning?","togri":"Swam","chalg":["Read a book","Slept late","Went shopping"],"izoh":"'Every morning I swam' — har ertalab suzgan."},{"s":"What was more expensive than they thought?","togri":"The food","chalg":["The hotel","The sea","The weather"],"izoh":"'The food ... was more expensive than we thought' — ovqat qimmat chiqqan."},{"s":"What did the family think of the holiday?","togri":"It was the best holiday they had","chalg":["It was boring","It was too short","It was a disaster"],"izoh":"'It was the best holiday we have ever had' — eng yaxshi dam olish."}]}],
+"A1":[{"id":"a1-1","sarlavha":"My day","matn":"My name is Clara. I am 20 years old. I live in Tashkent. I have a small room. I get up at seven. I eat bread and drink tea. I go to school by bus. School is good. I like my teacher.","savollar":[{"s":"Where does Clara live?","togri":"In Tashkent","chalg":["In Samarkand","In Bukhara","At school"],"izoh":"Matnda Clara Toshkentda yashashi aytilgan."},{"s":"How old is Clara?","togri":"20 years old","chalg":["17 years old","30 years old","12 years old"],"izoh":"'I am 20 years old' — Clara 20 yoshda."},{"s":"What does Clara drink in the morning?","togri":"Tea","chalg":["Milk","Juice","Water"],"izoh":"'I drink tea' — u choy ichadi."},{"s":"How does Clara go to school?","togri":"By bus","chalg":["By car","On foot","By train"],"izoh":"'I go to school by bus' — avtobusda boradi."}]},{"id":"a1-2","sarlavha":"My family","matn":"I have a family. My father is a driver. My mother is a teacher. I have one brother and one sister. My brother is ten. He likes football. My sister likes books. We eat dinner together every evening. We are happy.","savollar":[{"s":"What is the mother's job?","togri":"She is a teacher","chalg":["She is a doctor","She is a driver","She is a cook"],"izoh":"'My mother is a teacher' — onasi o'qituvchi."},{"s":"How many brothers does the speaker have?","togri":"One","chalg":["Two","Three","None"],"izoh":"'I have one brother' — bitta akasi bor."},{"s":"Who likes books?","togri":"The sister","chalg":["The brother","The father","The mother"],"izoh":"'My sister likes books' — opasi kitob yoqtiradi."},{"s":"When do they eat dinner together?","togri":"Every evening","chalg":["Every morning","On Sunday","Never"],"izoh":"'Every evening' — har kechqurun."}]},{"id":"a1-3","sarlavha":"The shop","matn":"Anna goes to the shop. She needs milk, eggs and bread. The shop is near her house. It is open every day. Anna pays with money. The milk is cheap. Anna is happy.","savollar":[{"s":"Where does Anna go?","togri":"To the shop","chalg":["To school","To the park","To the bank"],"izoh":"'Anna goes to the shop' — do'konga boradi."},{"s":"What does she need?","togri":"Milk, eggs and bread","chalg":["Meat and rice","Tea and sugar","Apples and water"],"izoh":"Matnda sut, tuxum va non aytilgan."},{"s":"Is the shop far from her house?","togri":"No, it is near","chalg":["Yes, it is far","It is in another city","It is closed"],"izoh":"'The shop is near her house' — yaqin."},{"s":"Is the milk expensive?","togri":"No, it is cheap","chalg":["Yes, it is expensive","It is free","It is hot"],"izoh":"'The milk is cheap' — sut arzon."}]},{"id":"a1-4","sarlavha":"The weather","matn":"Today it is sunny. The sky is blue. It is warm. I like sunny days. My friend likes winter. She likes snow. Now I am in the park. The birds are singing.","savollar":[{"s":"What is the weather today?","togri":"Sunny","chalg":["Rainy","Snowy","Windy"],"izoh":"'Today it is sunny' — bugun quyoshli."},{"s":"What color is the sky?","togri":"Blue","chalg":["Grey","Red","Black"],"izoh":"'The sky is blue' — osmon ko'k."},{"s":"What season does the friend like?","togri":"Winter","chalg":["Summer","Spring","Autumn"],"izoh":"'My friend likes winter' — do'sti qishni yoqtiradi."},{"s":"Where is the speaker now?","togri":"In the park","chalg":["At school","At home","In the shop"],"izoh":"'Now I am in the park' — hozir bog'da."}]},{"id":"a1-5","sarlavha":"My room","matn":"This is my room. There is a bed, a table and a chair. There is a window too. The window is big. There are three books on the table. My pen is red. My room is clean.","savollar":[{"s":"How many books are on the table?","togri":"Three","chalg":["Two","Five","One"],"izoh":"'There are three books' — uchta kitob."},{"s":"What color is the pen?","togri":"Red","chalg":["Blue","Green","Black"],"izoh":"'My pen is red' — ruchka qizil."},{"s":"Is the window big?","togri":"Yes, it is big","chalg":["No, it is small","It is not there","It is broken"],"izoh":"'The window is big' — deraza katta."},{"s":"What furniture is in the room?","togri":"A bed, a table and a chair","chalg":["A sofa and a TV","A bed and a wardrobe","Two tables"],"izoh":"Matnda karavot, stol va stul aytilgan."}]},{"id":"a1-6","sarlavha":"My friend Sophie","matn":"Sophie is my friend. She is tall and cheerful. She has black hair. She likes tennis. She plays tennis on Sunday. We are in the same class. She is very funny.","savollar":[{"s":"What sport does Sophie like?","togri":"Tennis","chalg":["Football","Swimming","Basketball"],"izoh":"'She likes tennis' — tennisni yoqtiradi."},{"s":"What color is her hair?","togri":"Black","chalg":["Brown","Blond","Red"],"izoh":"'She has black hair' — sochi qora."},{"s":"When does she play tennis?","togri":"On Sunday","chalg":["On Monday","Every day","On Friday"],"izoh":"'She plays tennis on Sunday' — yakshanba kuni."},{"s":"Are they in the same class?","togri":"Yes","chalg":["No","They are in different schools","They are teachers"],"izoh":"'We are in the same class' — bir sinfda."}]}],
+"A2":[{"id":"a2-1","sarlavha":"Last weekend","matn":"Last weekend I visited my grandmother in Samarkand. We went to the market in the morning. I bought some fruit and bread. In the afternoon we cooked lunch together. She told me many stories about her childhood. On Sunday I came back home by train. It was a wonderful trip.","savollar":[{"s":"Where did the speaker go last weekend?","togri":"To Samarkand","chalg":["To Bukhara","To Tashkent","To the sea"],"izoh":"'I visited my grandmother in Samarkand' — Samarqandga borgan."},{"s":"What did they buy at the market?","togri":"Fruit and bread","chalg":["Meat and milk","Clothes and shoes","Books and pens"],"izoh":"'I bought some fruit and bread' — meva va non sotib olgan."},{"s":"How did the speaker come back home?","togri":"By train","chalg":["By bus","By car","On foot"],"izoh":"'I came back home by train' — poyezdda qaytgan."},{"s":"What did the grandmother do?","togri":"She told stories","chalg":["She went to school","She sold fruit","She cooked dinner alone"],"izoh":"'She told me many stories' — hikoyalar aytgan."}]},{"id":"a2-2","sarlavha":"A job interview","matn":"Last month Sara had a job interview at a big company. She was nervous before the interview. She wore her best dress and arrived early. The manager asked her many questions about her experience. She answered clearly and smiled a lot. A week later, the company called her. They offered her the job, and she accepted it.","savollar":[{"s":"How did Sara feel before the interview?","togri":"Nervous","chalg":["Bored","Angry","Very tired"],"izoh":"'She was nervous' — u xavotirda edi."},{"s":"When did the company call her?","togri":"A week later","chalg":["The same day","The next morning","Last year"],"izoh":"'A week later, the company called her' — bir haftadan keyin."},{"s":"What did the company offer her?","togri":"The job","chalg":["A holiday","A new car","A house"],"izoh":"'They offered her the job' — ish taklif qilishgan."},{"s":"What did Sara do early?","togri":"She arrived early","chalg":["She cancelled","She wrote a letter","She called the manager"],"izoh":"'She arrived early' — erta kelgan."}]},{"id":"a2-3","sarlavha":"Learning a new language","matn":"I have been learning English for two years. At first it was very difficult. I could not understand native speakers. Now I can read books and watch films with subtitles. My best method is to practise every day, even for ten minutes. I also make mistakes, but I learn from them. I think English will help me find a better job.","savollar":[{"s":"How long has the speaker been learning English?","togri":"Two years","chalg":["Six months","Ten years","Five days"],"izoh":"'For two years' — ikki yil."},{"s":"What can the speaker do now?","togri":"Read books and watch films with subtitles","chalg":["Speak perfectly","Write a novel","Teach at a university"],"izoh":"'Now I can read books and watch films' — hozir kitob o'qiy oladi."},{"s":"What is the speaker's best method?","togri":"Practise every day","chalg":["Study only on weekends","Watch TV without subtitles","Take a long course once"],"izoh":"'My best method is to practise every day' — har kuni mashq."},{"s":"Why does the speaker want English?","togri":"To find a better job","chalg":["To travel to Japan","To learn a new sport","To read Russian books"],"izoh":"'English will help me find a better job' — yaxshiroq ish topish."}]},{"id":"a2-4","sarlavha":"The plan for next year","matn":"Next year I am going to start my own business. I am going to study marketing in the evenings. My sister is going to help me with the website. We are going to open a small cafe in the city centre. I think it will be hard, but I am excited. My parents are going to support me.","savollar":[{"s":"What is the speaker going to start?","togri":"Their own business","chalg":["A new school","A sports club","A magazine"],"izoh":"'I am going to start my own business' — o'z biznesi."},{"s":"Where will the cafe be?","togri":"In the city centre","chalg":["Near the sea","In the village","At the airport"],"izoh":"'In the city centre' — shahar markazida."},{"s":"Who will help with the website?","togri":"The sister","chalg":["The parents","A friend","A teacher"],"izoh":"'My sister is going to help me' — opasi yordam beradi."},{"s":"How does the speaker feel about the plan?","togri":"Excited, but it will be hard","chalg":["Bored and tired","Angry","Certain it will be easy"],"izoh":"'I think it will be hard, but I am excited' — hayajonli, lekin qiyin."}]},{"id":"a2-5","sarlavha":"A problem at work","matn":"Clara was late for work three times last week. Her manager was unhappy and asked her to come to the office. Clara explained that her bus was always late. The manager listened and offered her a new schedule. Clara was very grateful. Now she arrives on time and her work is better than before.","savollar":[{"s":"How many times was Clara late last week?","togri":"Three times","chalg":["Once","Five times","Twice"],"izoh":"'Three times last week' — uch marta kechikkan."},{"s":"Why was Clara late?","togri":"Her bus was always late","chalg":["She overslept every day","She was sick","She lost her keys"],"izoh":"'Her bus was always late' — avtobus doim kechikkan."},{"s":"What did the manager offer?","togri":"A new schedule","chalg":["A pay cut","A new office","A holiday"],"izoh":"'Offered her a new schedule' — yangi jadval taklif qilgan."},{"s":"How is Clara's work now?","togri":"Better than before","chalg":["Worse than before","The same as before","She quit"],"izoh":"'Her work is better than before' — ishi yaxshilangan."}]},{"id":"a2-6","sarlavha":"A holiday trip","matn":"Last summer my family went to the sea. The weather was hot and the water was clear. We stayed in a small hotel near the beach. Every morning I swam, and in the afternoon I read a book. The food was delicious, but it was more expensive than we thought. It was the best holiday we have ever had.","savollar":[{"s":"Where did the family go last summer?","togri":"To the sea","chalg":["To the mountains","To another country","To their grandparents"],"izoh":"'Went to the sea' — dengizga borishgan."},{"s":"What did the speaker do every morning?","togri":"Swam","chalg":["Read a book","Slept late","Went shopping"],"izoh":"'Every morning I swam' — har ertalab suzgan."},{"s":"What was more expensive than they thought?","togri":"The food","chalg":["The hotel","The sea","The weather"],"izoh":"'The food ... was more expensive than we thought' — ovqat qimmat chiqqan."},{"s":"What did the family think of the holiday?","togri":"It was the best holiday they had","chalg":["It was boring","It was too short","It was a disaster"],"izoh":"'It was the best holiday we have ever had' — eng yaxshi dam olish."}]}],
 "B1":[
-{id:"b1-1", sarlavha:"A new bike for Tom",
- matn:"Tom had wanted a bike for a long time. Every day he saw other children riding past his house, and he felt a little sad. Last month his parents finally agreed to buy one. They went to a shop in the city centre, and Tom chose a blue bike with a bell. He rode it home very carefully because the traffic was busy. Now he rides it to school every morning, and he says it is the best thing he has ever owned. His grandfather gave him a helmet for his birthday, and now he never rides without it. His friends say the bike is very fast, but Tom only goes as fast as he feels safe.",
+{id:"b1-1", sarlavha:"A new bike for Sophie",
+ matn:"Sophie had wanted a bike for a long time. Every day she saw other children riding past her house, and she felt a little sad. Last month her parents finally agreed to buy one. They went to a shop in the city centre, and Sophie chose a blue bike with a bell. She rode it home very carefully because the traffic was busy. Now she rides it to school every morning, and she says it is the best thing she has ever owned. Her grandmother gave her a helmet for her birthday, and now she never rides without it. Her friends say the bike is very fast, but Sophie only goes as fast as she feels safe.",
  savollar:[
-  {s:"Why did Tom feel sad?", togri:"He did not have a bike", chalg:["He had no friends","He was ill","He lost his bike"], izoh:"Matnda Tom velosipedi yo'qligi uchun g'amgin bo'lgani aytilgan."},
-  {s:"Where did Tom's parents buy the bike?", togri:"In a shop in the city centre", chalg:["At school","Online","From a neighbour"], izoh:"Matnda ular shaharning markazidagi do'konga borgani yozilgan."},
-  {s:"How does Tom go to school now?", togri:"On his bike", chalg:["By bus","On foot","By car"], izoh:"Hozir Tom maktabga velosipedda boradi."}
+  {s:"Why did Sophie feel sad?", togri:"She did not have a bike", chalg:["She had no friends","She was ill","She lost her bike"], izoh:"Matnda Sophie velosipedi yo'qligi uchun g'amgin bo'lgani aytilgan."},
+  {s:"Where did Sophie's parents buy the bike?", togri:"In a shop in the city centre", chalg:["At school","Online","From a neighbour"], izoh:"Matnda ular shaharning markazidagi do'konga borgani yozilgan."},
+  {s:"How does Sophie go to school now?", togri:"On her bike", chalg:["By bus","On foot","By car"], izoh:"Hozir Sophie maktabga velosipedda boradi."}
  ]},
 {id:"b1-2", sarlavha:"Why I started running",
  matn:"Two years ago I could not run for more than five minutes. I was often tired, and I did not enjoy sport at all. Then my friend invited me to join a small running club in the park. At first it was difficult, and I wanted to stop many times. However, the other members were friendly and encouraged me to keep going. Slowly my fitness improved. Now I run three times a week, and I feel more energetic than ever. Now I even help new members with their training. I have also made friends from many different countries, which I never expected when I started.",
@@ -13974,8 +14243,10 @@ function ieltsHubKo_rsatish(){
   document.getElementById('kontent-joy').innerHTML = `
     <div class="sahifa-sarlavha">
       <h2>🎓 IELTS Master Hub — 8.0+ Band Strategiyalari</h2>
-      <p>IELTS Academic va General Training uchun rasmiy Band Score kalkulyatori, 4 ta skill bo'yicha oltin qoidalar, shablonlar va to'g'ridan-to'g'ri amaliy testlar.</p>
+      <p>IELTS Academic va General Training uchun maqsad va kunlik normativ kalkulyatori, Band Score hisoblagichi hamda 4 ta skill bo'yicha amaliy strategiyalar.</p>
     </div>
+
+    ${typeof ieltsMaqsadKalkulyatorHTML === 'function' ? ieltsMaqsadKalkulyatorHTML(false) : ''}
 
     <!-- 1. Rasmiy IELTS Band Score Kalkulyatori -->
     <div class="test-karta" style="max-width:none;padding:24px;margin-bottom:20px;">
@@ -14726,6 +14997,7 @@ function kunlikRejaEkraniKo_rsatish(){
     ${todayCardHTML}
     ${path4HTML}
     <div id="loop-active-stage">${bodyHTML}</div>
+    ${typeof ieltsMaqsadKalkulyatorHTML === 'function' ? ieltsMaqsadKalkulyatorHTML(true) : ''}
     ${typeof _kunlikTuzoqKartaHTML === 'function' ? _kunlikTuzoqKartaHTML() : ''}
     <div class="studio-drawers">
       ${clinicDrawerHTML}
@@ -15766,30 +16038,30 @@ const LISTENING_DB = {
       daraja: "B2",
       sarlavha: "Renewable Energy Research Tutorial",
       ieltsType: "IELTS Part 3 · 2-Voice Academic Tutorial",
-      kontekst: "Professor Hayes (👩 Ayol, 40–45 yosh, British) va tadqiqotchi talaba Elena (👧 Qiz, 20–25 yosh, British) qayta tiklanuvchi energiya loyihasi hamda tadqiqot metodologiyasini muhokama qilmoqda.",
+      kontekst: "Professor Clara Hayes (👩 Ayol, 40–45 yosh, British) va tadqiqotchi talaba Sophie (👧 Qiz, 20–25 yosh, British) qayta tiklanuvchi energiya loyihasi hamda tadqiqot metodologiyasini muhokama qilmoqda.",
       duration: "2 min 30 sek",
       audioLines: [
-        { spk: 1, nom: "Professor Hayes", txt: "Good afternoon, Elena. How is your comparative study on solar versus offshore wind energy progressing?" },
-        { spk: 2, nom: "Elena (Researcher)", txt: "Well Professor, we have gathered extensive statistical data from southern European solar farms, but we are struggling to establish consistent metrics for offshore wind turbines." },
-        { spk: 1, nom: "Professor Hayes", txt: "What seems to be the main obstacle in modelling the wind output?" },
-        { spk: 2, nom: "Elena (Researcher)", txt: "The primary hurdle is seasonal wind variance. In winter, output peaks, yet unpredictable summer calms distort our year-round efficiency model." },
-        { spk: 1, nom: "Professor Hayes", txt: "That is a well-documented phenomenon. Rather than attempting to average out the fluctuations, I advise you to incorporate battery storage capacity into your simulation." },
-        { spk: 2, nom: "Elena (Researcher)", txt: "That makes complete sense! Modern lithium-iron and flow batteries can smooth out the grid supply significantly." },
-        { spk: 1, nom: "Professor Hayes", txt: "Precisely. Also, ensure your literature review cites peer-reviewed journals published within the last three years, as technology in this sector evolves rapidly." },
-        { spk: 2, nom: "Elena (Researcher)", txt: "Understood. I will revise our analytical framework and submit the updated draft by next Wednesday." }
+        { spk: 1, nom: "Prof. Clara Hayes", txt: "Good afternoon, Sophie. How is your comparative study on solar versus offshore wind energy progressing?" },
+        { spk: 2, nom: "Sophie (Researcher)", txt: "Well Professor, we have gathered extensive statistical data from southern European solar farms, but we are struggling to establish consistent metrics for offshore wind turbines." },
+        { spk: 1, nom: "Prof. Clara Hayes", txt: "What seems to be the main obstacle in modelling the wind output?" },
+        { spk: 2, nom: "Sophie (Researcher)", txt: "The primary hurdle is seasonal wind variance. In winter, output peaks, yet unpredictable summer calms distort our year-round efficiency model." },
+        { spk: 1, nom: "Prof. Clara Hayes", txt: "That is a well-documented phenomenon. Rather than attempting to average out the fluctuations, I advise you to incorporate battery storage capacity into your simulation." },
+        { spk: 2, nom: "Sophie (Researcher)", txt: "That makes complete sense! Modern lithium-iron and flow batteries can smooth out the grid supply significantly." },
+        { spk: 1, nom: "Prof. Clara Hayes", txt: "Precisely. Also, ensure your literature review cites peer-reviewed journals published within the last three years, as technology in this sector evolves rapidly." },
+        { spk: 2, nom: "Sophie (Researcher)", txt: "Understood. I will revise our analytical framework and submit the updated draft by next Wednesday." }
       ],
       savollar: [
         {
           tur: "mcq",
-          s: "What main challenge did Elena face regarding offshore wind turbines?",
+          s: "What main challenge did Sophie face regarding offshore wind turbines?",
           togri: "Unpredictable seasonal wind variations",
           chalg: ["Unpredictable seasonal wind variations", "Excessive maintenance costs", "Lack of solar data", "Government regulations"],
-          izoh: "Elena mentions: 'the primary hurdle is seasonal wind variance'.",
+          izoh: "Sophie mentions: 'the primary hurdle is seasonal wind variance'.",
           evidenceLine: 3
         },
         {
           tur: "tfng",
-          s: "Professor Hayes advised Elena to exclude storage batteries from the model.",
+          s: "Professor Clara Hayes advised Sophie to exclude storage batteries from the model.",
           togri: "FALSE",
           izoh: "Professor specifically advises: 'incorporate battery storage capacity into your simulation'.",
           evidenceLine: 4
@@ -15800,14 +16072,14 @@ const LISTENING_DB = {
           qator: "Sources must be published within the last ______ years.",
           togri: "three",
           chalg: ["three", "five", "two", "ten"],
-          izoh: "Professor Hayes: 'published within the last three years'.",
+          izoh: "Professor Clara Hayes: 'published within the last three years'.",
           evidenceLine: 6
         },
         {
           tur: "tfng",
-          s: "Elena agreed to submit the revised draft by next Wednesday.",
+          s: "Sophie agreed to submit the revised draft by next Wednesday.",
           togri: "TRUE",
-          izoh: "Elena confirms: 'I will submit the updated draft by next Wednesday'.",
+          izoh: "Sophie confirms: 'I will submit the updated draft by next Wednesday'.",
           evidenceLine: 7
         }
       ]
@@ -15861,16 +16133,16 @@ const LISTENING_DB = {
       daraja: "C1",
       sarlavha: "Sleep Architecture and Memory Consolidation",
       ieltsType: "IELTS Part 4 · 2-Voice Neuroscience Seminar",
-      kontekst: "Kafedra mudiri Prof. Bennett (👩 Ayol, 40–45 yosh, British) va doktorant Nadia (👧 Qiz, 20–25 yosh, British) uyqu fazalari hamda xotirani mustahkamlash mexanizmlarini tahlil qilmoqda.",
+      kontekst: "Kafedra mudiri Prof. Clara Bennett (👩 Ayol, 40–45 yosh, British) va doktorant Sophie (👧 Qiz, 20–25 yosh, British) uyqu fazalari hamda xotirani mustahkamlash mexanizmlarini tahlil qilmoqda.",
       duration: "3 min 00 sek",
       audioLines: [
-        { spk: 1, nom: "Prof. Bennett", txt: "Good morning, everyone. Today we examine the neurobiological relationship between sleep architecture and declarative memory consolidation. For decades, sleep was erroneously regarded as a passive state of physiological quiescence, yet recent neuroimaging has debunked this assumption." },
-        { spk: 2, nom: "Nadia (PhD Researcher)", txt: "That shift in consensus is remarkable, Professor. Could you clarify what occurs during non-rapid eye movement, or NREM slow-wave sleep?" },
-        { spk: 1, nom: "Prof. Bennett", txt: "During NREM slow-wave sleep, high-amplitude delta waves synchronise neural firing across the neocortex." },
-        { spk: 2, nom: "Nadia (PhD Researcher)", txt: "And in our lab recordings, this process facilitates an active dialogue between the hippocampus, which serves as a temporary storage buffer, and the cerebral cortex, where long-term semantic knowledge resides." },
-        { spk: 1, nom: "Prof. Bennett", txt: "Exactly right. Now, Nadia, how does REM sleep differ from slow-wave sleep in shaping those memories?" },
-        { spk: 2, nom: "Nadia (PhD Researcher)", txt: "Conversely, REM sleep appears uniquely tailored to affective recalibration and procedural mastery, dampening emotional charge while preserving factual content." },
-        { spk: 1, nom: "Prof. Bennett", txt: "Precisely. Consequently, chronic sleep deprivation not only impairs immediate cognitive throughput, but irreversibly degrades synaptic consolidation." }
+        { spk: 1, nom: "Prof. Clara Bennett", txt: "Good morning, everyone. Today we examine the neurobiological relationship between sleep architecture and declarative memory consolidation. For decades, sleep was erroneously regarded as a passive state of physiological quiescence, yet recent neuroimaging has debunked this assumption." },
+        { spk: 2, nom: "Sophie (PhD Researcher)", txt: "That shift in consensus is remarkable, Professor. Could you clarify what occurs during non-rapid eye movement, or NREM slow-wave sleep?" },
+        { spk: 1, nom: "Prof. Clara Bennett", txt: "During NREM slow-wave sleep, high-amplitude delta waves synchronise neural firing across the neocortex." },
+        { spk: 2, nom: "Sophie (PhD Researcher)", txt: "And in our lab recordings, this process facilitates an active dialogue between the hippocampus, which serves as a temporary storage buffer, and the cerebral cortex, where long-term semantic knowledge resides." },
+        { spk: 1, nom: "Prof. Clara Bennett", txt: "Exactly right. Now, Sophie, how does REM sleep differ from slow-wave sleep in shaping those memories?" },
+        { spk: 2, nom: "Sophie (PhD Researcher)", txt: "Conversely, REM sleep appears uniquely tailored to affective recalibration and procedural mastery, dampening emotional charge while preserving factual content." },
+        { spk: 1, nom: "Prof. Clara Bennett", txt: "Precisely. Consequently, chronic sleep deprivation not only impairs immediate cognitive throughput, but irreversibly degrades synaptic consolidation." }
       ],
       savollar: [
         {
@@ -15878,7 +16150,7 @@ const LISTENING_DB = {
           s: "What historical misconception about sleep has modern neuroimaging disproved?",
           togri: "That sleep is a passive state of inactivity",
           chalg: ["That sleep is a passive state of inactivity", "That REM sleep preserves emotional charge", "That delta waves harm the cortex", "That the hippocampus is permanent storage"],
-          izoh: "Prof. Bennett: 'sleep was erroneously regarded as a passive state of physiological quiescence, yet recent neuroimaging has debunked this assumption'.",
+          izoh: "Prof. Clara Bennett: 'sleep was erroneously regarded as a passive state of physiological quiescence, yet recent neuroimaging has debunked this assumption'.",
           evidenceLine: 0
         },
         {
@@ -15887,7 +16159,7 @@ const LISTENING_DB = {
           qator: "The hippocampus functions as a temporary storage ______ before transferring data to the cortex.",
           togri: "buffer",
           chalg: ["buffer", "cortex", "memory", "wave"],
-          izoh: "Nadia states: 'the hippocampus, which serves as a temporary storage buffer'.",
+          izoh: "Sophie states: 'the hippocampus, which serves as a temporary storage buffer'.",
           evidenceLine: 3
         },
         {
@@ -18054,7 +18326,7 @@ function morfologiyaKo_rsatish(){
 YOZISH_DB.darajalar.push(
  {daraja:"A1", mavzu:"Do'stimga xat (email)", matn:"Hi Sara,\n\nHow are you? I am fine. I am in Samarkand now with my family. The city is very old and beautiful. We visit the Registan every day. The food is good, and I like the bread here very much.\n\nPlease write to me soon.\n\nSee you,\nAziza", izoh:["Salomlashish va xayrlashish: Hi / See you","Present simple va present continuous: I am in, We visit","Oddiy, qisqa gaplar; har bir gap bitta fikr","very much, very old — kuchaytiruvchi so'zlar"]},
  {daraja:"A2", mavzu:"Dam olish kunim (hikoya)", matn:"Last Saturday I went to the mountains with my friends. We left home at seven in the morning. The road was long, but the view was amazing. We walked for three hours and had a picnic near a river. In the afternoon it started to rain, so we went back to the car quickly. It was a tiring day, but I really enjoyed it.", izoh:["O'tgan oddiy zamon: went, left, had, walked","Vaqt ketma-ketligi: in the morning, after, in the afternoon","Sabab va qarama-qarshilik: so, but","really enjoyed — his bildiruvchi so'z"]},
- {daraja:"B1", mavzu:"Rasmiy shikoyat xati", matn:"Dear Mr Karimov,\n\nI am writing to complain about the delivery of my order (No. 4521). It was supposed to arrive on 5 May, but it has not come yet. I called customer service twice, but nobody answered. I would be grateful if you could check the status of my order and let me know when it will be delivered. If the problem is not solved by Friday, I will ask for a full refund.\n\nYours sincerely,\nNodira Rahimova", izoh:["Rasmiy xat: Dear Mr ... / Yours sincerely","I am writing to complain — maqsadni aniq aytish","be supposed to — kutilgan narsa va haqiqat","I would be grateful if ... — muloyim so'rov; If ... will ... — shart"]},
+ {daraja:"B1", mavzu:"Rasmiy shikoyat xati", matn:"Dear Ms Clara Bennett,\n\nI am writing to complain about the delivery of my order (No. 4521). It was supposed to arrive on 5 May, but it has not come yet. I called customer service twice, but nobody answered. I would be grateful if you could check the status of my order and let me know when it will be delivered. If the problem is not solved by Friday, I will ask for a full refund.\n\nYours sincerely,\nSophie Turner", izoh:["Rasmiy xat: Dear Ms ... / Yours sincerely","I am writing to complain — maqsadni aniq aytish","be supposed to — kutilgan narsa va haqiqat","I would be grateful if ... — muloyim so'rov; If ... will ... — shart"]},
  {daraja:"B2", mavzu:"Restoran sharhi (review)", matn:"The new place near the river is far better than I expected. The atmosphere is calm and the staff are friendly, though the service can be slow at weekends. The main dishes are generous and beautifully presented. The lamb was the best I have had in the city, although the desserts are less impressive than the starters. Compared with other restaurants in the area, the prices are fair. I would definitely recommend it, especially for a quiet dinner, but I would book in advance.", izoh:["Taqqoslash: better than, compared with, less impressive than","Qarama-qarshilik va cheklov: though, although","Kuchaytirilgan baho: far better, definitely recommend","Ob-havo emas, his: calm, generous, beautifully presented"]},
  {daraja:"C1", mavzu:"Shaxsiy mulohaza (tahliliy)", matn:"Looking back, I am struck by how little I understood about failure at the start of my career. I had assumed that setbacks were signs of incompetence; only later did I recognise them as the raw material of learning. Rarely have I been so mistaken about a single idea. Had I not been forced to rethink my approach, I would probably still be repeating the same errors, convinced of my own competence. The lesson, if there is one, is not that failure is pleasant, but that it is informative.", izoh:["Inversiya: Only later did I ..., Rarely have I ..., Had I not been ...","Nozik baho: little I understood, the raw material of learning","Murakkab gap va xulosa: The lesson, if there is one, ...","Mavzu uchun aniq so'zlar: setbacks, incompetence, convinced"]}
 );
@@ -19076,7 +19348,7 @@ function cheksizClozeJavob(oi){
 const _DICT_STATE = {
   daraja: null,
   tezlik: 'normal', // 'slow' (0.7x) | 'normal' (1.0x)
-  diktor: 'female1', // 'male1' | 'female1' | 'female2'
+  diktor: 'female_mature', // Faqat 2 British ayol ovozi: 'female_mature' (Clara) | 'female_young' (Sophie)
   tarjimaKorsat: false,
   joriy: null,
   korilgan: new Set(),
@@ -19286,9 +19558,8 @@ function dictationRender(){
         </div>
 
         <div class="uz-v2-row" style="margin-bottom:14px;">
-          <button type="button" class="uz-v2-pill ${st.diktor === 'male1' ? 'faol' : ''}" onclick="_DICT_STATE.diktor='male1';dictationRender();">👨 Erkak (male1)</button>
-          <button type="button" class="uz-v2-pill ${st.diktor === 'female1' ? 'faol' : ''}" onclick="_DICT_STATE.diktor='female1';dictationRender();">👩 Ayol 1 (female1)</button>
-          <button type="button" class="uz-v2-pill ${st.diktor === 'female2' ? 'faol' : ''}" onclick="_DICT_STATE.diktor='female2';dictationRender();">👧 Ayol 2 (female2)</button>
+          <button type="button" class="uz-v2-pill ${st.diktor !== 'female_young' && st.diktor !== 'female2' ? 'faol' : ''}" onclick="_DICT_STATE.diktor='female_mature';dictationRender();">👩 Clara (40–45, UK)</button>
+          <button type="button" class="uz-v2-pill ${st.diktor === 'female_young' || st.diktor === 'female2' ? 'faol' : ''}" onclick="_DICT_STATE.diktor='female_young';dictationRender();">👧 Sophie (20–25, UK)</button>
         </div>
 
         <div class="uz-v2-row">
@@ -19623,7 +19894,10 @@ const UZBEK_TUZOQLAR = [
   { uz: "qahva uchun pul to'lamoq", xato: "pay a coffee", togri: "pay for a coffee", misol: "Let me pay for the coffee.", izoh: "Xarid qilingan narsadan oldin 'for' qo'yiladi: 'pay for something'." },
   { uz: "uylanmoq / turmushga chiqmoq", xato: "marry with him", togri: "marry him", misol: "She is going to marry him next month.", izoh: "'Marry' fe'lidan keyin 'with' predlogi qo'yilmaydi!" },
   { uz: "tushuntirib bermoq", xato: "explain me", togri: "explain to me", misol: "Can you explain this rule to me?", izoh: "'Explain' dan keyin kimga ekani 'to' bilan aytiladi: 'explain to me'." },
-  { uz: "ishga kech qolmoq", xato: "late to work", togri: "late for work", misol: "I don't want to be late for work.", izoh: "Kech qolishda 'to' emas, 'late for' ishlatiladi." }
+  { uz: "ishga kech qolmoq", xato: "late to work", togri: "late for work", misol: "I don't want to be late for work.", izoh: "Kech qolishda 'to' emas, 'late for' ishlatiladi." },
+  { uz: "men roziman / qo'shilaman", xato: "I am agree", togri: "I agree", misol: "I agree with your idea completely.", izoh: "'Agree' — oddiy fe'l, sifat emas! Shuning uchun oldidan 'am/is/are' qo'yilmaydi: 'I agree'." },
+  { uz: "uning kitobi (qiz bola uchun)", xato: "his book (for a girl)", togri: "her book", misol: "Sophie forgot her book on the desk.", izoh: "O'zbek tilida 'uning' bitta so'z, lekin ingliz tilida ayol/qiz uchun 'her', erkak uchun 'his' ishlatiladi." },
+  { uz: "kecha maktabga bordingmi?", xato: "Did you went?", togri: "Did you go?", misol: "Did you go to the library yesterday?", izoh: "Past Simple savolida 'Did' o'tgan zamonni oladi, asosiy fe'l esa 1-shaklga (V1: go) qaytadi!" }
 ];
 
 const _TUZOQ_STATE = {
@@ -19760,6 +20034,7 @@ function tuzoqlarRender(){
       <div class="uz-v2-row" style="margin-top:12px;">
         <button type="button" class="uz-v2-pill ${st.rejim === 'quiz' ? 'faol' : ''}" onclick="_TUZOQ_STATE.rejim='quiz';tuzoqlarRender();">⚡ Tezkor 2-variantli test</button>
         <button type="button" class="uz-v2-pill ${st.rejim === 'list' ? 'faol' : ''}" onclick="_TUZOQ_STATE.rejim='list';tuzoqlarRender();">📚 Barcha tuzoqlar (${UZBEK_TUZOQLAR.length})</button>
+        <button type="button" class="uz-v2-pill" onclick="tuzoqBlitzBoshlash(null)">⚔️ 60s Blitz &amp; Kursdosh Dueli</button>
       </div>
     </header>
   `;
@@ -22276,9 +22551,10 @@ function ieltsCueCardRender(){
     </div>
 
     <div class="spk-mode-tabs" role="tablist" aria-label="Speaking mashq rejimi">
-      <button type="button" class="spk-mode-tab" onclick="cueCardToxtat(false);spkRejim='guided3';gapirStudioBoshlash()">⚡ 3-Daqiqalik Mashq & Gap Tuzish</button>
-      <button type="button" class="spk-mode-tab" onclick="cueCardToxtat(false);spkRejim='takrorlash';gapirStudioBoshlash()">🗣️ Tinglab Takrorlash (Shadowing)</button>
-      <button type="button" class="spk-mode-tab faol" onclick="spkRejim='cuecard';ieltsCueCardRender()">🎙️ IELTS Cue Card (Part 2)</button>
+      <button type="button" class="spk-mode-tab" onclick="cueCardToxtat(false);spkRejim='guided3';gapirStudioBoshlash()">⚡ 3-Daqiqalik Mashq</button>
+      <button type="button" class="spk-mode-tab" onclick="cueCardToxtat(false);spkRejim='takrorlash';gapirStudioBoshlash()">🗣️ Shadowing</button>
+      <button type="button" class="spk-mode-tab" onclick="cueCardToxtat(false);spkRejim='ozingni_eshit';gapirStudioBoshlash()">🎧 O'zingni eshit</button>
+      <button type="button" class="spk-mode-tab faol" onclick="spkRejim='cuecard';ieltsCueCardRender()">🎙️ IELTS Cue Card</button>
     </div>
 
     <div class="cue-phase-strip">
@@ -22319,12 +22595,56 @@ function ieltsCueCardRender(){
 }
 
 /* --------------------------------------------------------------------------
-   D. OFFLINE CANVAS SERTIFIKAT (1400x990 PNG) VA 7 KUNLIK HAFTALIK CHALLENGE
+   D. OFFLINE CANVAS SERTIFIKAT (1400x990 PNG) + VERIFIKATSIYA KODI (UZL-2026-XXXX)
    -------------------------------------------------------------------------- */
-function _sertifikatKodiYasash(lvl, ism, sana, xp){
-  const yil = String(sana || bugunSana()).slice(0, 4);
-  const sig = _hwHash4(`UZLEARN_CERT_V1|${lvl}|${ism}|${sana}|${xp}`);
-  return `UZ-${lvl}-${yil}-${sig}`;
+function _sertifikatKodiYasash(lvl, ism, sana){
+  const yil = String(sana || bugunSana()).slice(0, 4) || String(new Date().getFullYear());
+  const normIsm = String(ism || "UzLearn O'quvchisi").trim().toUpperCase();
+  const normLvl = String(lvl || 'A1').trim().toUpperCase();
+  const normSana = String(sana || bugunSana()).trim();
+  const sig = _hwHash4(`UZLEARN_CERT_V2|${normIsm}|${normLvl}|${normSana}`);
+  return `UZL-${yil}-${sig}`;
+}
+
+function sertifikatKodNusxala(code, btnEl){
+  const cleanCode = String(code || '').trim();
+  if (!cleanCode) return;
+  const okUi = () => {
+    if (btnEl) {
+      const orig = btnEl.dataset.origLabel || btnEl.textContent;
+      btnEl.dataset.origLabel = orig;
+      btnEl.textContent = '✅ Nusxalandi!';
+      setTimeout(() => { btnEl.textContent = orig; }, 1800);
+    }
+    ovozXabar(`📋 Verifikatsiya kodi nusxalandi: ${cleanCode}`);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(cleanCode).then(okUi).catch(() => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = cleanCode;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        okUi();
+      } catch(e) { ovozXabar('Kod: ' + cleanCode); }
+    });
+  } else {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = cleanCode;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      okUi();
+    } catch(e) { ovozXabar('Kod: ' + cleanCode); }
+  }
 }
 
 function _haftalik7KunHolat(m){
@@ -22339,14 +22659,29 @@ function sertifikatIsmSaqla(val){
   PROGRESS.certificates = PROGRESS.certificates || { issued: [], name: '' };
   PROGRESS.certificates.name = String(val || '').trim().slice(0, 60);
   progressSaqlash(PROGRESS);
+  // Verifikatsiya kodlarini jonli yangilash
+  const ism = PROGRESS.certificates.name || (AKKAUNT && AKKAUNT.ism) || "UzLearn O'quvchisi";
+  const sana = bugunSana();
+  document.querySelectorAll('[data-cert-code-lvl]').forEach(el => {
+    const lv = el.getAttribute('data-cert-code-lvl');
+    const c = _sertifikatKodiYasash(lv, ism, sana);
+    el.textContent = c;
+    const copyBtn = el.parentElement && el.parentElement.querySelector('[data-cert-copy-btn]');
+    if (copyBtn) copyBtn.setAttribute('data-code', c);
+  });
 }
 
 function haftalikChallengeVaSertifikatHTML(m){
   const wk = _haftalik7KunHolat(m);
   const savedName = (PROGRESS.certificates && PROGRESS.certificates.name) || (AKKAUNT && AKKAUNT.ism) || "UzLearn O'quvchisi";
+  const sana = bugunSana();
+  const wkCode = _sertifikatKodiYasash('W7', savedName, sana);
   const levelStates = DARAJA_TARTIBI.map(d => {
     const r = darajaReja(d);
-    return { d, foiz: r.foiz, ochiq: r.foiz >= 90 };
+    const issuedRec = (PROGRESS.certificates && Array.isArray(PROGRESS.certificates.issued))
+      ? PROGRESS.certificates.issued.find(x => x && x.lvl === d) : null;
+    const certDate = (issuedRec && issuedRec.date) || sana;
+    return { d, foiz: r.foiz, ochiq: r.foiz >= 90, code: _sertifikatKodiYasash(d, savedName, certDate) };
   });
 
   return `
@@ -22355,7 +22690,7 @@ function haftalikChallengeVaSertifikatHTML(m){
         <div>
           <span class="tq-chip" style="background:var(--warning-soft);color:var(--warning-text);">🏆 HAFTALIK CHALLENGE · 7 KUNLIK MAQSAD</span>
           <h3 style="font-size:18px;font-weight:800;color:var(--text);margin:6px 0 2px;">7 Kunlik Uzluksiz O'qish Challenge</h3>
-          <p style="font-size:13px;color:var(--text-secondary);margin:0;">Ketma-ket 7 kun faol bo'ling (yoki istalgan CEFR darajasini 90%+ yakunlang) — rasmiy oflayn PNG sertifikat ochiladi!</p>
+          <p style="font-size:13px;color:var(--text-secondary);margin:0;">Ketma-ket 7 kun faol bo'ling (yoki istalgan CEFR darajasini 90%+ yakunlang) — rasmiy oflayn PNG sertifikat va noyob <code>UZL-${sana.slice(0,4)}-XXXX</code> verifikatsiya kodi ochiladi!</p>
         </div>
         <span class="belgi" style="font-size:13px;">${Math.min(7, Math.max(wk.activeDays, wk.streakMax))} / 7 kun</span>
       </div>
@@ -22375,7 +22710,7 @@ function haftalikChallengeVaSertifikatHTML(m){
         <div class="uz-v2-between" style="margin-bottom:10px;">
           <div>
             <h3 style="font-size:17px;font-weight:800;color:var(--text);margin:0;">🎓 Rasmiy UzLearn Sertifikati (1400×990 PNG · 100% Oflayn)</h3>
-            <p style="font-size:12.5px;color:var(--text-muted);margin:3px 0 0;">Ismingiz, CEFR darajangiz, sanangiz, XP va lokal tasdiqlash kodi tushiriladi.</p>
+            <p style="font-size:12.5px;color:var(--text-muted);margin:3px 0 0;">Ismingiz, CEFR darajangiz, sanangiz, XP va <code>UZL-${sana.slice(0,4)}-XXXX</code> verifikatsiya kodi tushiriladi.</p>
           </div>
           <div style="min-width:220px;flex:0 1 260px;">
             <input id="cert-recipient-name" class="uz-v2-input" style="min-height:42px;padding:8px 12px;font-size:13.5px;" type="text" maxlength="60"
@@ -22390,6 +22725,12 @@ function haftalikChallengeVaSertifikatHTML(m){
               <span class="belgi">${wk.unlocked ? '🔓 Ochiq' : `${Math.min(7, Math.max(wk.activeDays, wk.streakMax))}/7`}</span>
             </div>
             <div style="font-size:12px;color:var(--text-secondary);">7 kunlik haftalik maqsadni bajarganlar uchun maxsus sertifikat.</div>
+            ${wk.unlocked ? `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);">
+                <code data-cert-code-lvl="W7" style="font-size:12.5px;font-weight:800;color:var(--primary-text);">${akEsc(wkCode)}</code>
+                <button type="button" data-cert-copy-btn="1" data-code="${akEsc(wkCode)}" class="reset-tugma" style="min-height:32px;padding:4px 9px;font-size:11.5px;" onclick="sertifikatKodNusxala(this.getAttribute('data-code'), this)">📋 Kodni nusxalash</button>
+              </div>
+            ` : ''}
             <button type="button" class="uz-v2-btn ${wk.unlocked ? 'uz-v2-btn-primary' : ''} uz-v2-btn-sm" ${wk.unlocked ? '' : 'disabled'} onclick="sertifikatYuklabOlish('WEEK7', 'weekly')">
               ${wk.unlocked ? '⬇️ Sertifikatni yuklash (PNG)' : '🔒 7 kun faol bo\'ling'}
             </button>
@@ -22398,10 +22739,16 @@ function haftalikChallengeVaSertifikatHTML(m){
           ${levelStates.map(ls => `
             <div class="cert-tile ${ls.ochiq ? 'ochiq' : ''}">
               <div class="uz-v2-between">
-                <strong style="font-size:14.5px;color:var(--text);">🎓 CEFR ${ls.d} Sertifikati</strong>
+                <strong style="font-size:14.5px;color:var(--text);">${ls.d === 'C1' ? '👑 CEFR C1 Master Sertifikati' : `🎓 CEFR ${ls.d} Sertifikati`}</strong>
                 <span class="belgi">${ls.ochiq ? '🔓 Ochiq' : `${ls.foiz}% / 90%`}</span>
               </div>
               <div style="font-size:12px;color:var(--text-secondary);">${akEsc(DARAJA_NOMLARI[ls.d] || ls.d)} darajasini 90%+ bilan yakunlash.</div>
+              ${ls.ochiq ? `
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);">
+                  <code data-cert-code-lvl="${ls.d}" style="font-size:12.5px;font-weight:800;color:var(--primary-text);">${akEsc(ls.code)}</code>
+                  <button type="button" data-cert-copy-btn="1" data-code="${akEsc(ls.code)}" class="reset-tugma" style="min-height:32px;padding:4px 9px;font-size:11.5px;" onclick="sertifikatKodNusxala(this.getAttribute('data-code'), this)">📋 Kodni nusxalash</button>
+                </div>
+              ` : ''}
               <button type="button" class="uz-v2-btn ${ls.ochiq ? 'uz-v2-btn-primary' : ''} uz-v2-btn-sm" ${ls.ochiq ? '' : 'disabled'} onclick="sertifikatYuklabOlish('${ls.d}', 'cefr')">
                 ${ls.ochiq ? `⬇️ ${ls.d} Sertifikat (PNG)` : `🔒 ${Math.max(0, 90 - ls.foiz)}% qoldi`}
               </button>
@@ -22858,15 +23205,900 @@ function _uzKlaviaturaBoshqaruv(ev){
   }
 }
 
+/* ==========================================================================
+   v4.3 YANGI $0 OFLAYN MODULLAR (AI VA API'SIZ)
+   1. "O'zingni eshit" (Offline Shadowing & Voice Waveform Comparator)
+   2. "O'zbekcha Tuzoqlar" 60s Blitz va #duel=... Kursdoshlar Bellashuvi
+   3. IELTS Maqsad va Kunlik Normativ Kalkulyatori
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. "O'ZINGNI ESHIT" — OFFLINE SHADOWING & WAVEFORM SOLISHTIRGICH
+   -------------------------------------------------------------------------- */
+const _OE_STATE = {
+  idx: 0,
+  daraja: 'hammasi',
+  speaker: 'female_mature', // 'female_mature' (Clara) | 'female_young' (Sophie)
+  recording: false,
+  recSec: 0,
+  recTimerId: null,
+  stream: null,
+  recorder: null,
+  chunks: [],
+  audioCtx: null,
+  analyser: null,
+  rafId: null,
+  refAnimId: null,
+  blobUrl: null,
+  userPeaks: [],
+  userDuration: 0,
+  refPeaks: [],
+  refDuration: 2.8,
+  errMsg: ''
+};
+
+function _oeSentenceList(){
+  const pool = (typeof SPK_STUDIO !== 'undefined' && Array.isArray(SPK_STUDIO) && SPK_STUDIO.length)
+    ? SPK_STUDIO
+    : IBORALAR.map(([en, uz]) => ({ daraja: 'A1', en, uz, maslahat: '' }));
+  if (_OE_STATE.daraja === 'hammasi') return pool;
+  const f = pool.filter(x => (x.daraja || 'A1') === _OE_STATE.daraja);
+  return f.length ? f : pool;
+}
+
+function _oeBuildRefEnvelope(text, barsCount){
+  const n = barsCount || 72;
+  const clean = String(text || 'Good morning').trim();
+  const words = clean.split(/\s+/).filter(Boolean);
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const pos = (i / n) * clean.length;
+    const ch = clean.charAt(Math.min(clean.length - 1, Math.floor(pos)));
+    const isSpace = /\s|[.,!?;:]/.test(ch);
+    const isVowel = /[aeiouyAEIOUY]/.test(ch);
+    let h = isSpace ? 0.08 : (isVowel ? 0.72 : 0.44);
+    // Natural British stress cadence modulation
+    const wave = 0.22 * Math.sin(i * 0.52 + (clean.charCodeAt(i % clean.length) % 7)) + 0.12 * Math.cos(i * 1.15);
+    h = Math.max(0.07, Math.min(0.96, h + wave));
+    if (i < 2 || i > n - 3) h *= 0.45;
+    out.push(Number(h.toFixed(3)));
+  }
+  const estDur = Math.max(1.4, Number((words.length * 0.46 + 0.5).toFixed(1)));
+  return { peaks: out, duration: estDur };
+}
+
+function _oeDrawBars(canvasId, peaks, colorMain, colorBg, progressFrac){
+  const cvs = document.getElementById(canvasId);
+  if (!cvs) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(260, cvs.clientWidth || 540);
+  const h = Math.max(70, cvs.clientHeight || 82);
+  if (cvs.width !== Math.round(w * dpr) || cvs.height !== Math.round(h * dpr)) {
+    cvs.width = Math.round(w * dpr);
+    cvs.height = Math.round(h * dpr);
+  }
+  const ctx = cvs.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  // Center baseline
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(8, h / 2);
+  ctx.lineTo(w - 8, h / 2);
+  ctx.stroke();
+
+  if (!peaks || !peaks.length) {
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.75)';
+    ctx.font = '600 12.5px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText("🎙️ O'z ovozingizni yozganingizda to'lqin grafigi shu yerda chiziladi", w / 2, h / 2 + 4);
+    return;
+  }
+
+  const padX = 10;
+  const usableW = w - padX * 2;
+  const step = usableW / peaks.length;
+  const barW = Math.max(2, step * 0.62);
+  const progIdx = typeof progressFrac === 'number' ? Math.floor(progressFrac * peaks.length) : -1;
+
+  for (let i = 0; i < peaks.length; i++) {
+    const amp = Math.max(0.06, Math.min(1, peaks[i]));
+    const bh = Math.max(4, amp * (h - 18));
+    const x = padX + i * step;
+    const y = (h - bh) / 2;
+    ctx.fillStyle = (progIdx >= 0 && i <= progIdx) ? colorMain : (progIdx >= 0 ? colorBg : colorMain);
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, barW, bh, 3);
+    else ctx.rect(x, y, barW, bh);
+    ctx.fill();
+  }
+}
+
+function _oeBlobTozala(){
+  if (_OE_STATE.blobUrl) {
+    try { URL.revokeObjectURL(_OE_STATE.blobUrl); } catch(e){}
+    _OE_STATE.blobUrl = null;
+  }
+}
+
+function ozingniEshitToxtat(keepBlob){
+  if (_OE_STATE.rafId) { cancelAnimationFrame(_OE_STATE.rafId); _OE_STATE.rafId = null; }
+  if (_OE_STATE.refAnimId) { cancelAnimationFrame(_OE_STATE.refAnimId); _OE_STATE.refAnimId = null; }
+  if (_OE_STATE.recTimerId) { clearInterval(_OE_STATE.recTimerId); _OE_STATE.recTimerId = null; }
+  if (_OE_STATE.recorder && _OE_STATE.recorder.state !== 'inactive') {
+    try { _OE_STATE.recorder.stop(); } catch(e){}
+  }
+  _OE_STATE.recorder = null;
+  if (_OE_STATE.stream) {
+    try { _OE_STATE.stream.getTracks().forEach(t => t.stop()); } catch(e){}
+    _OE_STATE.stream = null;
+  }
+  if (_OE_STATE.audioCtx) {
+    try { _OE_STATE.audioCtx.close(); } catch(e){}
+    _OE_STATE.audioCtx = null;
+  }
+  _OE_STATE.analyser = null;
+  _OE_STATE.recording = false;
+  if (!keepBlob) {
+    _oeBlobTozala();
+    _OE_STATE.userPeaks = [];
+    _OE_STATE.userDuration = 0;
+  }
+}
+
+function ozingniEshitNamunaPlay(slow){
+  const list = _oeSentenceList();
+  const item = list[_OE_STATE.idx % list.length] || list[0];
+  if (!item) return;
+  const spd = slow ? TTS_SPEED_PRESETS.slow : (window._ttsDefaultTezlik || TTS_SPEED_PRESETS.normal);
+  const estMs = Math.max(1200, Math.round(_OE_STATE.refDuration * 1000 * (slow ? 1.25 : 1)));
+  if (_OE_STATE.refAnimId) { cancelAnimationFrame(_OE_STATE.refAnimId); _OE_STATE.refAnimId = null; }
+  const t0 = performance.now();
+  const stepAnim = (now) => {
+    const frac = Math.min(1, (now - t0) / estMs);
+    _oeDrawBars('wf-ref-canvas', _OE_STATE.refPeaks, '#2563EB', 'rgba(37, 99, 235, 0.28)', frac);
+    if (frac < 1) _OE_STATE.refAnimId = requestAnimationFrame(stepAnim);
+    else _OE_STATE.refAnimId = null;
+  };
+  _OE_STATE.refAnimId = requestAnimationFrame(stepAnim);
+  gapirtir(item.en, spd, _OE_STATE.speaker);
+}
+
+function ozingniEshitYozishToggle(){
+  if (_OE_STATE.recording) {
+    // Stop recording -> onstop will decode PCM waveform locally
+    if (_OE_STATE.recTimerId) { clearInterval(_OE_STATE.recTimerId); _OE_STATE.recTimerId = null; }
+    if (_OE_STATE.rafId) { cancelAnimationFrame(_OE_STATE.rafId); _OE_STATE.rafId = null; }
+    if (_OE_STATE.recorder && _OE_STATE.recorder.state !== 'inactive') {
+      try { _OE_STATE.recorder.stop(); } catch(e){}
+    }
+    _OE_STATE.recording = false;
+    return;
+  }
+
+  _OE_STATE.errMsg = '';
+  ttsToxtat();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+    _OE_STATE.errMsg = "Bu brauzer MediaRecorder ovoz yozishni qo'llamaydi (Chrome/Edge/Safari tavsiya etiladi).";
+    ozingniEshitRender();
+    return;
+  }
+
+  navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
+    .then(stream => {
+      _oeBlobTozala();
+      _OE_STATE.stream = stream;
+      _OE_STATE.chunks = [];
+      _OE_STATE.userPeaks = [];
+      _OE_STATE.recSec = 0;
+      _OE_STATE.recording = true;
+
+      // Local Web Audio API AnalyserNode for live waveform visualization
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          const ctx = new AC();
+          const src = ctx.createMediaStreamSource(stream);
+          const an = ctx.createAnalyser();
+          an.fftSize = 256;
+          src.connect(an);
+          _OE_STATE.audioCtx = ctx;
+          _OE_STATE.analyser = an;
+        }
+      } catch(e){}
+
+      const mime = typeof _mediaRecorderMime === 'function' ? _mediaRecorderMime() : '';
+      const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      _OE_STATE.recorder = rec;
+      const startMs = Date.now();
+
+      rec.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) _OE_STATE.chunks.push(ev.data);
+      };
+
+      rec.onstop = () => {
+        const durSec = Math.max(0.4, Number(((Date.now() - startMs) / 1000).toFixed(1)));
+        _OE_STATE.userDuration = durSec;
+        try { stream.getTracks().forEach(t => t.stop()); } catch(e){}
+        _OE_STATE.stream = null;
+        if (_OE_STATE.audioCtx) { try { _OE_STATE.audioCtx.close(); } catch(e){} _OE_STATE.audioCtx = null; }
+        _OE_STATE.analyser = null;
+
+        if (_OE_STATE.chunks.length) {
+          const blob = new Blob(_OE_STATE.chunks, { type: rec.mimeType || 'audio/webm' });
+          _OE_STATE.blobUrl = URL.createObjectURL(blob);
+          // Decode audio blob locally via Web Audio API into exact waveform bars
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC && blob.arrayBuffer) {
+            blob.arrayBuffer().then(buf => {
+              const decCtx = new AC();
+              return decCtx.decodeAudioData(buf).then(audioBuf => {
+                const ch = audioBuf.getChannelData(0);
+                const bars = 72;
+                const blockSize = Math.max(1, Math.floor(ch.length / bars));
+                const peaks = [];
+                let maxP = 0.01;
+                for (let b = 0; b < bars; b++) {
+                  let sum = 0;
+                  const s0 = b * blockSize;
+                  for (let j = 0; j < blockSize && (s0 + j) < ch.length; j++) {
+                    sum += Math.abs(ch[s0 + j]);
+                  }
+                  const avg = sum / blockSize;
+                  if (avg > maxP) maxP = avg;
+                  peaks.push(avg);
+                }
+                _OE_STATE.userPeaks = peaks.map(v => Number(Math.max(0.06, Math.min(0.98, v / maxP)).toFixed(3)));
+                _OE_STATE.userDuration = Number(audioBuf.duration.toFixed(1)) || durSec;
+                try { decCtx.close(); } catch(e){}
+                xpQoshish(6, 'speaking');
+                streakYangilash();
+                ozingniEshitRender();
+              }).catch(() => {
+                try { decCtx.close(); } catch(e){}
+                if (!_OE_STATE.userPeaks.length) _OE_STATE.userPeaks = _oeBuildRefEnvelope('sample recording ok', 72).peaks;
+                xpQoshish(6, 'speaking');
+                ozingniEshitRender();
+              });
+            }).catch(() => { ozingniEshitRender(); });
+          } else {
+            xpQoshish(6, 'speaking');
+            ozingniEshitRender();
+          }
+        } else {
+          ozingniEshitRender();
+        }
+      };
+
+      rec.start(100);
+      ozingniEshitRender();
+
+      _OE_STATE.recTimerId = setInterval(() => {
+        _OE_STATE.recSec++;
+        const clk = document.getElementById('wf-rec-clock');
+        if (clk) clk.textContent = `00:${String(_OE_STATE.recSec).padStart(2, '0')}`;
+        if (_OE_STATE.recSec >= 20) ozingniEshitYozishToggle();
+      }, 1000);
+
+      // Live real-time AnalyserNode waveform draw loop
+      const drawLive = () => {
+        if (!_OE_STATE.recording) return;
+        if (_OE_STATE.analyser) {
+          const data = new Uint8Array(_OE_STATE.analyser.frequencyBinCount);
+          _OE_STATE.analyser.getByteTimeDomainData(data);
+          let peak = 0;
+          for (let i = 0; i < data.length; i++) {
+            const amp = Math.abs(data[i] - 128) / 128;
+            if (amp > peak) peak = amp;
+          }
+          _OE_STATE.userPeaks.push(Math.max(0.07, Math.min(0.98, peak * 2.4)));
+          if (_OE_STATE.userPeaks.length > 72) _OE_STATE.userPeaks.shift();
+          _oeDrawBars('wf-user-canvas', _OE_STATE.userPeaks, '#10B981', 'rgba(16, 185, 129, 0.25)');
+        }
+        _OE_STATE.rafId = requestAnimationFrame(drawLive);
+      };
+      _OE_STATE.rafId = requestAnimationFrame(drawLive);
+    })
+    .catch(() => {
+      _OE_STATE.errMsg = "Mikrofon ruxsati berilmadi. Brauzer manzil satridan mikrofonga ruxsat bering.";
+      ozingniEshitRender();
+    });
+}
+
+function ozingniEshitQaytaEshit(){
+  if (!_OE_STATE.blobUrl) return;
+  const aud = document.getElementById('oe-user-audio');
+  if (aud) {
+    aud.currentTime = 0;
+    aud.play().catch(() => {});
+  } else {
+    const a = new Audio(_OE_STATE.blobUrl);
+    a.play().catch(() => {});
+  }
+}
+
+function ozingniEshitSolishtirPlay(){
+  const list = _oeSentenceList();
+  const item = list[_OE_STATE.idx % list.length] || list[0];
+  if (!item) return;
+  ozingniEshitNamunaPlay(false);
+  if (_OE_STATE.blobUrl) {
+    const delayMs = Math.max(1600, Math.round(_OE_STATE.refDuration * 1000) + 550);
+    setTimeout(() => {
+      if (spkRejim === 'ozingni_eshit' && _OE_STATE.blobUrl) ozingniEshitQaytaEshit();
+    }, delayMs);
+  }
+}
+
+function ozingniEshitTanla(newIdx){
+  ozingniEshitToxtat(false);
+  const list = _oeSentenceList();
+  _OE_STATE.idx = ((newIdx % list.length) + list.length) % list.length;
+  ozingniEshitRender();
+}
+
+function ozingniEshitRender(){
+  const list = _oeSentenceList();
+  if (_OE_STATE.idx >= list.length) _OE_STATE.idx = 0;
+  const item = list[_OE_STATE.idx] || list[0];
+  const refEnv = _oeBuildRefEnvelope(item.en, 72);
+  _OE_STATE.refPeaks = refEnv.peaks;
+  _OE_STATE.refDuration = refEnv.duration;
+
+  const spkLabel = _OE_STATE.speaker === 'female_young' ? '👧 Sophie (20–25, UK)' : '👩 Clara (40–45, UK)';
+  let paceBadge = '';
+  if (_OE_STATE.blobUrl && _OE_STATE.userDuration > 0) {
+    const ratio = _OE_STATE.userDuration / Math.max(0.5, _OE_STATE.refDuration);
+    if (ratio >= 0.72 && ratio <= 1.38) paceBadge = `<span class="oy-teg oy-teg-xp">🎯 Tabiiy temp (${_OE_STATE.userDuration}s / namuna ~${_OE_STATE.refDuration}s)</span>`;
+    else if (ratio < 0.72) paceBadge = `<span class="oy-teg">⚡ Biroz tez gapirdingiz (${_OE_STATE.userDuration}s / ~${_OE_STATE.refDuration}s)</span>`;
+    else paceBadge = `<span class="oy-teg">🐢 Biroz sekinroq (${_OE_STATE.userDuration}s / ~${_OE_STATE.refDuration}s)</span>`;
+  }
+
+  document.getElementById('kontent-joy').innerHTML = `
+    <div class="spk-sprint-bar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="reset-tugma" style="min-height:34px;padding:4px 10px;font-size:12.5px;" onclick="ozingniEshitToxtat(false);modulAlmashtir('oyinlar')">← Menyu</button>
+        <strong style="font-family:var(--font-sans);font-size:15.5px;">🎧 O'zingni eshit — Offline Waveform Solishtirgich</strong>
+        <span class="lex-cue">${_OE_STATE.idx + 1}/${list.length} · ${akEsc(item.daraja || 'A1')}</span>
+      </div>
+      <div class="uz-v2-row" style="gap:6px;">
+        <button type="button" class="reset-tugma" style="min-height:34px;padding:4px 10px;" onclick="ozingniEshitTanla(_OE_STATE.idx - 1)">← Oldingi</button>
+        <button type="button" class="reset-tugma" style="min-height:34px;padding:4px 10px;" onclick="ozingniEshitTanla(_OE_STATE.idx + 1)">Keyingi →</button>
+      </div>
+    </div>
+
+    <div class="spk-mode-tabs" role="tablist" aria-label="Speaking mashq rejimi">
+      <button type="button" class="spk-mode-tab" onclick="ozingniEshitToxtat(false);spkRejim='guided3';gapirStudioBoshlash()">⚡ 3-Daqiqalik Mashq</button>
+      <button type="button" class="spk-mode-tab" onclick="ozingniEshitToxtat(false);spkRejim='takrorlash';gapirStudioBoshlash()">🗣️ Shadowing</button>
+      <button type="button" class="spk-mode-tab faol" onclick="spkRejim='ozingni_eshit';ozingniEshitRender()">🎧 O'zingni eshit</button>
+      <button type="button" class="spk-mode-tab" onclick="ozingniEshitToxtat(false);spkRejim='cuecard';gapirStudioBoshlash()">🎙️ IELTS Cue Card</button>
+    </div>
+
+    <div class="lex-cefr-strip" style="margin-bottom:12px;">
+      ${['hammasi', ...DARAJA_TARTIBI].map(d => `<button type="button" class="lex-pill ${_OE_STATE.daraja===d?'faol':''}" onclick="ozingniEshitToxtat(false);_OE_STATE.daraja='${d}';_OE_STATE.idx=0;ozingniEshitRender()">${d==='hammasi'?'Barchasi':d}</button>`).join('')}
+    </div>
+
+    <div class="spk-karta" style="text-align:center;">
+      <span class="tq-chip">100% OFLAYN · MEDIA RECORDER + WEB AUDIO API</span>
+      <div style="font-family:var(--font-display);font-size:clamp(20px,2.8vw,26px);font-weight:800;color:var(--text);margin:12px 0 6px;line-height:1.35;">
+        «${akEsc(item.en)}»
+      </div>
+      <div style="font-size:14.5px;color:var(--primary-text);font-weight:600;margin-bottom:6px;">🇺🇿 ${akEsc(item.uz)}</div>
+      ${item.maslahat ? `<div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;">💡 ${akEsc(item.maslahat)}</div>` : '<div style="height:10px;"></div>'}
+
+      <div class="uz-v2-row" style="justify-content:center;margin-bottom:14px;">
+        <button type="button" class="uz-v2-pill ${_OE_STATE.speaker==='female_mature'?'faol':''}" onclick="_OE_STATE.speaker='female_mature';ozingniEshitRender()">👩 Clara (40–45, UK)</button>
+        <button type="button" class="uz-v2-pill ${_OE_STATE.speaker==='female_young'?'faol':''}" onclick="_OE_STATE.speaker='female_young';ozingniEshitRender()">👧 Sophie (20–25, UK)</button>
+        <button type="button" class="uz-v2-btn uz-v2-btn-primary uz-v2-btn-sm" onclick="ozingniEshitNamunaPlay(false)">🔊 Namuna eshitish</button>
+        <button type="button" class="uz-v2-btn uz-v2-btn-sm" onclick="ozingniEshitNamunaPlay(true)">🐢 0.7x</button>
+      </div>
+
+      <!-- 1. Namuna to'lqin grafigi (Clara / Sophie) -->
+      <div class="wf-panel">
+        <div class="uz-v2-between">
+          <strong style="font-size:13px;color:var(--primary-text);">1. Namuna ovoz ritmi — ${spkLabel}</strong>
+          <span style="font-size:12px;color:var(--text-muted);">~${_OE_STATE.refDuration} soniya</span>
+        </div>
+        <canvas id="wf-ref-canvas" class="wf-canvas" aria-label="Namuna ovoz to'lqin grafigi"></canvas>
+      </div>
+
+      <!-- 2. Foydalanuvchi ovoz yozuvi va jonli to'lqin grafigi -->
+      <div class="wf-panel">
+        <div class="uz-v2-between">
+          <strong style="font-size:13px;color:var(--success-text);">2. Sizning ovozingiz (lokal brauzer xotirasida)</strong>
+          <span id="wf-rec-clock" style="font-size:12.5px;font-weight:700;color:${_OE_STATE.recording ? 'var(--danger)' : 'var(--text-muted)'};">
+            ${_OE_STATE.recording ? `<span class="wf-rec-dot"></span>00:${String(_OE_STATE.recSec).padStart(2,'0')}` : (_OE_STATE.userDuration ? `${_OE_STATE.userDuration} soniya yozildi` : 'Tayyor')}
+          </span>
+        </div>
+        <canvas id="wf-user-canvas" class="wf-canvas" aria-label="Sizning ovozingiz to'lqin grafigi"></canvas>
+        ${paceBadge ? `<div style="margin-top:8px;">${paceBadge}</div>` : ''}
+      </div>
+
+      ${_OE_STATE.errMsg ? `<div class="test-fikr yomon" style="margin-bottom:12px;">⚠️ ${akEsc(_OE_STATE.errMsg)}</div>` : ''}
+
+      <div class="uz-v2-row" style="justify-content:center;margin-top:12px;">
+        <button type="button" id="oe-rec-btn" class="uz-v2-btn ${_OE_STATE.recording ? 'uz-v2-btn-warning' : 'uz-v2-btn-primary'}" onclick="ozingniEshitYozishToggle()">
+          ${_OE_STATE.recording ? "⏹️ Yozishni to'xtatish" : "🎙️ O'z ovozimni yozish"}
+        </button>
+        ${_OE_STATE.blobUrl ? `
+          <button type="button" class="uz-v2-btn uz-v2-btn-success" onclick="ozingniEshitQaytaEshit()">▶️ O'z ovozimni eshitish</button>
+          <button type="button" class="uz-v2-btn" onclick="ozingniEshitSolishtirPlay()">🔁 Ketma-ket solishtirish</button>
+        ` : ''}
+      </div>
+
+      ${_OE_STATE.blobUrl ? `
+        <div style="margin-top:12px;">
+          <audio id="oe-user-audio" controls src="${_OE_STATE.blobUrl}" style="width:100%;max-width:440px;height:40px;"></audio>
+        </div>
+      ` : ''}
+      <div style="font-size:11.5px;color:var(--text-muted);margin-top:10px;">🔒 Maxfiylik: ovozingiz hech qanday serverga yuborilmaydi — faqat shu qurilmada qayta ishlanadi.</div>
+    </div>
+  `;
+
+  setTimeout(() => {
+    _oeDrawBars('wf-ref-canvas', _OE_STATE.refPeaks, '#2563EB', 'rgba(37, 99, 235, 0.28)');
+    _oeDrawBars('wf-user-canvas', _OE_STATE.userPeaks, '#10B981', 'rgba(16, 185, 129, 0.25)');
+  }, 20);
+}
+
+/* --------------------------------------------------------------------------
+   2. "O'ZBEKCHA TUZOQLAR" 60-SONIYALIK BLITZ & #duel=... KURSDOSH BELLASHUVI
+   -------------------------------------------------------------------------- */
+const _BLITZ_STATE = {
+  active: false,
+  qIdxs: [],
+  idx: 0,
+  score: 0,
+  secLeft: 60,
+  startMs: 0,
+  elapsedSec: 0,
+  timerId: null,
+  done: false,
+  variants: [],
+  locked: false,
+  lastOk: null,
+  duelChallenger: null // { n, s, t, q }
+};
+
+function blitzToxtat(){
+  if (_BLITZ_STATE.timerId) {
+    clearInterval(_BLITZ_STATE.timerId);
+    _BLITZ_STATE.timerId = null;
+  }
+  _BLITZ_STATE.active = false;
+}
+
+function _duelEncodePayload(obj){
+  const json = JSON.stringify(obj);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function _duelDecodePayload(b64){
+  try {
+    let s = String(b64 || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    const bin = atob(s);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const str = new TextDecoder().decode(bytes);
+    const obj = JSON.parse(str);
+    if (!obj || !Array.isArray(obj.q) || obj.q.length !== 10) return null;
+    const validQ = obj.q.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n < UZBEK_TUZOQLAR.length);
+    if (validQ.length !== 10) return null;
+    return {
+      q: validQ,
+      s: Math.max(0, Math.min(10, Number(obj.s) || 0)),
+      t: Math.max(1, Math.min(60, Number(obj.t) || 60)),
+      n: String(obj.n || 'Kursdosh').trim().slice(0, 40)
+    };
+  } catch(e) {
+    return null;
+  }
+}
+
+function _blitzPrepareStep(){
+  const qIndex = _BLITZ_STATE.qIdxs[_BLITZ_STATE.idx];
+  const item = UZBEK_TUZOQLAR[qIndex] || UZBEK_TUZOQLAR[0];
+  _BLITZ_STATE.locked = false;
+  _BLITZ_STATE.lastOk = null;
+  _BLITZ_STATE.variants = Math.random() < 0.5
+    ? [{ text: item.togri, ok: true }, { text: item.xato, ok: false }]
+    : [{ text: item.xato, ok: false }, { text: item.togri, ok: true }];
+}
+
+function tuzoqBlitzBoshlash(duelObj){
+  blitzToxtat();
+  ttsToxtat();
+  const total = UZBEK_TUZOQLAR.length;
+  let picked;
+  if (duelObj && Array.isArray(duelObj.q) && duelObj.q.length === 10) {
+    picked = duelObj.q.slice(0, 10);
+  } else {
+    // Eng mashhur 3 ta tuzoq (I agree, his/her, Did you go) ni yuqori ehtimol bilan kiritib 10 ta tanlaymiz
+    const mustIdxs = [total - 3, total - 2, total - 1].filter(i => i >= 0);
+    const others = aralashtir(UZBEK_TUZOQLAR.map((_, i) => i).filter(i => !mustIdxs.includes(i))).slice(0, 10 - mustIdxs.length);
+    picked = aralashtir([...mustIdxs, ...others]).slice(0, 10);
+  }
+
+  _BLITZ_STATE.active = true;
+  _BLITZ_STATE.qIdxs = picked;
+  _BLITZ_STATE.idx = 0;
+  _BLITZ_STATE.score = 0;
+  _BLITZ_STATE.secLeft = 60;
+  _BLITZ_STATE.startMs = Date.now();
+  _BLITZ_STATE.elapsedSec = 0;
+  _BLITZ_STATE.done = false;
+  _BLITZ_STATE.duelChallenger = duelObj || null;
+  _blitzPrepareStep();
+  bolimBelgila('oyinlar');
+  tuzoqBlitzRender();
+
+  _BLITZ_STATE.timerId = setInterval(() => {
+    _BLITZ_STATE.secLeft--;
+    const clk = document.getElementById('blitz-clock');
+    if (clk) {
+      clk.textContent = `⏱ ${_BLITZ_STATE.secLeft}s`;
+      clk.classList.toggle('xavf', _BLITZ_STATE.secLeft <= 12);
+    }
+    if (_BLITZ_STATE.secLeft <= 0) {
+      tuzoqBlitzYakunla();
+    }
+  }, 1000);
+}
+
+function tuzoqBlitzJavob(vIdx){
+  if (_BLITZ_STATE.done || _BLITZ_STATE.locked) return;
+  _BLITZ_STATE.locked = true;
+  const chosen = _BLITZ_STATE.variants[vIdx];
+  const ok = !!(chosen && chosen.ok);
+  _BLITZ_STATE.lastOk = ok;
+  if (ok) {
+    _BLITZ_STATE.score++;
+    xpQoshish(10, 'tuzoq');
+    ovozEfekt('togri');
+  } else {
+    ovozEfekt('xato');
+  }
+  kunlikQayd(0, 1, ok ? 1 : 0, 'oyin');
+  tuzoqBlitzRender();
+  setTimeout(() => {
+    if (!_BLITZ_STATE.active || _BLITZ_STATE.done) return;
+    _BLITZ_STATE.idx++;
+    if (_BLITZ_STATE.idx >= _BLITZ_STATE.qIdxs.length) {
+      tuzoqBlitzYakunla();
+    } else {
+      _blitzPrepareStep();
+      tuzoqBlitzRender();
+    }
+  }, 620);
+}
+
+function tuzoqBlitzYakunla(){
+  if (_BLITZ_STATE.timerId) { clearInterval(_BLITZ_STATE.timerId); _BLITZ_STATE.timerId = null; }
+  _BLITZ_STATE.done = true;
+  _BLITZ_STATE.active = false;
+  _BLITZ_STATE.elapsedSec = Math.max(1, Math.min(60, Math.round((Date.now() - _BLITZ_STATE.startMs) / 1000)));
+  streakYangilash();
+  tuzoqBlitzRender();
+}
+
+function _tuzoqDuelUrlYarat(){
+  const myName = (AKKAUNT && AKKAUNT.ism) || (PROGRESS.certificates && PROGRESS.certificates.name) || 'UzLearn Talabasi';
+  const encoded = _duelEncodePayload({
+    q: _BLITZ_STATE.qIdxs,
+    s: _BLITZ_STATE.score,
+    t: _BLITZ_STATE.elapsedSec || 1,
+    n: myName
+  });
+  const base = location.href.split('#')[0];
+  return `${base}#duel=${encoded}`;
+}
+
+function tuzoqDuelHavolaNusxala(btnEl){
+  const url = _tuzoqDuelUrlYarat();
+  const okFeedback = () => {
+    if (btnEl) {
+      btnEl.textContent = '✅ Bellashuv havolasi nusxalandi!';
+      setTimeout(() => { btnEl.textContent = '🔗 Kursdoshga tashlash (Bellashuv)'; }, 2200);
+    }
+    ovozXabar("🔗 Bellashuv havolasi nusxalandi! Telegram/WhatsApp orqali kursdoshingizga yuboring.");
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(okFeedback).catch(() => {
+      const inp = document.getElementById('duel-share-url-inp');
+      if (inp) { inp.select(); document.execCommand('copy'); }
+      okFeedback();
+    });
+  } else {
+    const inp = document.getElementById('duel-share-url-inp');
+    if (inp) { inp.select(); try { document.execCommand('copy'); } catch(e){} }
+    okFeedback();
+  }
+}
+
+function tuzoqDuelHashTekshir(){
+  const raw = String(location.hash || '');
+  if (!raw.startsWith('#duel=')) return false;
+  const decoded = _duelDecodePayload(raw.slice(6));
+  if (!decoded) return false;
+  // Bellashuv kirish ekranini ko'rsatamiz
+  window._pendingDuelObj = decoded;
+  bolimBelgila('oyinlar');
+  document.getElementById('kontent-joy').innerHTML = `
+    <div class="test-karta" style="max-width:640px;margin:16px auto;text-align:center;">
+      <span class="tq-chip">⚔️ KURSDOSHLAR BELLASHUVI · 60s BLITZ</span>
+      <h2 style="font-family:var(--font-display);font-size:25px;margin:12px 0 8px;">
+        ${akEsc(decoded.n)} sizni bellashuvga chorladi!
+      </h2>
+      <p style="font-size:14.5px;color:var(--text-secondary);margin:0 0 18px;line-height:1.55;">
+        U aynan shu <strong>10 ta O'zbekcha tuzoq</strong> savolidan <strong>${decoded.s}/10</strong> ballni <strong>${decoded.t} soniyada</strong> to'pladi.
+        Siz undan tezroq va aniqroq yecha olasizmi?
+      </p>
+      <div class="uz-v2-row" style="justify-content:center;">
+        <button type="button" id="duel-start-btn" class="uz-v2-btn uz-v2-btn-primary" onclick="tuzoqBlitzBoshlash(window._pendingDuelObj)">
+          ⚔️ Bellashuvni boshlash (60 soniya) →
+        </button>
+        <button type="button" class="uz-v2-btn" onclick="try{history.replaceState(null,'',location.pathname);}catch(e){location.hash='';}modulAlmashtir('bosh')">
+          Bosh sahifaga qaytish
+        </button>
+      </div>
+    </div>
+  `;
+  return true;
+}
+
+function tuzoqBlitzRender(){
+  const st = _BLITZ_STATE;
+  if (st.done) {
+    const shareUrl = _tuzoqDuelUrlYarat();
+    const ch = st.duelChallenger;
+    let duelCompHTML = '';
+    if (ch) {
+      const iWon = (st.score > ch.s) || (st.score === ch.s && st.elapsedSec < ch.t);
+      const tie = (st.score === ch.s && st.elapsedSec === ch.t);
+      const myName = (AKKAUNT && AKKAUNT.ism) || 'Siz';
+      duelCompHTML = `
+        <div class="duel-banner">
+          <div style="font-weight:800;font-size:16px;color:var(--text);text-align:center;margin-bottom:4px;">
+            ${tie ? '🤝 Durang! Ikkalangiz ham teng natija ko\'rsatdingiz!' : (iWon ? `🏆 G'alaba! Siz ${akEsc(ch.n)}ni yengdingiz!` : `💪 ${akEsc(ch.n)} bu safar oldinda — qayta urinib ko'ring!`)}
+          </div>
+          <div class="duel-vs-grid">
+            <div class="duel-vs-box ${!iWon && !tie ? 'golib' : ''}">
+              <div style="font-size:12px;color:var(--text-muted);font-weight:700;">CHALENGER</div>
+              <div style="font-size:16px;font-weight:800;color:var(--text);margin:4px 0;">${akEsc(ch.n)}</div>
+              <div style="font-size:24px;font-weight:800;color:var(--primary-text);">${ch.s} / 10</div>
+              <div style="font-size:12px;color:var(--text-secondary);">⏱ ${ch.t} soniya</div>
+            </div>
+            <div class="duel-vs-box ${iWon ? 'golib' : ''}">
+              <div style="font-size:12px;color:var(--text-muted);font-weight:700;">SIZ</div>
+              <div style="font-size:16px;font-weight:800;color:var(--text);margin:4px 0;">${akEsc(myName)}</div>
+              <div style="font-size:24px;font-weight:800;color:var(--success-text);">${st.score} / 10</div>
+              <div style="font-size:12px;color:var(--text-secondary);">⏱ ${st.elapsedSec} soniya</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    document.getElementById('kontent-joy').innerHTML = `
+      <div class="test-karta" style="max-width:660px;margin:10px auto;text-align:center;">
+        <div style="font-size:46px;margin-bottom:6px;">${st.score >= 8 ? '🏆' : (st.score >= 5 ? '⚡' : '📚')}</div>
+        <span class="tq-chip">⚡ 60-SONIYALIK BLITZ YAKUNLANDI</span>
+        <h2 style="font-family:var(--font-display);font-size:26px;margin:10px 0 4px;">${st.score} / 10 to'g'ri · ⏱ ${st.elapsedSec} soniya</h2>
+        <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 14px;">⭐ +${st.score * 10} XP qo'shildi. Endi shu 10 ta savolni kursdoshingizga yuborib bellashing!</p>
+        ${duelCompHTML}
+        <div class="uz-v2-subcard" style="text-align:left;margin-bottom:14px;">
+          <label for="duel-share-url-inp" style="font-size:12px;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:6px;">🔗 Bellashuv havolasi (10 ta savol + natijangiz shifrlangan):</label>
+          <input id="duel-share-url-inp" class="uz-v2-input" style="font-size:12px;min-height:40px;font-family:ui-monospace,monospace;" type="text" readonly value="${akEsc(shareUrl)}" onclick="this.select()"/>
+        </div>
+        <div class="uz-v2-row" style="justify-content:center;">
+          <button type="button" class="uz-v2-btn uz-v2-btn-primary" onclick="tuzoqDuelHavolaNusxala(this)">🔗 Kursdoshga tashlash (Bellashuv)</button>
+          <button type="button" class="uz-v2-btn" onclick="tuzoqBlitzBoshlash(null)">🔄 Yangi 60s Blitz</button>
+          <button type="button" class="uz-v2-btn" onclick="try{if(location.hash.startsWith('#duel='))history.replaceState(null,'',location.pathname);}catch(e){}modulAlmashtir('oyinlar')">← Mashqlar</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const item = UZBEK_TUZOQLAR[st.qIdxs[st.idx]] || UZBEK_TUZOQLAR[0];
+  document.getElementById('kontent-joy').innerHTML = `
+    <div class="sahifa-sarlavha">
+      <div class="uz-v2-between">
+        <div>
+          <h2>⚡ O'zbekcha Tuzoqlar — 60s Blitz${st.duelChallenger ? ` vs ${akEsc(st.duelChallenger.n)}` : ''}</h2>
+          <p>10 ta eng ko'p uchraydigan xatoni 60 soniyada xatosiz ajrating!</p>
+        </div>
+        <div class="uz-v2-row" style="gap:8px;">
+          <span id="blitz-clock" class="blitz-timer-chip ${st.secLeft <= 12 ? 'xavf' : ''}">⏱ ${st.secLeft}s</span>
+          <button type="button" class="reset-tugma" style="min-height:38px;" onclick="blitzToxtat();modulAlmashtir('oyinlar')">✕ Chiqish</button>
+        </div>
+      </div>
+    </div>
+
+    ${st.duelChallenger ? `
+      <div class="duel-banner" style="padding:10px 14px;margin-bottom:14px;">
+        <strong>⚔️ Maqsad:</strong> ${akEsc(st.duelChallenger.n)} <strong>${st.duelChallenger.s}/10</strong> ballni <strong>${st.duelChallenger.t}s</strong> da yechgan. Sizning joriy ballingiz: <strong>${st.score}/10</strong>
+      </div>` : ''}
+
+    <div class="test-progress" style="max-width:680px;margin:0 auto 14px;">
+      <div class="progress-chiziq"><div class="progress-toʻlgan" style="width:${(st.idx / st.qIdxs.length) * 100}%"></div></div>
+      <div class="test-ball">${st.idx + 1}/10 · ✅ ${st.score}</div>
+    </div>
+
+    <div class="test-karta" style="max-width:680px;margin:0 auto;">
+      <div style="font-size:12px;font-weight:700;color:var(--primary-text);margin-bottom:6px;">🇺🇿 O'ZBEKCHA IBORA:</div>
+      <div style="font-family:var(--font-display);font-size:23px;font-weight:800;color:var(--text);margin-bottom:16px;">«${akEsc(item.uz)}»</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+        ${st.variants.map((v, vi) => {
+          let cls = 'trap-choice-btn';
+          if (st.locked) cls += v.ok ? ' togri' : ' noto-gri';
+          return `<button type="button" class="${cls}" style="min-height:64px;padding:16px;font-size:17px;font-weight:700;border:2px solid var(--border-strong);cursor:pointer;" ${st.locked ? 'disabled' : ''} onclick="tuzoqBlitzJavob(${vi})">${akEsc(v.text)}</button>`;
+        }).join('')}
+      </div>
+      ${st.locked ? `
+        <div class="test-fikr ${st.lastOk ? 'yaxshi' : 'yomon'}" style="margin-top:14px;">
+          ${st.lastOk ? '✅ To\'g\'ri! +10 XP' : `❌ To'g'risi: <strong>${akEsc(item.togri)}</strong>`} — ${akEsc(item.izoh)}
+        </div>` : ''}
+    </div>
+  `;
+}
+
+/* --------------------------------------------------------------------------
+   3. IELTS MAQSAD VA KUNLIK NORMATIV KALKULYATORI (IELTS HUB & KUNLIK REJA)
+   -------------------------------------------------------------------------- */
+function _ieltsGoalDefaultDate(){
+  const d = new Date(Date.now() + 90 * 86400000);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function _ieltsGoalState(){
+  const saved = (PROGRESS && PROGRESS.ieltsGoal && _isPlainObj(PROGRESS.ieltsGoal)) ? PROGRESS.ieltsGoal : {};
+  const curLvl = (['A1','A2','B1','B2'].includes(saved.currentLevel))
+    ? saved.currentLevel
+    : ((PROGRESS.kunlikReja && ['A1','A2','B1','B2'].includes(PROGRESS.kunlikReja.daraja)) ? PROGRESS.kunlikReja.daraja : 'A2');
+  const targetBand = (['5.5','6.0','6.5','7.0','7.5','8.0'].includes(String(saved.targetBand))) ? String(saved.targetBand) : '7.0';
+  const examDate = (typeof saved.examDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(saved.examDate)) ? saved.examDate : _ieltsGoalDefaultDate();
+  return { currentLevel: curLvl, targetBand, examDate };
+}
+
+function ieltsNormativHisobla(currentLevel, targetBand, examDate){
+  const curBandMap = { A1: 3.5, A2: 4.5, B1: 5.5, B2: 6.5 };
+  const curBand = curBandMap[currentLevel] || 4.5;
+  const tgtBand = parseFloat(targetBand) || 7.0;
+  const gap = Math.max(0.5, Number((tgtBand - curBand).toFixed(1)));
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const targetDt = new Date(examDate + 'T00:00:00');
+  const rawDays = Number.isNaN(targetDt.getTime()) ? 90 : Math.ceil((targetDt.getTime() - today.getTime()) / 86400000);
+  const daysLeft = Math.max(1, rawDays);
+
+  // Ichki pedagogik formula: har +1.0 Band o'sish uchun ~450 faol so'z, ~24 grammatika qoidasi, ~18 listening sessiyasi
+  const needWords = Math.round(gap * 450);
+  const needGram = Math.round(gap * 24);
+  const needListen = Math.round(gap * 18);
+
+  const wordsPerDay = Math.max(5, Math.min(60, Math.ceil(needWords / daysLeft)));
+  const gramPerDay = Math.max(1, Math.min(5, Math.ceil(needGram / daysLeft)));
+  const listenPerDay = Math.max(1, Math.min(4, Math.ceil(needListen / daysLeft)));
+
+  let paceTag = '✅ Qulay va barqaror reja';
+  let paceColor = 'var(--success-text)';
+  if (wordsPerDay >= 35 || daysLeft < 21) {
+    paceTag = '🔥 Yuqori intensivlik (jiddiy kunlik rejim)';
+    paceColor = 'var(--danger-text)';
+  } else if (wordsPerDay >= 20) {
+    paceTag = '⚡ Faol tayyorgarlik tempi';
+    paceColor = 'var(--warning-text)';
+  }
+  return { daysLeft, gap, wordsPerDay, gramPerDay, listenPerDay, paceTag, paceColor, rawDays };
+}
+
+function ieltsMaqsadYangila(prefix){
+  const p = prefix || 'ih';
+  const lvlEl = document.getElementById(`${p}-goal-lvl`);
+  const bandEl = document.getElementById(`${p}-goal-band`);
+  const dateEl = document.getElementById(`${p}-goal-date`);
+  if (!lvlEl || !bandEl || !dateEl) return;
+  PROGRESS.ieltsGoal = {
+    currentLevel: lvlEl.value,
+    targetBand: bandEl.value,
+    examDate: dateEl.value || _ieltsGoalDefaultDate()
+  };
+  progressSaqlash(PROGRESS);
+  // Ikkala joyda ham (IELTS Hub yoki Kunlik reja) natijani darhol yangilaymiz
+  if (_joriyFaolModul === 'ielts') ieltsHubKo_rsatish();
+  else if (_joriyFaolModul === 'kunlik') kunlikRejaEkraniKo_rsatish();
+}
+
+function ieltsMaqsadKalkulyatorHTML(compact){
+  const st = _ieltsGoalState();
+  const res = ieltsNormativHisobla(st.currentLevel, st.targetBand, st.examDate);
+  const p = compact ? 'kd' : 'ih';
+  const minDate = bugunSana();
+
+  const innerBody = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:10px;">
+      <div>
+        <label for="${p}-goal-lvl" style="font-size:12px;color:var(--text-secondary);font-weight:600;display:block;margin-bottom:5px;">Hozirgi darajangiz:</label>
+        <select id="${p}-goal-lvl" class="gram-select" style="width:100%;" onchange="ieltsMaqsadYangila('${p}')">
+          ${['A1','A2','B1','B2'].map(d => `<option value="${d}" ${st.currentLevel===d?'selected':''}>${d} — ${(DARAJA_NOMLARI[d]||'').replace(/^[^—]+—\s*/,'')}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label for="${p}-goal-band" style="font-size:12px;color:var(--text-secondary);font-weight:600;display:block;margin-bottom:5px;">Maqsad IELTS Band:</label>
+        <select id="${p}-goal-band" class="gram-select" style="width:100%;" onchange="ieltsMaqsadYangila('${p}')">
+          ${['5.5','6.0','6.5','7.0','7.5','8.0'].map(b => `<option value="${b}" ${st.targetBand===b?'selected':''}>Band ${b}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label for="${p}-goal-date" style="font-size:12px;color:var(--text-secondary);font-weight:600;display:block;margin-bottom:5px;">Imtihon sanasi:</label>
+        <input id="${p}-goal-date" type="date" min="${minDate}" value="${akEsc(st.examDate)}" class="list-input" style="width:100%;max-width:none;min-height:44px;padding:8px 10px;" onchange="ieltsMaqsadYangila('${p}')"/>
+      </div>
+    </div>
+
+    <div class="ielts-quota-grid">
+      <div class="ielts-quota-tile">
+        <div class="ielts-quota-num">${res.wordsPerDay} ta</div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--text);margin-top:3px;">📖 Yangi so'z / kun</div>
+      </div>
+      <div class="ielts-quota-tile">
+        <div class="ielts-quota-num">${res.gramPerDay} ta</div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--text);margin-top:3px;">📘 Grammatika / kun</div>
+      </div>
+      <div class="ielts-quota-tile">
+        <div class="ielts-quota-num">${res.listenPerDay} ta</div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--text);margin-top:3px;">🎧 Listening / kun</div>
+      </div>
+    </div>
+
+    <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px;">
+      <span style="font-weight:700;color:${res.paceColor};">${res.paceTag}</span>
+      <span style="color:var(--text-muted);">Imtihongacha: <strong>${res.daysLeft} kun</strong> (${st.currentLevel} → Band ${st.targetBand})</span>
+    </div>
+  `;
+
+  if (compact) {
+    return `
+      <details class="studio-drawer" style="margin-top:14px;">
+        <summary><span>🎯 IELTS Maqsad Normativi · Band ${st.targetBand} (${res.daysLeft} kun qoldi: 📖 ${res.wordsPerDay} so'z · 📘 ${res.gramPerDay} gram · 🎧 ${res.listenPerDay} list)</span></summary>
+        <div class="studio-drawer-body">${innerBody}</div>
+      </details>`;
+  }
+
+  return `
+    <div class="test-karta" style="max-width:none;padding:24px;margin-bottom:20px;border:1.5px solid var(--primary);">
+      <div class="uz-v2-between">
+        <div>
+          <span class="tq-chip" style="display:inline-flex;align-items:center;gap:6px;">🎯 IELTS MAQSAD &amp; KUNLIK NORMATIV</span>
+          <h3 style="font-size:18px;font-weight:800;color:var(--text);margin:6px 0 2px;">Imtihongacha Kunlik Shaxsiy Rejangiz</h3>
+          <p style="font-size:12.5px;color:var(--text-secondary);margin:0;">Hozirgi darajangiz, maqsad ballingiz va imtihon sanasini tanlang — bugungi aniq normativ avtomatik hisoblanadi va Kunlik rejaga ulanadi.</p>
+        </div>
+        <span class="belgi" style="font-size:13px;">⏳ ${res.daysLeft} kun qoldi</span>
+      </div>
+      ${innerBody}
+    </div>
+  `;
+}
+
 /* BOSHLASH */
 const ONB_KALIT='uzlearn_onb_v2';
 function onbKorsatish(){
   modulAlmashtir('kunlik');
 }
 AKKAUNT=akkauntOqish();
+if (AKKAUNT && (AKKAUNT.sub || AKKAUNT.id) && typeof googleSubSyncYuklash === 'function') {
+  googleSubSyncYuklash(AKKAUNT.sub || AKKAUNT.id, true);
+}
+const _initSozSoniEl = document.getElementById('sozSoni');
+if (_initSozSoniEl && typeof JAMI_SOZLAR !== 'undefined') _initSozSoniEl.textContent = String(JAMI_SOZLAR);
 akkauntKo_rsatish();
 parametrlarUIYangila();
-if (!vazifaHashTekshir()) {
+if (!(typeof tuzoqDuelHashTekshir === 'function' && tuzoqDuelHashTekshir()) && !vazifaHashTekshir()) {
   modulAlmashtir('bosh');
 }
 xpKorsatkichniYangilash();
@@ -22875,8 +24107,13 @@ if (typeof focusTaymerUIYangila === 'function') focusTaymerUIYangila();
 if (typeof window !== 'undefined') {
   window.addEventListener('beforeunload', function(){
     if (typeof _uzOvozUrlTozala === 'function') _uzOvozUrlTozala();
+    if (typeof ozingniEshitToxtat === 'function') ozingniEshitToxtat(false);
   });
-  window.addEventListener('hashchange', function(){ vazifaHashTekshir(); });
+  window.addEventListener('hashchange', function(){
+    if (!(typeof tuzoqDuelHashTekshir === 'function' && tuzoqDuelHashTekshir())) {
+      vazifaHashTekshir();
+    }
+  });
   window.addEventListener('scroll', function(){
     const nb = document.getElementById('top-nav-bar');
     if (nb) nb.classList.toggle('scrolled', window.scrollY > 8);
