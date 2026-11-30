@@ -6186,6 +6186,205 @@ body:not(.kunduzgi-rejim) .oy-karta .oy-ikon { background: var(--primary-soft) !
   .ielts-quota-grid { grid-template-columns: 1fr; }
 }
 
+/* ---------- 17. v4.4 PREMIUM STABILITY, EXECUTIVE TARAQQIYOT & MOBILE 360px PERFECTION ---------- */
+.tq-chip {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  line-height: 1.35;
+  border-radius: 10px !important;
+}
+.tq-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.tq-kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color var(--dur-fast), transform var(--dur-fast);
+}
+.tq-kpi-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.tq-kpi-lbl { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.tq-kpi-val { font-family: var(--font-display); font-size: 26px; font-weight: 800; color: var(--text); line-height: 1.15; }
+.tq-kpi-den { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+.tq-kpi-sub { font-size: 12px; color: var(--text-secondary); }
+.tq-trend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tq-trend-pill.up { background: var(--success-soft); color: var(--success-text); }
+.tq-trend-pill.down { background: var(--warning-soft); color: var(--warning-text); }
+.tq-trend-pill.flat { background: var(--card-alt); color: var(--text-secondary); border: 1px solid var(--border); }
+
+.tq-bar7-wrap {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+  padding: 14px 10px 8px;
+  border-radius: var(--radius-md);
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+}
+.tq-bar7-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.tq-bar7-val {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.tq-bar7-col.faol .tq-bar7-val { color: var(--text); }
+.tq-bar7-col.bugun .tq-bar7-val { color: var(--success-text); }
+.tq-bar7-track {
+  width: 100%;
+  max-width: 34px;
+  height: 112px;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.12);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 2px;
+}
+.tq-bar7-fill {
+  width: 100%;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.25);
+  transition: height 0.4s ease;
+}
+.tq-bar7-col.faol .tq-bar7-fill { background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%); }
+.tq-bar7-col.bugun .tq-bar7-fill { background: linear-gradient(180deg, #10B981 0%, #059669 100%); }
+.tq-bar7-day {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.tq-bar7-col.bugun .tq-bar7-day { color: var(--primary-text); font-weight: 800; }
+
+.ir-mob-tag { display: none; }
+.t1-svg-card svg { max-width: 540px; }
+
+@media (max-width: 900px) {
+  .tq-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .tq-kpi-card { padding: 13px 14px; }
+  .tq-kpi-val { font-size: 22px; }
+  .tq-bar7-wrap { gap: 5px; padding: 12px 6px 8px; }
+  .tq-bar7-track { max-width: 26px; height: 96px; }
+  .tq-bar7-val { font-size: 10px; }
+  .tq-bar7-day { font-size: 10px; }
+  .lex-cefr-strip { flex-wrap: wrap !important; overflow-x: visible !important; }
+  .t1-svg-card { padding: 10px; }
+  .t1-data-table { min-width: 0; font-size: 12px; }
+  .t1-data-table th, .t1-data-table td { padding: 8px 5px; }
+  .wf-canvas { height: 74px; }
+
+  /* Irregular Verbs Table -> Clean Zero-Overflow Mobile Cards */
+  .irreg-table-wrap { overflow-x: visible; border: none; background: transparent; box-shadow: none; }
+  .irreg-table { min-width: 0; display: block; }
+  .irreg-table thead { display: none; }
+  .irreg-table tbody { display: flex; flex-direction: column; gap: 10px; }
+  .irreg-table tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 8px;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--card);
+    align-items: center;
+  }
+  .irreg-table td {
+    display: block;
+    padding: 0 !important;
+    border: none !important;
+  }
+  .irreg-table td.ir-v1, .irreg-table td.ir-v2, .irreg-table td.ir-v3 {
+    padding: 6px 8px !important;
+    border-radius: 8px;
+    background: var(--card-alt);
+    font-size: 13px;
+  }
+  .ir-mob-tag {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 1px;
+  }
+  .irreg-table td.ir-uz { grid-column: 1 / 3; font-size: 13px; padding-top: 4px !important; }
+  .irreg-table td.ir-meta { grid-column: 1 / 3; padding-top: 2px !important; }
+  .irreg-table td.ir-act { grid-column: 3 / 4; grid-row: 2 / 4; display: flex; justify-content: flex-end; align-items: center; }
+}
+
+@media (max-width: 560px) {
+  .nav { padding: 0 10px !important; gap: 6px !important; }
+  .nav-chap-guruh, .nav-ong-guruh { gap: 6px !important; }
+  .mobile-menu-btn { width: 38px !important; height: 38px !important; flex-shrink: 0; }
+  .global-search-wrap { flex: 0 0 38px !important; width: 38px !important; position: static; }
+  .global-search-box {
+    width: 38px;
+    min-width: 38px;
+    height: 38px !important;
+    padding: 0 !important;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .global-search-wrap:not(.mob-open) .global-search-input,
+  .global-search-wrap:not(.mob-open) .global-search-clear { display: none !important; }
+  .global-search-wrap.mob-open {
+    position: fixed !important;
+    left: 10px !important;
+    right: 10px !important;
+    top: 12px !important;
+    width: auto !important;
+    z-index: 340 !important;
+  }
+  .global-search-wrap.mob-open .global-search-box {
+    width: 100%;
+    padding: 0 12px !important;
+    justify-content: flex-start;
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
+  }
+  .global-search-wrap.mob-open .global-search-input { display: block !important; }
+  .nav-pomo-pill { height: 38px !important; padding: 0 9px !important; font-size: 12px !important; gap: 4px !important; }
+  .nav-mobile-theme-btn, .nav-bell-btn { width: 38px !important; height: 38px !important; }
+  .nav-user-pill { height: 38px !important; padding: 3px 6px 3px 3px !important; }
+  .sozlamalar-popover, .notif-popover, .pomo-popover {
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
+  }
+}
+
 /* ---------- 14. REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -6299,7 +6498,7 @@ body:not(.kunduzgi-rejim) .oy-karta .oy-ikon { background: var(--primary-soft) !
         <span class="yon-theme-moon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
       </button>
       <div class="yon-version-row">
-        <span class="yon-version-left"><span class="yon-heart" aria-hidden="true">♥</span><span>UzLearn v4.2 · Oflayn</span></span>
+        <span class="yon-version-left"><span class="yon-heart" aria-hidden="true">♥</span><span>UzLearn v4.4 · Oflayn</span></span>
         <span class="yon-sr-keep" id="xpYonPanel">🔥 0 kun · ⭐ 0 XP</span>
       </div>
     </div>
@@ -6317,7 +6516,7 @@ body:not(.kunduzgi-rejim) .oy-karta .oy-ikon { background: var(--primary-soft) !
         </button>
 
         <div class="global-search-wrap" id="global-search-wrap">
-          <div class="global-search-box">
+          <div class="global-search-box" onclick="mobQidiruvOch(event)">
             <span class="global-search-icon" aria-hidden="true">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </span>
@@ -7254,6 +7453,10 @@ function _defaultProgress(){
   return {
     streak: { joriy: 0, eng_uzun: 0, oxirgi_kun: null },
     sozlar: {},
+    sm2: {},
+    kunlik: {},
+    testTarix: [],
+    certificates: { name: '', issued: [] },
     jami_takrorlash: 0,
     xp: 0,
     ochilgan: ['A1'],
@@ -7278,12 +7481,13 @@ function validateProgressSchema(p){
   p.ochilgan = rawOchilgan.length ? Array.from(new Set(['A1', ...rawOchilgan])) : ['A1'];
   p.zaif = _isPlainObj(p.zaif) ? p.zaif : {};
   p.zaifGram = _isPlainObj(p.zaifGram) ? p.zaifGram : {};
-  if (p.kunlik !== undefined && !_isPlainObj(p.kunlik)) p.kunlik = {};
+  p.kunlik = _isPlainObj(p.kunlik) ? p.kunlik : {};
+  p.sm2 = _isPlainObj(p.sm2) ? p.sm2 : {};
   if (p.kunlikReja !== undefined && !_isPlainObj(p.kunlikReja)) delete p.kunlikReja;
   if (p.listeningJavob !== undefined && !_isPlainObj(p.listeningJavob)) p.listeningJavob = {};
   if (p.matnJavob !== undefined && !_isPlainObj(p.matnJavob)) p.matnJavob = {};
   if (p.gram !== undefined && !_isPlainObj(p.gram)) p.gram = {};
-  if (p.testTarix !== undefined && !Array.isArray(p.testTarix)) p.testTarix = [];
+  p.testTarix = Array.isArray(p.testTarix) ? p.testTarix : [];
   if (p.irregularVerbs !== undefined && !_isPlainObj(p.irregularVerbs)) p.irregularVerbs = {};
   if (p.zaifIrregular !== undefined && !_isPlainObj(p.zaifIrregular)) p.zaifIrregular = {};
   if (p.phrasalVerbs !== undefined && !_isPlainObj(p.phrasalVerbs)) p.phrasalVerbs = {};
@@ -7722,6 +7926,8 @@ function barchaTaymerlarniToxtat(){
   if (typeof bildirishnomaYop === 'function') bildirishnomaYop();
   if (typeof focusTaymerYop === 'function') focusTaymerYop();
   if (typeof globalQidiruvYop === 'function') globalQidiruvYop();
+  const pp = document.getElementById('yon-param-panel');
+  if (pp) pp.classList.remove('ochiq');
 }
 function modulAlmashtir(mod){
   barchaTaymerlarniToxtat();
@@ -7888,47 +8094,27 @@ function tqHisobMetrika(){
   };
 }
 
-function tqGrafik14KunSVG(kunlik14){
-  const W = 560, H = 170, padL = 34, padR = 14, padT = 18, padB = 28;
-  const ichW = W - padL - padR, ichH = H - padT - padB;
-  const maxQiymat = Math.max(50, ...kunlik14.map(x => x.xp));
-  const nuqtalar = kunlik14.map((x, idx) => {
-    const px = padL + (idx / (kunlik14.length - 1)) * ichW;
-    const py = padT + ichH - (Math.min(x.xp, maxQiymat) / maxQiymat) * ichH;
-    return {x: Math.round(px), y: Math.round(py), xp: x.xp, sana: x.sana, savol: x.savol};
-  });
-
-  let pathD = `M ${nuqtalar[0].x} ${nuqtalar[0].y}`;
-  for(let i = 0; i < nuqtalar.length - 1; i++){
-    const p0 = nuqtalar[i], p1 = nuqtalar[i + 1];
-    const cx = Math.round((p0.x + p1.x) / 2);
-    pathD += ` C ${cx} ${p0.y}, ${cx} ${p1.y}, ${p1.x} ${p1.y}`;
-  }
-  const areaD = `${pathD} L ${nuqtalar[nuqtalar.length-1].x} ${padT + ichH} L ${nuqtalar[0].x} ${padT + ichH} Z`;
-
+function tqGrafik7KunHTML(kunlik14){
+  const last7 = (Array.isArray(kunlik14) ? kunlik14 : []).slice(-7);
+  if (!last7.length) return '';
+  const maxXp = Math.max(40, ...last7.map(d => d.xp || 0));
+  const bugunStr = bugunSana().slice(5);
   return `
-  <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;overflow:visible;">
-    <defs>
-      <linearGradient id="tqOsishGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#2563EB" stop-opacity="0.28"/>
-        <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"/>
-      </linearGradient>
-    </defs>
-    ${[0, 0.5, 1].map(p => {
-      const y = Math.round(padT + ichH * (1 - p));
-      const val = Math.round(maxQiymat * p);
-      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 4"/>
-              <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#64748b" font-size="10" font-weight="600">${val}</text>`;
-    }).join('')}
-    <path d="${areaD}" fill="url(#tqOsishGrad)"/>
-    <path d="${pathD}" fill="none" stroke="#2563EB" stroke-width="2.75" stroke-linecap="round"/>
-    ${nuqtalar.map((p, idx) => `
-      <circle cx="${p.x}" cy="${p.y}" r="${idx === nuqtalar.length - 1 ? 5 : 3.2}" fill="${idx === nuqtalar.length - 1 ? '#059669' : '#2563EB'}" stroke="var(--card)" stroke-width="2">
-        <title>${p.sana}: +${p.xp} XP (${p.savol} ta savol)</title>
-      </circle>
-      ${idx % 3 === 0 || idx === nuqtalar.length - 1 ? `<text x="${p.x}" y="${H - 6}" text-anchor="middle" fill="var(--text-muted)" font-size="10">${p.sana}</text>` : ''}
-    `).join('')}
-  </svg>`;
+    <div class="tq-bar7-wrap" role="img" aria-label="Oxirgi 7 kunlik XP faolligi">
+      ${last7.map((d, idx) => {
+        const xp = d.xp || 0;
+        const pct = xp > 0 ? Math.max(12, Math.round((xp / maxXp) * 100)) : 4;
+        const isToday = (idx === last7.length - 1) || d.sana === bugunStr;
+        return `
+          <div class="tq-bar7-col ${isToday ? 'bugun' : ''} ${xp > 0 ? 'faol' : ''}" title="${akEsc(d.sana)}: +${xp} XP (${d.savol || 0} savol)">
+            <span class="tq-bar7-val">${xp > 0 ? '+' + xp : '0'}</span>
+            <div class="tq-bar7-track">
+              <div class="tq-bar7-fill" style="height:${pct}%;"></div>
+            </div>
+            <span class="tq-bar7-day">${isToday ? 'Bugun' : akEsc(d.sana)}</span>
+          </div>`;
+      }).join('')}
+    </div>`;
 }
 
 function progressniTozalash(){
@@ -7943,7 +8129,7 @@ function taraqqiyotKo_rsatish(){
   const s = PROGRESS.streak || {joriy: 0, eng_uzun: 0};
   const ap = alifboProgress();
 
-  // 6-bosqichli algoritm ma'lumotlari (0-Alifbo -> A1 -> A2 -> B1 -> B2 -> C1)
+  // 6-bosqichli o'rganish xaritasi (0-Alifbo -> A1 -> A2 -> B1 -> B2 -> C1)
   const bosqichlar = [
     {
       kod: '0',
@@ -7974,16 +8160,16 @@ function taraqqiyotKo_rsatish(){
     let tugmaMatn = `${d} darslarini ochish →`;
     if (grBajar < gr.length) {
       amal = `gramDarajaFiltr='${d}';modulAlmashtir('grammatika')`;
-      tugmaMatn = `📘 Grammatikani o'qish (${grBajar}/${gr.length})`;
+      tugmaMatn = `📘 Grammatika (${grBajar}/${gr.length})`;
     } else if (sozBajar < sozlar.length) {
       amal = `joriySozlikDaraja='${d}';modulAlmashtir('kartochkalar')`;
-      tugmaMatn = `🃏 So'zlarni yodlash (${sozBajar}/${sozlar.length})`;
+      tugmaMatn = `🃏 So'zlar (${sozBajar}/${sozlar.length})`;
     } else if (mtBajar < mt.length) {
       amal = `joriyMatnDaraja='${d}';modulAlmashtir('matnlar')`;
-      tugmaMatn = `📖 Matnlarni o'qish (${mtBajar}/${mt.length})`;
+      tugmaMatn = `📖 Matnlar (${mtBajar}/${mt.length})`;
     } else {
       amal = `testDaraja='${d}';testRejim='yakuniy';modulAlmashtir('test')`;
-      tugmaMatn = `🏁 Yakuniy imtihon topshirish`;
+      tugmaMatn = `🏁 Yakuniy imtihon`;
     }
 
     bosqichlar.push({
@@ -7998,167 +8184,81 @@ function taraqqiyotKo_rsatish(){
     });
   });
 
-  const joriyBosqich = bosqichlar.find(b => b.holat === 'active') || bosqichlar[0];
-  const aylanaUzunlik = 2 * Math.PI * 42;
-  const aylanaOffset = aylanaUzunlik - (m.tushunishFoizi / 100) * aylanaUzunlik;
+  const trendBadge = m.osishSurati > 0
+    ? `<span class="tq-trend-pill up">↗ +${m.osishSurati}% haftalik</span>`
+    : (m.osishSurati < 0
+      ? `<span class="tq-trend-pill down">↘ ${m.osishSurati}% o'tgan haftaga nisbatan</span>`
+      : `<span class="tq-trend-pill flat">• Barqaror temp</span>`);
 
   document.getElementById('kontent-joy').innerHTML = `
     <div class="sahifa-sarlavha">
       <div class="uz-v2-between">
         <div>
-          <h2>📊 Shaxsiy Taraqqiyot va O'rganish Algoritmi</h2>
-          <p>O'zlashtirish darajangiz, grafik o'sish sur'atingiz va 6 bosqichli darslik xaritasi</p>
+          <h2>📊 Shaxsiy Taraqqiyot</h2>
+          <p>Asosiy ko'rsatkichlar, 7 kunlik faollik, CEFR yo'l xaritasi va rasmiy sertifikatlar</p>
         </div>
-        <button type="button" class="uz-v2-btn uz-v2-btn-primary" onclick="natijaRasmUlashish()">📸 Natijani rasm qilib ulashish</button>
+        <button type="button" class="uz-v2-btn uz-v2-btn-primary" onclick="natijaRasmUlashish()">📸 Natijani ulashish</button>
       </div>
     </div>
 
-    <!-- 1. ASOSIY 3 TA KO'RSATKICH KARTASI (Tushunish %, O'sish sur'ati, Joriy algoritm qadami) -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:16px;margin-bottom:20px;">
-      
-      <!-- Karta 1: Tushunish va O'zlashtirish Foizi -->
-      <div class="test-karta" style="max-width:none;padding:22px;display:flex;align-items:center;gap:18px;">
-        <div style="position:relative;width:96px;height:96px;flex-shrink:0;">
-          <svg viewBox="0 0 100 100" style="width:100%;height:100%;transform:rotate(-90deg);">
-            <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="9"/>
-            <circle cx="50" cy="50" r="42" fill="none" stroke="#10b981" stroke-width="9"
-              stroke-dasharray="${aylanaUzunlik.toFixed(1)}" stroke-dashoffset="${aylanaOffset.toFixed(1)}" stroke-linecap="round"/>
-          </svg>
-          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-            <span style="font-family:var(--font-sans);font-size:22px;font-weight:800;color:var(--text);">${m.tushunishFoizi}%</span>
-            <span style="font-size:10px;color:var(--text-muted);font-weight:600;">TUSHUNISH</span>
-          </div>
-        </div>
-        <div style="flex:1;min-width:0;">
-          <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;">Tushunish ko'rsatkichi</div>
-          <div style="font-size:12px;color:var(--text-secondary);display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;">
-            <span>🎯 Test aniqligi:</span><strong style="color:var(--success-text);white-space:nowrap;">${m.testAniqlik}%</strong>
-          </div>
-          <div style="font-size:12px;color:var(--text-secondary);display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;">
-            <span>📘 Grammatika:</span><strong style="color:var(--primary-text);white-space:nowrap;">${m.bitganGramSoni} / ${GRAMMATIKA_20.length}</strong>
-          </div>
-          <div style="font-size:12px;color:var(--text-secondary);display:flex;justify-content:space-between;gap:8px;">
-            <span>📖 Yodlangan so'z:</span><strong style="color:var(--warning-text);white-space:nowrap;">${m.mustahkamSoz} / ${JAMI_SOZLAR}</strong>
-          </div>
-        </div>
+    <!-- 1. 4 TA ANIQ KPI KO'RSATKICHI (Takroriy kartalarsiz, toza executive ko'rinish) -->
+    <div class="tq-kpi-grid">
+      <div class="tq-kpi-card">
+        <div class="tq-kpi-lbl">🎯 Umumiy o'zlashtirish</div>
+        <div class="tq-kpi-val" style="color:var(--primary-text);">${m.tushunishFoizi}%</div>
+        <div class="tq-kpi-sub">Test aniqligi: <strong>${m.testAniqlik}%</strong></div>
       </div>
-
-      <!-- Karta 2: Grafik O'sish Sur'ati va Faollik -->
-      <div class="test-karta" style="max-width:none;padding:22px;display:flex;flex-direction:column;justify-content:space-between;">
-        <div style="display:flex;align-items:center;justify-content:space-between;">
-          <div>
-            <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Haftalik O'sish Sur'ati</div>
-            <div style="font-family:var(--font-sans);font-size:28px;font-weight:800;color:var(--primary-text);margin-top:4px;">
-              ${m.osishSurati >= 0 ? '+' : ''}${m.osishSurati}% <span style="font-size:13px;font-weight:600;color:var(--success-text);">⚡ faol temp</span>
-            </div>
-          </div>
-          <div style="width:48px;height:48px;border-radius:14px;background:var(--warning-soft);border:1px solid rgba(245,158,11,0.35);display:flex;align-items:center;justify-content:center;font-size:22px;">
-            🔥
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
-          <div>
-            <div style="font-size:11px;color:var(--text-muted);">Seriya</div>
-            <div style="font-size:15px;font-weight:800;color:var(--warning-text);">${s.joriy} kun</div>
-          </div>
-          <div>
-            <div style="font-size:11px;color:var(--text-muted);">Bugun XP</div>
-            <div style="font-size:15px;font-weight:800;color:var(--success-text);">+${m.bugun.xp || 0}</div>
-          </div>
-          <div>
-            <div style="font-size:11px;color:var(--text-muted);">Jami savol</div>
-            <div style="font-size:15px;font-weight:800;color:var(--text);">${m.jamiSavol} ta</div>
-          </div>
-        </div>
+      <div class="tq-kpi-card">
+        <div class="tq-kpi-lbl">🔥 Seriya &amp; XP</div>
+        <div class="tq-kpi-val" style="color:var(--warning-text);">${s.joriy} kun</div>
+        <div class="tq-kpi-sub">Jami <strong>${PROGRESS.xp || 0} XP</strong> · Bugun +${m.bugun.xp || 0}</div>
       </div>
+      <div class="tq-kpi-card">
+        <div class="tq-kpi-lbl">📖 So'zlar &amp; Matnlar</div>
+        <div class="tq-kpi-val" style="color:var(--success-text);">${m.mustahkamSoz} <span class="tq-kpi-den">/ ${JAMI_SOZLAR}</span></div>
+        <div class="tq-kpi-sub">O'qilgan matnlar: <strong>${m.bitganMatnSoni}/${m.jamiMatnSoni}</strong></div>
+      </div>
+      <div class="tq-kpi-card">
+        <div class="tq-kpi-lbl">📘 Grammatika &amp; Testlar</div>
+        <div class="tq-kpi-val">${m.bitganGramSoni} <span class="tq-kpi-den">/ ${GRAMMATIKA_20.length}</span></div>
+        <div class="tq-kpi-sub">Topshirilgan testlar: <strong>${m.testTarix.length} ta</strong></div>
+      </div>
+    </div>
 
-      <!-- Karta 3: Hozirgi Algoritm Qadami -->
-      <div class="test-karta" style="max-width:none;padding:22px;display:flex;flex-direction:column;justify-content:space-between;border-color:var(--border-strong);">
+    <!-- 2. YAGONA 7 KUNLIK FAOLLIK GRAFIGI (Mobil va Desktopda 100% aniq o'qiladi) -->
+    <div class="test-karta" style="max-width:none;padding:22px;margin-bottom:20px;">
+      <div class="uz-v2-between" style="margin-bottom:14px;">
         <div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-            <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary-text);">🧭 JORIY QADAM</span>
-            <span style="font-size:13px;font-weight:800;color:var(--primary-text);">${joriyBosqich.foiz}% tayyor</span>
-          </div>
-          <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px;">${joriyBosqich.nom}</div>
-          <div style="font-size:12px;color:var(--text-muted);">${joriyBosqich.stat}</div>
+          <h3 style="font-size:16.5px;font-weight:800;color:var(--text);margin:0;">📈 7 Kunlik O'qish Faolligi</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:3px 0 0;">Oxirgi 7 kunda yig'ilgan XP: <strong>+${m.oxirgi7Xp} XP</strong> · Jami ${m.jamiSavol} ta savol</p>
         </div>
-        <button class="oy-btn" style="width:100%;margin-top:14px;text-align:center;" onclick="${joriyBosqich.amal}">
-          ${joriyBosqich.tugmaMatn}
-        </button>
+        ${trendBadge}
       </div>
+      ${tqGrafik7KunHTML(m.kunlik14)}
+      <details class="tq-ochil" style="margin-top:14px;">
+        <summary>📋 Yakunlangan grammatika mavzulari (${m.bitganGramSoni}) va oxirgi testlar (${m.testTarix.length})</summary>
+        <div class="tq-royxat" style="margin-top:10px;">
+          <div><strong>📘 Yakunlangan grammatika (${m.bitganGramSoni} ta):</strong><br>
+            ${m.bitganGramMavzular.length ? m.bitganGramMavzular.map(g => `<span class="tq-chip" style="margin:4px 4px 0 0;">#${g.raqam} ${g.sarlavha.split('—')[0]}</span>`).join('') : `<span style="color:var(--text-muted);font-size:12.5px;">Hali mavzu yakunlanmagan — Grammatika bo'limidan boshlang.</span>`}
+          </div>
+          <div style="margin-top:10px;"><strong>🎯 Oxirgi topshirilgan testlar (${m.testTarix.length} ta):</strong><br>
+            ${m.testTarix.length ? m.testTarix.slice(0, 8).map(t => `<div style="font-size:12.5px;color:var(--text-secondary);padding:5px 0;border-bottom:1px solid var(--border);">${t.sana} · <b>${t.daraja}</b> (${t.rejim}) — <span style="color:var(--success-text);font-weight:700;">${t.togri}/${t.savol} (${t.foiz}%)</span></div>`).join('') : '<span style="color:var(--text-muted);font-size:12.5px;">Hali test ishlanmagan.</span>'}
+          </div>
+        </div>
+      </details>
     </div>
 
-    <!-- 2. O'SISH GRAFIGI VA BAJARILGAN MAVZULAR (2 USTUNLI BENTO) -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:20px;">
-      
-      <!-- 14 Kunlik Grafik O'sish -->
-      <div class="test-karta" style="max-width:none;padding:22px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-          <div>
-            <h3 style="font-size:16px;font-weight:700;color:var(--text);margin:0;">📈 Grafik O'sish Dinamikasi (14 kun)</h3>
-            <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">Kunlik yig'ilgan XP va mashqlar faolligi</p>
-          </div>
-          <span class="tq-chip">+${m.oxirgi7Xp} XP / 7 kun</span>
-        </div>
-        ${tqGrafik14KunSVG(m.kunlik14)}
-      </div>
-
-      <!-- Aniq Bajarilgan Ishlar Xulosasi -->
-      <div class="test-karta" style="max-width:none;padding:22px;display:flex;flex-direction:column;justify-content:space-between;">
-        <div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-            <div>
-              <h3 style="font-size:16px;font-weight:700;color:var(--text);margin:0;">✅ Bajarilgan Mavzular va Natijalar</h3>
-              <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">Saytda yakunlangan barcha amaliy ishlar</p>
-            </div>
-            <span class="tq-chip">Jonli hisob</span>
-          </div>
-
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
-            <div style="padding:12px;border-radius:12px;background:var(--card-alt);border:1px solid var(--border);">
-              <div style="font-size:20px;font-weight:800;color:var(--primary-text);">${m.bitganGramSoni} / ${GRAMMATIKA_20.length}</div>
-              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Yakunlangan grammatika</div>
-            </div>
-            <div style="padding:12px;border-radius:12px;background:var(--card-alt);border:1px solid var(--border);">
-              <div style="font-size:20px;font-weight:800;color:var(--success-text);">${m.mustahkamSoz} ta</div>
-              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">O'zlashtirilgan so'zlar</div>
-            </div>
-            <div style="padding:12px;border-radius:12px;background:var(--card-alt);border:1px solid var(--border);">
-              <div style="font-size:20px;font-weight:800;color:var(--warning-text);">${m.bitganMatnSoni} / ${m.jamiMatnSoni}</div>
-              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">O'qilgan matnlar</div>
-            </div>
-            <div style="padding:12px;border-radius:12px;background:var(--card-alt);border:1px solid var(--border);">
-              <div style="font-size:20px;font-weight:800;color:#a855f7;">${m.testTarix.length} ta</div>
-              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Topshirilgan testlar</div>
-            </div>
-          </div>
-        </div>
-
-        <details class="tq-ochil" style="margin-top:4px;">
-          <summary>📋 O'zlashtirilgan mavzular va oxirgi testlar ro'yxati</summary>
-          <div class="tq-royxat" style="margin-top:10px;">
-            <div><strong>📘 Yakunlangan grammatika mavzulari (${m.bitganGramSoni} ta):</strong><br>
-              ${m.bitganGramMavzular.length ? m.bitganGramMavzular.map(g => `<span class="tq-chip" style="display:inline-block;margin:3px 4px 0 0;">#${g.raqam} ${g.sarlavha.split('—')[0]}</span>`).join('') : `<span style="color:var(--text-muted);font-size:12.5px;">Hali mavzu yakunlanmagan — Grammatika bo'limidan boshlang.</span>`}
-            </div>
-            <div style="margin-top:8px;"><strong>🎯 Oxirgi topshirilgan testlar (${m.testTarix.length} ta):</strong><br>
-              ${m.testTarix.length ? m.testTarix.slice(0, 8).map(t => `<div style="font-size:12.5px;color:var(--text-secondary);padding:4px 0;border-bottom:1px solid var(--border);">${t.sana} · <b>${t.daraja}</b> (${t.rejim}) — <span style="color:var(--success-text);font-weight:700;">${t.togri}/${t.savol} (${t.foiz}%)</span></div>`).join('') : '<span style="color:var(--text-muted);font-size:12.5px;">Hali test ishlanmagan.</span>'}
-            </div>
-          </div>
-        </details>
-      </div>
-    </div>
-
-    <!-- 3. 6-BOSQICHLI O'RGANISH ALGORITMI (0-ALIFBO -> C1) -->
-    <div class="test-karta" style="max-width:none;padding:24px;margin-bottom:20px;">
+    <!-- 3. 6-BOSQICHLI CEFR YO'L XARITASI -->
+    <div class="test-karta" style="max-width:none;padding:22px;margin-bottom:20px;">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
         <div>
-          <h3 style="font-size:17px;font-weight:700;color:var(--text);margin:0;">🧭 6-Bosqichli O'rganish Algoritmi (Yo'l xaritasi)</h3>
-          <p style="font-size:12.5px;color:var(--text-muted);margin-top:3px;">Har bir bosqichda nimalar bajarilgani va keyingi darajaga o'tish ko'rsatkichi</p>
+          <h3 style="font-size:16.5px;font-weight:800;color:var(--text);margin:0;">🧭 6-Bosqichli CEFR Yo'l Xaritasi</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:3px 0 0;">Har bir darajadagi haqiqiy o'zlashtirish va keyingi aniq qadam</p>
         </div>
-        <button class="reset-tugma" onclick="progressniTozalash()">🗑️ Natijalarni nolga tushirish</button>
+        <button type="button" class="reset-tugma" onclick="progressniTozalash()">🗑️ Natijalarni nolga tushirish</button>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;">
         ${bosqichlar.map(b => {
           const badge = b.holat === 'done'
             ? '<span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--success-soft);color:var(--success-text);">✅ Yakunlangan</span>'
@@ -8168,16 +8268,16 @@ function taraqqiyotKo_rsatish(){
           return `
           <div class="tq-algo-step ${b.holat}">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-              <span style="font-family:var(--font-sans);font-weight:700;font-size:14.5px;color:var(--text);">${b.nom}</span>
+              <span style="font-family:var(--font-sans);font-weight:700;font-size:14px;color:var(--text);">${b.nom}</span>
               ${badge}
             </div>
             <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;line-height:1.5;">${b.stat}</div>
             <div style="height:7px;background:rgba(148,163,184,0.14);border-radius:999px;overflow:hidden;margin-bottom:12px;">
               <div style="width:${b.foiz}%;height:100%;background:${b.rang};border-radius:999px;transition:width 0.4s;"></div>
             </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <span style="font-size:12px;font-weight:700;color:${b.rang};">${b.foiz}% bajarildi</span>
-              <button class="gram-turkum-btn" style="color:var(--text);border-color:var(--border-strong);" onclick="${b.amal}">${b.tugmaMatn}</button>
+              <button type="button" class="gram-turkum-btn" style="color:var(--text);border-color:var(--border-strong);" onclick="${b.amal}">${b.tugmaMatn}</button>
             </div>
           </div>`;
         }).join('')}
@@ -11912,7 +12012,7 @@ function ovozXabar(matn){
   t.setAttribute('role', 'status');
   t.setAttribute('aria-live', 'polite');
   t.textContent = matn;
-  t.style.cssText = 'position:fixed;left:50%;bottom:96px;transform:translateX(-50%);max-width:90vw;background:var(--card);color:var(--text);border:1.5px solid var(--primary);padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:600;z-index:1500;box-shadow:var(--shadow-md);';
+  t.style.cssText = 'position:fixed;left:50%;bottom:84px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);text-align:center;line-height:1.35;background:var(--card);color:var(--text);border:1.5px solid var(--primary);padding:9px 15px;border-radius:12px;font-size:13px;font-weight:600;z-index:1500;box-shadow:var(--shadow-md);pointer-events:none;';
   document.body.appendChild(t);
   _ovozXabarEl = t;
   _ovozXabarTimer = setTimeout(() => {
@@ -11920,7 +12020,7 @@ function ovozXabar(matn){
     if (t.parentNode) t.remove();
     _ovozXabarBor = false;
     _ovozXabarTimer = null;
-  }, 4200);
+  }, 3000);
 }
 /* ================= SOZLAMALAR (egasi to'ldiradi) ================= */
 /* Google Cloud Console'dan OAuth "Web application" Client ID. Bo'sh bo'lsa, Google kirish ko'rinmaydi. */
@@ -12330,20 +12430,12 @@ function oyinlarKo_rsatish(){
   const curLvl = (PROGRESS.kunlikReja && PROGRESS.kunlikReja.daraja) || 'A1';
   const dueCnt = typeof sozlarDueRoyxati === 'function' ? (sozlarDueRoyxati(curLvl).due || []).length : 0;
 
-  // Yuqori samarali faol mashqlar (Active Recall + Blitz Duel + Cloze + Syntax + Listening)
+  // Yuqori samarali 4 ta asosiy faol mashq (keraksiz arkada o'yinlar olib tashlandi)
   const asosiyMashqlar=[
     ['tuzoq_blitz','⚡',"O'zbekcha Tuzoqlar: 60s Blitz & Duel","60 soniyada 10 ta eng ko'p uchraydigan o'zbekcha xatoni (I agree, his/her, Did you go) tezkor yeching va #duel havolasi orqali kursdoshingiz bilan bellashing!","60s Blitz & URL Duel",["+10 XP / savol"],"⚔️ Bellashuv","100% oflayn · URL Duel"],
     ['active_type','⌨️',"Faol Eslash (Yozib tarjima)","O'zbekcha ma'no va kontekst beriladi — inglizcha so'zni xotiradan yozib chiqarasiz. Passiv testga qaraganda 2× samarali eslab qolish!","Active Recall",["Har so'zga +8 XP"],"🔥 Tavsiya",dueCnt ? `${dueCnt} ta SRS so'z tayyor` : `${curLvl} · SM-2 ulangan`],
     ['cheksiz_cloze','✏️',"Kontekstual Bo'sh Joy (Auto-Cloze)","90 ta grammatika qoidasidan fe'l, artikl, predlog va modallarni real gap ichida to'g'ri qo'llash mashqi","Grammatika & Kontekst",["Har savolga +5 XP"],"Adaptiv","Xatolar Klinikasiga ulanadi"],
-    ['cheksiz_tartib','🧩',"Gap Tuzish (1000+ Cheksiz Tartib)","Aralashgan so'zlardan to'g'ri inglizcha gap yig'ish — sintaksis, so'z tartibi va British audio bilan mustahkamlash","Sintaksis & Tartib",["Har savolga +5 XP"],"1000+ gap","A1–C1 barcha mavzular"],
-    ['tinglash','🎧',"Tinglab Tushunish (Tez Audio)","British English talaffuzni eshiting va ma'nosini tez aniqlang — 0.7x sekin qayta tinglash imkoni bilan","Eshitish refleksi",["Har savolga +5 XP"],"British TTS","Clara & Sophie"]
-  ];
-
-  // Qo'shimcha yengil tanaffus o'yinlari (asosiy metodikani chalg'itmasligi uchun yig'ma panelda)
-  const yengilOyinlar=[
-    ['juftlik','🧠',"Juftlikni top","Inglizcha-o'zbekcha tezkor juftlash","+18 XP"],
-    ['harf','🔠',"Harf terish","Aralash harflardan so'z yig'ish","+5 XP"],
-    ['tezkor','⚡',"Tezkor 30 soniya","30 soniyalik tarjima sprinti","Seriya XP"]
+    ['cheksiz_tartib','🧩',"Gap Tuzish (Cheksiz Tartib)","Aralashgan so'zlardan to'g'ri inglizcha gap yig'ish — sintaksis, so'z tartibi va British audio bilan mustahkamlash","Sintaksis & Tartib",["Har savolga +5 XP"],"A1–C1","Clara & Sophie audio"]
   ];
 
   document.getElementById('kontent-joy').innerHTML=`
@@ -12353,13 +12445,13 @@ function oyinlarKo_rsatish(){
         <span class="lex-meta-count">Bugun: ${bugun.savol} mashq · +${bugun.xp} XP${weakCnt ? ` · 🩺 ${weakCnt} zaif ustuvor` : ''}</span>
       </div>
       <h2 class="ed-title" style="margin:2px 0 4px;">Amaliy Mashqlar Markazi</h2>
-      <p class="ed-lead" style="margin:0;">Faqat yuqori natija beruvchi 5 ta asosiy mashq: 60s O'zbekcha tuzoqlar blitz &amp; duel, xotiradan yozish, kontekstual cloze, gap tuzish va audio tushunish. Barchasi Xatolar Klinikasiga ulangan.</p>
+      <p class="ed-lead" style="margin:0;">Faqat eng yuqori natija beruvchi 4 ta metodik mashq: 60s tuzoqlar blitz &amp; duel, xotiradan yozish, kontekstual cloze va gap tuzish. Barchasi Xatolar Klinikasiga ulangan.</p>
     </header>
 
-    <div class="oy-bolim-sarl"><h3>Asosiy metodik mashqlar</h3><span class="belgi">${asosiyMashqlar.length} ta samarali rejim</span></div>
+    <div class="oy-bolim-sarl"><h3>Asosiy metodik mashqlar</h3><span class="belgi">4 ta samarali rejim</span></div>
     <div class="oy-grid oy-grid-4">
       ${asosiyMashqlar.map(([id,ikon,nom,tavsif,fokus,teglar,tavsiya,pastki])=>`
-        <div class="oy-karta" style="${id==='tuzoq_blitz'?'grid-column:1 / -1;border-color:var(--primary);':(id==='active_type'?'border-color:var(--primary);':'')}">
+        <div class="oy-karta" style="${id==='tuzoq_blitz'||id==='active_type'?'border-color:var(--primary);':''}">
           <div>
             <div class="oy-karta-ust">
               <div class="oy-ikon" style="${id==='tuzoq_blitz'||id==='active_type'?'background:var(--primary-soft);border-color:var(--primary);':''}">${ikon}</div>
@@ -12379,24 +12471,7 @@ function oyinlarKo_rsatish(){
             <button type="button" class="oy-btn" onclick="oyinBoshlash('${id}')">Boshlash →</button>
           </div>
         </div>`).join('')}
-    </div>
-
-    <details class="studio-drawer" style="margin-top:18px;">
-      <summary><span>🎮 Qo'shimcha yengil o'yinlar (ixtiyoriy tanaffus · 3 ta)</span></summary>
-      <div class="studio-drawer-body">
-        <p style="font-size:13px;color:var(--text-secondary);margin:0 0 12px;">Asosiy darsdan so'ng yengil dam olish va tezlikni sinash uchun ixtiyoriy mini-o'yinlar:</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
-          ${yengilOyinlar.map(([id,ikon,nom,izoh,xpLbl])=>`
-            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--card-alt);">
-              <div>
-                <div style="font-weight:700;font-size:14.5px;color:var(--text);">${ikon} ${nom}</div>
-                <div style="font-size:12px;color:var(--text-secondary);margin-top:3px;">${izoh} · <span style="color:var(--success-text);font-weight:700;">${xpLbl}</span></div>
-              </div>
-              <button type="button" class="uz-v2-btn uz-v2-btn-sm" onclick="oyinBoshlash('${id}')">O'ynash →</button>
-            </div>`).join('')}
-        </div>
-      </div>
-    </details>`;
+    </div>`;
 }
 function _adaptiveIboraRoyxat(son){
   zaifTayyorla();
@@ -17758,38 +17833,38 @@ const WRITING_TASK1_CHARTS = [
     tur: 'Line Graph',
     title: "Electricity Generation by Source (2010–2025, %)",
     prompt: "The line graph illustrates the percentage of electricity generated from solar & wind, natural gas, and coal in a European region between 2010 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant (150+ words).",
-    svg: `<svg viewBox="0 0 640 310" role="img" aria-label="Line graph: Electricity generation 2010 to 2025">
-      <rect x="0" y="0" width="640" height="310" rx="12" fill="var(--card)"/>
-      <text x="24" y="28" fill="var(--text)" font-size="14" font-weight="700">Electricity Share (%) · 2010–2025</text>
+    svg: `<svg viewBox="0 0 420 254" role="img" aria-label="Line graph: Electricity generation 2010 to 2025">
+      <rect x="0" y="0" width="420" height="254" rx="12" fill="var(--card)"/>
+      <text x="14" y="24" fill="var(--text)" font-size="15" font-weight="700">Electricity Share (%) · 2010–2025</text>
+      <g font-size="14" font-weight="600" fill="var(--text)">
+        <rect x="14" y="34" width="11" height="11" rx="3" fill="#10B981"/><text x="30" y="44">Solar &amp; Wind</text>
+        <rect x="144" y="34" width="11" height="11" rx="3" fill="#F59E0B"/><text x="160" y="44">Gas</text>
+        <rect x="210" y="34" width="11" height="11" rx="3" fill="#EF4444"/><text x="226" y="44">Coal</text>
+      </g>
       <g stroke="var(--border-strong)" stroke-dasharray="4 4" stroke-width="1">
-        <line x1="60" y1="60" x2="600" y2="60"/><line x1="60" y1="110" x2="600" y2="110"/>
-        <line x1="60" y1="160" x2="600" y2="160"/><line x1="60" y1="210" x2="600" y2="210"/>
+        <line x1="52" y1="68" x2="398" y2="68"/><line x1="52" y1="106" x2="398" y2="106"/>
+        <line x1="52" y1="144" x2="398" y2="144"/><line x1="52" y1="182" x2="398" y2="182"/>
       </g>
-      <line x1="60" y1="260" x2="600" y2="260" stroke="var(--text-muted)" stroke-width="1.5"/>
-      <line x1="60" y1="52" x2="60" y2="260" stroke="var(--text-muted)" stroke-width="1.5"/>
-      <g fill="var(--text-muted)" font-size="11" text-anchor="end">
-        <text x="52" y="64">80%</text><text x="52" y="114">60%</text><text x="52" y="164">40%</text><text x="52" y="214">20%</text><text x="52" y="264">0%</text>
+      <line x1="52" y1="220" x2="398" y2="220" stroke="var(--text-muted)" stroke-width="1.5"/>
+      <line x1="52" y1="60" x2="52" y2="220" stroke="var(--text-muted)" stroke-width="1.5"/>
+      <g fill="var(--text-muted)" font-size="14" font-weight="600" text-anchor="end">
+        <text x="46" y="73">80%</text><text x="46" y="111">60%</text><text x="46" y="149">40%</text><text x="46" y="187">20%</text><text x="46" y="225">0%</text>
       </g>
-      <g fill="var(--text-muted)" font-size="11.5" text-anchor="middle">
-        <text x="90" y="280">2010</text><text x="250" y="280">2015</text><text x="410" y="280">2020</text><text x="570" y="280">2025</text>
+      <g fill="var(--text-muted)" font-size="14" font-weight="600" text-anchor="middle">
+        <text x="76" y="242">2010</text><text x="176" y="242">2015</text><text x="276" y="242">2020</text><text x="376" y="242">2025</text>
       </g>
       <!-- Coal: 62 -> 48 -> 28 -> 14 -->
-      <polyline fill="none" stroke="#EF4444" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="90,105 250,140 410,190 570,225"/>
+      <polyline fill="none" stroke="#EF4444" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="76,102 176,129 276,167 376,193"/>
       <!-- Gas: 28 -> 32 -> 34 -> 30 -->
-      <polyline fill="none" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="90,190 250,180 410,175 570,185"/>
+      <polyline fill="none" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="76,167 176,159 276,155 376,163"/>
       <!-- Renewables: 10 -> 20 -> 38 -> 56 -->
-      <polyline fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="90,235 250,210 410,165 570,120"/>
-      <g fill="#EF4444"><circle cx="90" cy="105" r="4.5"/><circle cx="250" cy="140" r="4.5"/><circle cx="410" cy="190" r="4.5"/><circle cx="570" cy="225" r="4.5"/></g>
-      <g fill="#F59E0B"><circle cx="90" cy="190" r="4.5"/><circle cx="250" cy="180" r="4.5"/><circle cx="410" cy="175" r="4.5"/><circle cx="570" cy="185" r="4.5"/></g>
-      <g fill="#10B981"><circle cx="90" cy="235" r="4.5"/><circle cx="250" cy="210" r="4.5"/><circle cx="410" cy="165" r="4.5"/><circle cx="570" cy="120" r="4.5"/></g>
-      <g font-size="11" font-weight="700">
-        <text x="90" y="96" fill="#EF4444" text-anchor="middle">62%</text><text x="570" y="242" fill="#EF4444" text-anchor="middle">14%</text>
-        <text x="570" y="110" fill="#10B981" text-anchor="middle">56%</text><text x="90" y="250" fill="#10B981" text-anchor="middle">10%</text>
-      </g>
-      <g font-size="11.5" font-weight="600" fill="var(--text)">
-        <rect x="330" y="16" width="12" height="12" rx="3" fill="#10B981"/><text x="347" y="26">Solar &amp; Wind</text>
-        <rect x="444" y="16" width="12" height="12" rx="3" fill="#F59E0B"/><text x="461" y="26">Gas</text>
-        <rect x="510" y="16" width="12" height="12" rx="3" fill="#EF4444"/><text x="527" y="26">Coal</text>
+      <polyline fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="76,201 176,182 276,148 376,114"/>
+      <g fill="#EF4444"><circle cx="76" cy="102" r="4.5"/><circle cx="176" cy="129" r="4.5"/><circle cx="276" cy="167" r="4.5"/><circle cx="376" cy="193" r="4.5"/></g>
+      <g fill="#F59E0B"><circle cx="76" cy="167" r="4.5"/><circle cx="176" cy="159" r="4.5"/><circle cx="276" cy="155" r="4.5"/><circle cx="376" cy="163" r="4.5"/></g>
+      <g fill="#10B981"><circle cx="76" cy="201" r="4.5"/><circle cx="176" cy="182" r="4.5"/><circle cx="276" cy="148" r="4.5"/><circle cx="376" cy="114" r="4.5"/></g>
+      <g font-size="14" font-weight="800">
+        <text x="76" y="91" fill="#EF4444" text-anchor="middle">62%</text><text x="376" y="213" fill="#EF4444" text-anchor="middle">14%</text>
+        <text x="376" y="103" fill="#10B981" text-anchor="middle">56%</text><text x="76" y="216" fill="#10B981" text-anchor="middle">10%</text>
       </g>
     </svg>`
   },
@@ -17798,65 +17873,37 @@ const WRITING_TASK1_CHARTS = [
     tur: 'Bar Chart',
     title: "Weekly Self-Study Hours by Subject (Uzbekistan vs UK)",
     prompt: "The bar chart compares the average number of hours university students in Uzbekistan and the UK spend studying four subjects per week. Summarise the main features and make comparisons (150+ words).",
-    svg: `<svg viewBox="0 0 640 310" role="img" aria-label="Bar chart: Weekly study hours by subject">
-      <rect x="0" y="0" width="640" height="310" rx="12" fill="var(--card)"/>
-      <text x="24" y="28" fill="var(--text)" font-size="14" font-weight="700">Average Weekly Study Hours (h/week)</text>
+    svg: `<svg viewBox="0 0 420 254" role="img" aria-label="Bar chart: Weekly study hours by subject">
+      <rect x="0" y="0" width="420" height="254" rx="12" fill="var(--card)"/>
+      <text x="14" y="24" fill="var(--text)" font-size="15" font-weight="700">Weekly Self-Study Hours (h/week)</text>
+      <g font-size="14" font-weight="600" fill="var(--text)">
+        <rect x="14" y="34" width="11" height="11" rx="3" fill="#2563EB"/><text x="30" y="44">Uzbekistan</text>
+        <rect x="132" y="34" width="11" height="11" rx="3" fill="#10B981"/><text x="148" y="44">UK</text>
+      </g>
       <g stroke="var(--border-strong)" stroke-dasharray="4 4" stroke-width="1">
-        <line x1="56" y1="60" x2="605" y2="60"/><line x1="56" y1="110" x2="605" y2="110"/>
-        <line x1="56" y1="160" x2="605" y2="160"/><line x1="56" y1="210" x2="605" y2="210"/>
+        <line x1="50" y1="68" x2="404" y2="68"/><line x1="50" y1="106" x2="404" y2="106"/>
+        <line x1="50" y1="144" x2="404" y2="144"/><line x1="50" y1="182" x2="404" y2="182"/>
       </g>
-      <line x1="56" y1="260" x2="605" y2="260" stroke="var(--text-muted)" stroke-width="1.5"/>
-      <g fill="var(--text-muted)" font-size="11" text-anchor="end">
-        <text x="48" y="64">16h</text><text x="48" y="114">12h</text><text x="48" y="164">8h</text><text x="48" y="214">4h</text><text x="48" y="264">0h</text>
+      <line x1="50" y1="220" x2="404" y2="220" stroke="var(--text-muted)" stroke-width="1.5"/>
+      <g fill="var(--text-muted)" font-size="14" font-weight="600" text-anchor="end">
+        <text x="44" y="73">16h</text><text x="44" y="111">12h</text><text x="44" y="149">8h</text><text x="44" y="187">4h</text><text x="44" y="225">0h</text>
       </g>
-      <!-- English: UZ 14h (y=85,h=175), UK 7h (y=172.5,h=87.5) -->
-      <rect x="92" y="85" width="38" height="175" rx="6" fill="#2563EB"/><text x="111" y="79" fill="var(--text)" font-size="11" font-weight="700" text-anchor="middle">14</text>
-      <rect x="136" y="172" width="38" height="88" rx="6" fill="#10B981"/><text x="155" y="166" fill="var(--text)" font-size="11" font-weight="700" text-anchor="middle">7</text>
-      <text x="133" y="280" fill="var(--text-secondary)" font-size="12" font-weight="600" text-anchor="middle">English</text>
+      <!-- English: UZ 14h, UK 7h -->
+      <rect x="66" y="87" width="28" height="133" rx="5" fill="#2563EB"/><text x="80" y="80" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">14</text>
+      <rect x="98" y="154" width="28" height="66" rx="5" fill="#10B981"/><text x="112" y="147" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">7</text>
+      <text x="96" y="242" fill="var(--text-secondary)" font-size="14" font-weight="700" text-anchor="middle">English</text>
       <!-- IT: UZ 12h, UK 13h -->
-      <rect x="224" y="110" width="38" height="150" rx="6" fill="#2563EB"/><text x="243" y="104" fill="var(--text)" font-size="11" font-weight="700" text-anchor="middle">12</text>
-      <rect x="268" y="97" width="38" height="163" rx="6" fill="#10B981"/><text x="287" y="91" fill="var(--text)" font-size="11" font-weight="700" text-anchor="middle">13</text>
-      <text x="265" y="280" fill="var(--text-secondary)" font-size="12" font-weight="600" text-anchor="middle">IT &amp; Coding</text>
+      <rect x="154" y="106" width="28" height="114" rx="5" fill="#2563EB"/><text x="168" y="99" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">12</text>
+      <rect x="186" y="97" width="28" height="123" rx="5" fill="#10B981"/><text x="200" y="90" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">13</text>
+      <text x="184" y="242" fill="var(--text-secondary)" font-size="14" font-weight="700" text-anchor="middle">IT</text>
       <!-- Maths: UZ 11h, UK 9h -->
-      <rect x="356" y="122" width="38" height="138" rx="6" fill="#2563EB"/><text x="375" y="116" fill="var(--text)" font-size="11" font-weight="700" text-anchor="middle">11</text>
-      <rect x="400" y="147" width="38" height="113" rx="6" fill="#10B981"/><text x="419" y="141" fill="var(--text)" font-size="11" font-weight="700" text-anchor="middle">9</text>
-      <text x="397" y="280" fill="var(--text-secondary)" font-size="12" font-weight="600" text-anchor="middle">Maths</text>
+      <rect x="242" y="116" width="28" height="104" rx="5" fill="#2563EB"/><text x="256" y="109" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">11</text>
+      <rect x="274" y="135" width="28" height="85" rx="5" fill="#10B981"/><text x="288" y="128" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">9</text>
+      <text x="272" y="242" fill="var(--text-secondary)" font-size="14" font-weight="700" text-anchor="middle">Maths</text>
       <!-- Business: UZ 8h, UK 11h -->
-      <rect x="488" y="160" width="38" height="100" rx="6" fill="#2563EB"/><text x="507" y="154" fill="var(--text)" font-size="11" font-weight="700" text-anchor="middle">8</text>
-      <rect x="532" y="122" width="38" height="138" rx="6" fill="#10B981"/><text x="551" y="116" fill="var(--text)" font-size="11" font-weight="700" text-anchor="middle">11</text>
-      <text x="529" y="280" fill="var(--text-secondary)" font-size="12" font-weight="600" text-anchor="middle">Business</text>
-      <g font-size="11.5" font-weight="600" fill="var(--text)">
-        <rect x="412" y="16" width="12" height="12" rx="3" fill="#2563EB"/><text x="429" y="26">Uzbekistan</text>
-        <rect x="520" y="16" width="12" height="12" rx="3" fill="#10B981"/><text x="537" y="26">UK</text>
-      </g>
-    </svg>`
-  },
-  {
-    id: 'pie_budget',
-    tur: 'Pie Chart',
-    title: "Average Urban Household Monthly Spending (%)",
-    prompt: "The pie chart breaks down how an average urban household allocates its monthly budget across five categories in 2025. Summarise the information by selecting and reporting the main features (150+ words).",
-    svg: `<svg viewBox="0 0 640 300" role="img" aria-label="Pie chart: Household monthly expenditure">
-      <rect x="0" y="0" width="640" height="300" rx="12" fill="var(--card)"/>
-      <text x="24" y="28" fill="var(--text)" font-size="14" font-weight="700">Monthly Household Expenditure Breakdown (100%)</text>
-      <!-- Donut Pie using stroke-dasharray on r=78 (circumference=490.09) -->
-      <g transform="translate(185, 162) rotate(-90)">
-        <circle r="78" cx="0" cy="0" fill="none" stroke="#2563EB" stroke-width="58" stroke-dasharray="176.43 490.09" stroke-dashoffset="0"/>
-        <circle r="78" cx="0" cy="0" fill="none" stroke="#10B981" stroke-width="58" stroke-dasharray="127.42 490.09" stroke-dashoffset="-176.43"/>
-        <circle r="78" cx="0" cy="0" fill="none" stroke="#F59E0B" stroke-width="58" stroke-dasharray="78.41 490.09" stroke-dashoffset="-303.85"/>
-        <circle r="78" cx="0" cy="0" fill="none" stroke="#8B5CF6" stroke-width="58" stroke-dasharray="63.71 490.09" stroke-dashoffset="-382.26"/>
-        <circle r="78" cx="0" cy="0" fill="none" stroke="#EF4444" stroke-width="58" stroke-dasharray="44.12 490.09" stroke-dashoffset="-445.97"/>
-      </g>
-      <circle cx="185" cy="162" r="46" fill="var(--card)"/>
-      <text x="185" y="158" fill="var(--text)" font-size="15" font-weight="800" text-anchor="middle">100%</text>
-      <text x="185" y="176" fill="var(--text-muted)" font-size="11" text-anchor="middle">Budget</text>
-      <g font-size="13" font-weight="600" fill="var(--text)">
-        <rect x="348" y="76" width="14" height="14" rx="4" fill="#2563EB"/><text x="372" y="88">Housing &amp; Utilities — 36%</text>
-        <rect x="348" y="114" width="14" height="14" rx="4" fill="#10B981"/><text x="372" y="126">Food &amp; Groceries — 26%</text>
-        <rect x="348" y="152" width="14" height="14" rx="4" fill="#F59E0B"/><text x="372" y="164">Transport — 16%</text>
-        <rect x="348" y="190" width="14" height="14" rx="4" fill="#8B5CF6"/><text x="372" y="202">Education &amp; Courses — 13%</text>
-        <rect x="348" y="228" width="14" height="14" rx="4" fill="#EF4444"/><text x="372" y="240">Leisure &amp; Other — 9%</text>
-      </g>
+      <rect x="330" y="144" width="28" height="76" rx="5" fill="#2563EB"/><text x="344" y="137" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">8</text>
+      <rect x="362" y="116" width="28" height="104" rx="5" fill="#10B981"/><text x="376" y="109" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">11</text>
+      <text x="360" y="242" fill="var(--text-secondary)" font-size="14" font-weight="700" text-anchor="middle">Business</text>
     </svg>`
   },
   {
@@ -17865,12 +17912,12 @@ const WRITING_TASK1_CHARTS = [
     title: "International Tourist Arrivals in 4 Cities (2019 vs 2024)",
     prompt: "The table below shows the number of international visitors (in millions) to four historic cities in 2019 and 2024, together with the percentage change. Summarise the information by selecting and reporting the main features (150+ words).",
     tableHTML: `<table class="t1-data-table">
-      <thead><tr><th>City</th><th>2019 (Millions)</th><th>2024 (Millions)</th><th>Change (%)</th><th>Peak Season</th></tr></thead>
+      <thead><tr><th>City</th><th>2019</th><th>2024</th><th>Change</th><th>Peak</th></tr></thead>
       <tbody>
-        <tr><td><strong>Samarkand</strong></td><td>1.8M</td><td>3.4M</td><td style="color:var(--success-text);font-weight:800;">+88.9% ↑</td><td>April – October</td></tr>
-        <tr><td><strong>Istanbul</strong></td><td>14.9M</td><td>18.2M</td><td style="color:var(--success-text);font-weight:800;">+22.1% ↑</td><td>May – September</td></tr>
-        <tr><td><strong>London</strong></td><td>21.7M</td><td>20.9M</td><td style="color:var(--danger-text);font-weight:800;">-3.7% ↓</td><td>June – August</td></tr>
-        <tr><td><strong>Kyoto</strong></td><td>8.8M</td><td>10.6M</td><td style="color:var(--success-text);font-weight:800;">+20.5% ↑</td><td>March – April</td></tr>
+        <tr><td><strong>Samarkand</strong></td><td>1.8M</td><td>3.4M</td><td style="color:var(--success-text);font-weight:800;white-space:nowrap;">+88.9% ↑</td><td style="white-space:nowrap;">Apr–Oct</td></tr>
+        <tr><td><strong>Istanbul</strong></td><td>14.9M</td><td>18.2M</td><td style="color:var(--success-text);font-weight:800;white-space:nowrap;">+22.1% ↑</td><td style="white-space:nowrap;">May–Sep</td></tr>
+        <tr><td><strong>London</strong></td><td>21.7M</td><td>20.9M</td><td style="color:var(--danger-text);font-weight:800;white-space:nowrap;">-3.7% ↓</td><td style="white-space:nowrap;">Jun–Aug</td></tr>
+        <tr><td><strong>Kyoto</strong></td><td>8.8M</td><td>10.6M</td><td style="color:var(--success-text);font-weight:800;white-space:nowrap;">+20.5% ↑</td><td style="white-space:nowrap;">Mar–Apr</td></tr>
       </tbody>
     </table>`
   }
@@ -18095,18 +18142,29 @@ function yozishKo_rsatish(){
   if (PROGRESS.writingStats && PROGRESS.writingStats.task1Drafts) {
     _task1Drafts = Object.assign({}, PROGRESS.writingStats.task1Drafts, _task1Drafts);
   }
-  const ieltsTopics = (YOZISH_DB && YOZISH_DB.ielts) || [];
-  const joriyTopic = ieltsTopics[_essayMavzuIdx % Math.max(1, ieltsTopics.length)] || {
-    mavzu: "Technology & Education",
-    savol: "Some people believe that technology makes life more complex, while others think it improves human life. Discuss both views and give your opinion."
-  };
+  const allIeltsTopics = (YOZISH_DB && YOZISH_DB.ielts) || [];
+  const task2Topics = [
+    ...allIeltsTopics.filter(t => !/Task 1/i.test(String(t.tur || ''))),
+    {
+      tur: "IELTS Writing Task 2 (Essay) — ta'lim va texnologiya",
+      mavzu: "Onlayn ta'lim va an'anaviy darslar",
+      savol: "Some people believe that online education can completely replace traditional classrooms, while others argue that face-to-face learning remains essential. Discuss both views and give your own opinion."
+    },
+    {
+      tur: "IELTS Writing Task 2 (Essay) — ish va hayot muvozanati",
+      mavzu: "Masofaviy ish (Remote work)",
+      savol: "An increasing number of professionals now work from home instead of commuting to an office. Do the advantages of this trend outweigh the disadvantages?"
+    }
+  ];
+  const joriyTopic = task2Topics[_essayMavzuIdx % task2Topics.length];
+  if (_task1ChartIdx >= WRITING_TASK1_CHARTS.length) _task1ChartIdx = 0;
   const chart = WRITING_TASK1_CHARTS[_task1ChartIdx] || WRITING_TASK1_CHARTS[0];
   const task1Text = _task1Drafts[chart.id] || '';
 
   const modeTabsHTML = `
     <div class="uz-v2-row" style="margin-bottom:16px;">
       <button type="button" class="uz-v2-pill ${_writingActiveTab==='task2'?'faol':''}" onclick="_writingActiveTab='task2';yozishKo_rsatish();">✍️ Task 2 (Insho konstruktori)</button>
-      <button type="button" class="uz-v2-pill ${_writingActiveTab==='task1'?'faol':''}" onclick="_writingActiveTab='task1';yozishKo_rsatish();">📊 Task 1 (Grafik tahlili · 4 SVG)</button>
+      <button type="button" class="uz-v2-pill ${_writingActiveTab==='task1'?'faol':''}" onclick="_writingActiveTab='task1';yozishKo_rsatish();">📊 Task 1 (Grafik tahlili · 3 format)</button>
     </div>
   `;
 
@@ -18236,7 +18294,7 @@ function yozishKo_rsatish(){
       <ul style="margin:0 0 0 18px;color:var(--kulrang);font-size:13px;line-height:1.75;">${t.izoh.map(x=>`<li>${x}</li>`).join('')}</ul>
     </div>`).join('');
   document.getElementById('kontent-joy').innerHTML=`
-    <div class="sahifa-sarlavha"><h2>✍️ IELTS Writing Studio (Task 1 &amp; Task 2)</h2><p>Sof lokal qoidalar asosida ishlaydigan tahlilchi, 4 ta SVG grafik topshirig'i va Band 7.5–8.5 namunalar.</p></div>
+    <div class="sahifa-sarlavha"><h2>✍️ IELTS Writing Studio (Task 1 &amp; Task 2)</h2><p>Sof lokal qoidalar asosida ishlaydigan tahlilchi, 3 ta mobilga mos grafik/jadval topshirig'i va Band 7.5–8.5 namunalar.</p></div>
     ${modeTabsHTML}
     ${_writingActiveTab === 'task1' ? task1HTML : architectHTML}
     <div class="sahifa-sarlavha"><h2 style="font-size:17px;">Ko'nikma darajalari bo'yicha namunalar</h2></div>
@@ -20960,11 +21018,11 @@ function boshSahifaKo_rsatish(){
   const extraItems = [
     { mod: 'notogri_fellar', title: "Noto'g'ri fe'llar", sub: '110 ta V1-V2-V3 mashq', cls: 'c-purple', ic: '🔄' },
     { mod: 'phrasal_verbs', title: 'Phrasal Verbs', sub: '70 ta ibora + matritsa', cls: 'c-blue', ic: '🔗' },
-    { mod: 'tuzoqlar', title: "O'zbekcha tuzoqlar", sub: "40 ta ko'p xato", cls: 'c-amber', ic: '⚠️' },
+    { mod: 'tuzoqlar', title: "O'zbekcha tuzoqlar", sub: "43 ta ko'p xato", cls: 'c-amber', ic: '⚠️' },
     { mod: 'klinika', title: 'Xatolar Klinikasi', sub: weakCnt ? `${weakCnt} ta zaif element` : "Xatolar savatchasi", cls: 'c-rose', ic: '🩺' },
     { mod: 'kartochkalar', title: 'Kartochkalar (SRS)', sub: dueCnt ? `${dueCnt} ta bugun takror` : 'Active Recall', cls: 'c-orange', ic: '🃏' },
-    { mod: 'oyinlar', title: 'Amaliy Mashqlar', sub: 'Faol eslash & Cloze', cls: 'c-indigo', ic: '⌨️' },
-    { mod: 'yozish', title: 'Writing Task 1 & 2', sub: '4 SVG grafik + tahlilchi', cls: 'c-emerald', ic: '✍️' },
+    { mod: 'oyinlar', title: 'Amaliy Mashqlar', sub: '4 ta faol mashq & Duel', cls: 'c-indigo', ic: '⌨️' },
+    { mod: 'yozish', title: 'Writing Task 1 & 2', sub: '3 grafik + lokal tahlilchi', cls: 'c-emerald', ic: '✍️' },
     { mod: 'alifbo', title: 'Alifbo (0-daraja)', sub: 'Harflar va tovushlar', cls: 'c-teal', ic: '🔤' }
   ];
 
@@ -21221,9 +21279,21 @@ const UZ_SEARCH_MODULES = [
   { mod:'alifbo', title:'Alifbo (0-daraja)', kw:'alifbo alphabet letters sounds' }
 ];
 
+function mobQidiruvOch(ev){
+  if (window.innerWidth > 560) return;
+  const sw = document.getElementById('global-search-wrap');
+  const inp = document.getElementById('global-search-input');
+  if (sw && !sw.classList.contains('mob-open')) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    sw.classList.add('mob-open');
+    if (inp) setTimeout(() => inp.focus(), 20);
+  }
+}
 function globalQidiruvYop(){
   const dd = document.getElementById('global-search-dropdown');
   if (dd) dd.classList.remove('ochiq');
+  const sw = document.getElementById('global-search-wrap');
+  if (sw) sw.classList.remove('mob-open');
 }
 function globalQidiruvTozala(){
   const inp = document.getElementById('global-search-input');
@@ -21581,12 +21651,12 @@ function _irregTableRowsHTML(){
     const cls = isWeak ? 'is-weak-row' : (isMastered ? 'is-mastered-row' : '');
     return `
       <tr class="${cls}">
-        <td><strong>${akEsc(v.v1)}</strong>${isWeak ? ' <span class="essay-issue-tag err">🩺 Zaif</span>' : (isMastered ? ' <span class="essay-issue-tag ok">✓</span>' : '')}</td>
-        <td><strong>${akEsc(v.v2)}</strong></td>
-        <td><strong>${akEsc(v.v3)}</strong></td>
-        <td style="color:var(--text-secondary);">${akEsc(v.uz)}</td>
-        <td><span class="irreg-grp-pill">${v.grp}</span> <span class="belgi">${v.lvl}</span></td>
-        <td style="text-align:right;">
+        <td class="ir-v1"><span class="ir-mob-tag">V1</span><strong>${akEsc(v.v1)}</strong>${isWeak ? ' <span class="essay-issue-tag err">🩺</span>' : (isMastered ? ' <span class="essay-issue-tag ok">✓</span>' : '')}</td>
+        <td class="ir-v2"><span class="ir-mob-tag">V2</span><strong>${akEsc(v.v2)}</strong></td>
+        <td class="ir-v3"><span class="ir-mob-tag">V3</span><strong>${akEsc(v.v3)}</strong></td>
+        <td class="ir-uz" style="color:var(--text-secondary);">${akEsc(v.uz)}</td>
+        <td class="ir-meta"><span class="irreg-grp-pill">${v.grp}</span> <span class="belgi">${v.lvl}</span></td>
+        <td class="ir-act" style="text-align:right;">
           <button type="button" class="sozlik-eshit" style="min-width:40px;min-height:40px;" title="British talaffuz" aria-label="Tinglash" onclick="gapirtir(${JSON.stringify(speakStr).replace(/"/g, '&quot;')}, null, 'female_mature')">🔊</button>
         </td>
       </tr>`;
@@ -22684,41 +22754,28 @@ function haftalikChallengeVaSertifikatHTML(m){
     return { d, foiz: r.foiz, ochiq: r.foiz >= 90, code: _sertifikatKodiYasash(d, savedName, certDate) };
   });
 
+  const wkDone = Math.min(7, Math.max(wk.activeDays, wk.streakMax));
+  const wkPct = Math.round((wkDone / 7) * 100);
+
   return `
-    <div class="test-karta" style="max-width:none;padding:24px;margin-bottom:20px;">
-      <div class="uz-v2-between" style="margin-bottom:8px;">
+    <div class="test-karta" style="max-width:none;padding:22px;margin-bottom:20px;">
+      <div class="uz-v2-between" style="margin-bottom:10px;">
         <div>
-          <span class="tq-chip" style="background:var(--warning-soft);color:var(--warning-text);">🏆 HAFTALIK CHALLENGE · 7 KUNLIK MAQSAD</span>
-          <h3 style="font-size:18px;font-weight:800;color:var(--text);margin:6px 0 2px;">7 Kunlik Uzluksiz O'qish Challenge</h3>
-          <p style="font-size:13px;color:var(--text-secondary);margin:0;">Ketma-ket 7 kun faol bo'ling (yoki istalgan CEFR darajasini 90%+ yakunlang) — rasmiy oflayn PNG sertifikat va noyob <code>UZL-${sana.slice(0,4)}-XXXX</code> verifikatsiya kodi ochiladi!</p>
+          <span class="tq-chip" style="background:var(--warning-soft);color:var(--warning-text);">🎓 RASMIY SERTIFIKATLAR · 100% OFLAYN</span>
+          <h3 style="font-size:17px;font-weight:800;color:var(--text);margin:6px 0 2px;">UzLearn CEFR va 7-Kunlik Sertifikatlar (1400×990 PNG)</h3>
+          <p style="font-size:12.5px;color:var(--text-secondary);margin:0;">7 kun ketma-ket faol bo'ling (${wkDone}/7 kun · ${wkPct}%) yoki istalgan CEFR darajasini 90%+ yakunlang — <code>UZL-${sana.slice(0,4)}-XXXX</code> verifikatsiya kodi ochiladi.</p>
         </div>
-        <span class="belgi" style="font-size:13px;">${Math.min(7, Math.max(wk.activeDays, wk.streakMax))} / 7 kun</span>
+        <div style="min-width:210px;flex:0 1 250px;">
+          <input id="cert-recipient-name" class="uz-v2-input" style="min-height:42px;padding:8px 12px;font-size:13.5px;" type="text" maxlength="60"
+            placeholder="Sertifikatdagi ism-familiyangiz..." value="${akEsc(savedName)}" oninput="sertifikatIsmSaqla(this.value)"/>
+        </div>
       </div>
 
-      <div class="wk-days-row">
-        ${wk.last7.map(day => {
-          const ok = (day.xp || 0) > 0 || (day.savol || 0) > 0;
-          return `<div class="wk-day-pip ${ok ? 'faol' : ''}">
-            <div style="font-size:16px;margin-bottom:2px;">${ok ? '✅' : '○'}</div>
-            <div>${akEsc(day.sana)}</div>
-            <div style="font-size:10.5px;opacity:0.8;">+${day.xp || 0} XP</div>
-          </div>`;
-        }).join('')}
+      <div style="height:6px;background:rgba(148,163,184,0.14);border-radius:999px;overflow:hidden;margin-bottom:14px;">
+        <div style="width:${wkPct}%;height:100%;background:linear-gradient(90deg,var(--primary),var(--success));border-radius:999px;transition:width 0.35s;"></div>
       </div>
 
-      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
-        <div class="uz-v2-between" style="margin-bottom:10px;">
-          <div>
-            <h3 style="font-size:17px;font-weight:800;color:var(--text);margin:0;">🎓 Rasmiy UzLearn Sertifikati (1400×990 PNG · 100% Oflayn)</h3>
-            <p style="font-size:12.5px;color:var(--text-muted);margin:3px 0 0;">Ismingiz, CEFR darajangiz, sanangiz, XP va <code>UZL-${sana.slice(0,4)}-XXXX</code> verifikatsiya kodi tushiriladi.</p>
-          </div>
-          <div style="min-width:220px;flex:0 1 260px;">
-            <input id="cert-recipient-name" class="uz-v2-input" style="min-height:42px;padding:8px 12px;font-size:13.5px;" type="text" maxlength="60"
-              placeholder="Sertifikatdagi ism-familiyangiz..." value="${akEsc(savedName)}" oninput="sertifikatIsmSaqla(this.value)"/>
-          </div>
-        </div>
-
-        <div class="cert-cards-grid">
+      <div class="cert-cards-grid">
           <div class="cert-tile ${wk.unlocked ? 'ochiq' : ''}">
             <div class="uz-v2-between">
               <strong style="font-size:14.5px;color:var(--text);">🔥 7-Kunlik Challenge</strong>
@@ -22754,7 +22811,6 @@ function haftalikChallengeVaSertifikatHTML(m){
               </button>
             </div>
           `).join('')}
-        </div>
       </div>
     </div>
   `;
@@ -24117,6 +24173,20 @@ if (typeof window !== 'undefined') {
   window.addEventListener('scroll', function(){
     const nb = document.getElementById('top-nav-bar');
     if (nb) nb.classList.toggle('scrolled', window.scrollY > 8);
+  }, { passive: true });
+  let _uzResizeTmr = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(_uzResizeTmr);
+    _uzResizeTmr = setTimeout(function(){
+      if (typeof _joriyFaolModul !== 'undefined' && _joriyFaolModul === 'gapir' && typeof spkRejim !== 'undefined' && spkRejim === 'ozingni_eshit' && typeof _oeDrawBars === 'function') {
+        _oeDrawBars('wf-ref-canvas', _OE_STATE.refPeaks, '#2563EB', 'rgba(37, 99, 235, 0.28)');
+        _oeDrawBars('wf-user-canvas', _OE_STATE.userPeaks, '#10B981', 'rgba(16, 185, 129, 0.25)');
+      }
+      if (window.innerWidth > 560) {
+        const sw = document.getElementById('global-search-wrap');
+        if (sw) sw.classList.remove('mob-open');
+      }
+    }, 140);
   }, { passive: true });
   document.addEventListener('click', function(ev){
     const sw = document.getElementById('global-search-wrap');
