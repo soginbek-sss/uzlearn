@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <title>UzLearn — Ingliz tilini o'zbekcha o'rganing (A1–C1)</title>
 <meta name="description" content="Bepul ingliz tili kursi o'zbek tilida: 5000+ ta so'z, 90 ta boyitilgan grammatika mavzusi, British English audio dialoglar va o'yinlar. A1 dan C1 gacha, ro'yxatdan o'tmasdan."/>
-<meta name="theme-color" content="#F4F7FC"/>
+<meta name="theme-color" content="#F7F6F2"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary"/>
 <link rel="manifest" href="manifest.json"/>
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png"/>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Cpath d='M14 20c0-2.2 1.8-4 4-4h9c3.3 0 6 2.7 6 6v26c0-2.2-1.8-4-4-4H18c-2.2 0-4-1.8-4-4V20z' fill='%23ffffff'/%3E%3Cpath d='M50 20c0-2.2-1.8-4-4-4h-9c-3.3 0-6 2.7-6 6v26c0-2.2 1.8-4 4-4h11c2.2 0 4-1.8 4-4V20z' fill='%23dbeafe'/%3E%3C/svg%3E"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F766E'/%3E%3Cpath d='M14 20c0-2.2 1.8-4 4-4h9c3.3 0 6 2.7 6 6v26c0-2.2-1.8-4-4-4H18c-2.2 0-4-1.8-4-4V20z' fill='%23ffffff'/%3E%3Cpath d='M50 20c0-2.2-1.8-4-4-4h-9c-3.3 0-6 2.7-6 6v26c0-2.2 1.8-4 4-4h11c2.2 0 4-1.8 4-4V20z' fill='%23ccfbf1'/%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
@@ -57,21 +57,21 @@
   --dur-fast: 150ms;
   --dur-med: 220ms;
 
-  /* TUNGI REJIM (Dark Mode — default when body does NOT have .kunduzgi-rejim) */
-  --bg: #080E1B;
-  --surface: #0E1628;
-  --card: #121C32;
-  --card-alt: #182542;
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.24);
+  /* TUNGI REJIM (Deep Obsidian Slate — Dark Mode) */
+  --bg: #0B0F17;
+  --surface: #101622;
+  --card: #141C2B;
+  --card-alt: #1B2538;
+  --border: rgba(148, 163, 184, 0.12);
+  --border-strong: rgba(148, 163, 184, 0.22);
   --text: #F1F5F9;
   --text-secondary: #9FB0C9;
   --text-muted: #7C8FA9;
-  --primary: #2563EB;
-  --primary-bright: #3B82F6;
-  --primary-hover: #1D4ED8;
-  --primary-soft: rgba(59, 130, 246, 0.16);
-  --primary-text: #8AB8FF;
+  --primary: #14B8A6;
+  --primary-bright: #2DD4BF;
+  --primary-hover: #0D9488;
+  --primary-soft: rgba(20, 184, 166, 0.16);
+  --primary-text: #5EEAD4;
   --success: #10B981;
   --success-soft: rgba(16, 185, 129, 0.16);
   --success-text: #34D399;
@@ -81,9 +81,9 @@
   --danger: #EF4444;
   --danger-soft: rgba(239, 68, 68, 0.16);
   --danger-text: #F87171;
-  --accent-text: #60A5FA;
+  --accent-text: #5EEAD4;
   --violet-text: #A78BFA;
-  --search-bg: #15213B;
+  --search-bg: #172033;
   --search-border: rgba(148, 163, 184, 0.16);
   --overlay: rgba(2, 6, 23, 0.62);
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
@@ -92,26 +92,26 @@
   --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.60);
   --shadow-card: 0 2px 10px -2px rgba(2, 6, 23, 0.35), 0 12px 28px -12px rgba(2, 6, 23, 0.5);
   --shadow-card-hover: 0 12px 30px -10px rgba(2, 6, 23, 0.65);
-  --shadow-blue: 0 8px 20px -6px rgba(37, 99, 235, 0.52);
-  --focus-ring: 0 0 0 3px rgba(59, 130, 246, 0.35);
+  --shadow-blue: 0 6px 18px -6px rgba(20, 184, 166, 0.42);
+  --focus-ring: 0 0 0 3px rgba(20, 184, 166, 0.32);
 }
 
-/* KUNDUZGI REJIM (Light Mode — Primary Reference Aesthetic) */
+/* KUNDUZGI REJIM (Warm Kindle / Editorial Paper — Light Mode) */
 body.kunduzgi-rejim {
-  --bg: #F4F7FC;
+  --bg: #F7F6F2;
   --surface: #FFFFFF;
   --card: #FFFFFF;
-  --card-alt: #F1F5FB;
-  --border: #E5ECF6;
-  --border-strong: #D0DCED;
-  --text: #111827;
-  --text-secondary: #5B6B82;
-  --text-muted: #64748B;
-  --primary: #2162ED;
-  --primary-bright: #2B74FF;
-  --primary-hover: #1A50C7;
-  --primary-soft: #EBF2FF;
-  --primary-text: #1E5CE2;
+  --card-alt: #F0EFEA;
+  --border: #E5E2D9;
+  --border-strong: #D4D0C5;
+  --text: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --primary: #0F766E;
+  --primary-bright: #0D9488;
+  --primary-hover: #115E59;
+  --primary-soft: #E6F4F1;
+  --primary-text: #0F766E;
   --success: #10B981;
   --success-soft: #E8F8EE;
   --success-text: #047857;
@@ -121,19 +121,19 @@ body.kunduzgi-rejim {
   --danger: #EF4444;
   --danger-soft: #FEECEC;
   --danger-text: #B91C1C;
-  --accent-text: #1E5CE2;
+  --accent-text: #0F766E;
   --violet-text: #6D28D9;
-  --search-bg: #EBF0F8;
-  --search-border: #E1E8F3;
-  --overlay: rgba(15, 23, 42, 0.38);
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.16);
-  --shadow-lg: 0 24px 48px -16px rgba(15, 23, 42, 0.20);
-  --shadow-card: 0 2px 8px -2px rgba(15, 23, 42, 0.04), 0 8px 22px -12px rgba(15, 23, 42, 0.08);
-  --shadow-card-hover: 0 10px 26px -10px rgba(33, 98, 237, 0.16), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
-  --shadow-blue: 0 8px 20px -5px rgba(33, 98, 237, 0.42);
-  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.22);
+  --search-bg: #EFECE6;
+  --search-border: #E5E2D9;
+  --overlay: rgba(24, 24, 27, 0.38);
+  --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-sm: 0 1px 3px rgba(24, 24, 27, 0.05), 0 1px 2px rgba(24, 24, 27, 0.03);
+  --shadow-md: 0 12px 32px -12px rgba(24, 24, 27, 0.14);
+  --shadow-lg: 0 24px 48px -16px rgba(24, 24, 27, 0.18);
+  --shadow-card: 0 1px 3px rgba(24, 24, 27, 0.04), 0 6px 18px -8px rgba(24, 24, 27, 0.07);
+  --shadow-card-hover: 0 10px 24px -10px rgba(15, 118, 110, 0.14), 0 4px 12px -4px rgba(24, 24, 27, 0.06);
+  --shadow-blue: 0 6px 16px -6px rgba(15, 118, 110, 0.38);
+  --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.22);
 }
 
 /* Re-resolved legacy variable aliases for seamless theme switching */
@@ -197,7 +197,7 @@ img, svg { max-width: 100%; }
 .sozlamalar-popover {
   width: 100%;
   max-width: 640px;
-  max-height: 85vh;
+  max-height: 88vh;
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -310,9 +310,9 @@ body:not(.kunduzgi-rejim) .sozlamalar-popover {
   box-shadow: var(--shadow-xs);
 }
 body:not(.kunduzgi-rejim) .set-tab-btn.faol {
-  background: rgba(37, 99, 235, 0.16);
-  border-color: rgba(59, 130, 246, 0.34);
-  color: #93C5FD;
+  background: rgba(20, 184, 166, 0.16);
+  border-color: rgba(20, 184, 166, 0.34);
+  color: #5EEAD4;
 }
 .set-tab-ic {
   font-size: 15px;
@@ -324,13 +324,13 @@ body:not(.kunduzgi-rejim) .set-tab-btn.faol {
   min-width: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 18px 20px 22px;
+  padding: 16px 20px 18px;
   scrollbar-width: thin;
 }
 .set-pane {
   display: none;
   flex-direction: column;
-  gap: 14px;
+  gap: 11px;
 }
 .set-pane.faol {
   display: flex;
@@ -383,7 +383,7 @@ body:not(.kunduzgi-rejim) .set-tab-btn.faol {
   height: 48px;
   border-radius: 50%;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #2563EB, #1D4ED8);
+  background: linear-gradient(135deg, #0F766E, #0D9488);
   color: #FFFFFF;
   display: flex;
   align-items: center;
@@ -391,7 +391,7 @@ body:not(.kunduzgi-rejim) .set-tab-btn.faol {
   font-family: var(--font-display);
   font-size: 16px;
   font-weight: 800;
-  box-shadow: 0 4px 12px -3px rgba(37, 99, 235, 0.32);
+  box-shadow: 0 4px 12px -3px rgba(15, 118, 110, 0.32);
 }
 .param-profile-avatar img {
   width: 100%;
@@ -495,7 +495,7 @@ body:not(.kunduzgi-rejim) .set-tab-btn.faol {
   padding: 10px 16px;
   border-radius: 12px;
   border: none;
-  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%);
   color: #FFFFFF;
   font-size: 14px;
   font-weight: 700;
@@ -504,13 +504,13 @@ body:not(.kunduzgi-rejim) .set-tab-btn.faol {
   justify-content: center;
   gap: 10px;
   cursor: pointer;
-  box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.55);
+  box-shadow: 0 8px 20px -8px rgba(15, 118, 110, 0.48);
   transition: transform var(--dur-fast), filter var(--dur-fast), box-shadow var(--dur-fast);
 }
 .param-google-btn:hover {
   filter: brightness(1.06);
   transform: translateY(-1px);
-  box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.62);
+  box-shadow: 0 12px 24px -8px rgba(15, 118, 110, 0.56);
 }
 .param-google-badge {
   width: 24px;
@@ -542,8 +542,8 @@ body:not(.kunduzgi-rejim) .set-tab-btn.faol {
   border: none;
   border-radius: 0;
   background: transparent;
-  padding: 12px 14px;
-  min-height: 54px;
+  padding: 10px 14px;
+  min-height: 50px;
 }
 .param-group > .param-qator + .param-qator {
   border-top: 1px solid var(--border);
@@ -574,12 +574,25 @@ body:not(.kunduzgi-rejim) .set-tab-btn.faol {
   color: var(--text);
   min-width: 0;
 }
+.param-label-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.param-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
 .param-ic {
   width: 32px;
   height: 32px;
   border-radius: 9px;
   background: var(--surface);
   border: 1px solid var(--border);
+  color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -652,9 +665,13 @@ body:not(.kunduzgi-rejim) .param-switch {
   background: var(--primary);
   border-color: var(--primary);
   color: #FFFFFF;
-  box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.45);
+  box-shadow: 0 2px 8px -2px rgba(15, 118, 110, 0.42);
 }
 .param-test-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   min-height: 36px;
   padding: 6px 14px;
   border-radius: 10px;
@@ -668,7 +685,8 @@ body:not(.kunduzgi-rejim) .param-switch {
   flex-shrink: 0;
   transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
 }
-.param-test-btn:hover {
+.param-test-btn:hover,
+.param-test-btn.is-speaking {
   border-color: var(--primary);
   background: var(--primary-soft);
   color: var(--primary-text);
@@ -697,13 +715,13 @@ body:not(.kunduzgi-rejim) .param-switch {
   line-height: 1.4;
 }
 .param-voice-row {
-  padding: 12px 14px;
+  padding: 10px 14px;
   border-radius: 14px;
   background: var(--card-alt);
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .param-voice-head {
   display: flex;
@@ -712,21 +730,104 @@ body:not(.kunduzgi-rejim) .param-switch {
   gap: 8px;
 }
 .param-voice-play {
-  min-width: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
   min-height: 34px;
   padding: 4px 10px;
   border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface);
-  color: var(--text);
+  color: var(--text-secondary);
   font-size: 13px;
   cursor: pointer;
   flex-shrink: 0;
-  transition: border-color var(--dur-fast), background var(--dur-fast);
+  transition: border-color var(--dur-fast), background var(--dur-fast), color var(--dur-fast);
 }
-.param-voice-play:hover {
+.param-voice-play:hover,
+.param-voice-play.is-speaking {
   border-color: var(--primary);
   background: var(--primary-soft);
+  color: var(--primary-text);
+}
+.uz-eq-mini {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.uz-eq-mini i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.42;
+}
+.uz-eq-mini i:nth-child(2) { height: 9px; }
+.uz-eq-mini i:nth-child(3) { height: 6px; }
+.is-speaking .uz-eq-mini i {
+  opacity: 1;
+  animation: uzEqBounce 680ms ease-in-out infinite;
+}
+.is-speaking .uz-eq-mini i:nth-child(2) { animation-delay: 140ms; }
+.is-speaking .uz-eq-mini i:nth-child(3) { animation-delay: 280ms; }
+@keyframes uzEqBounce {
+  0%, 100% { height: 3px; }
+  50% { height: 12px; }
+}
+.set-danger-zone {
+  margin-top: 6px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.set-danger-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.set-danger-ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--danger-soft);
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  color: var(--danger-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.set-danger-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+}
+.set-danger-btn {
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.30);
+  background: transparent;
+  color: var(--danger-text);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+.set-danger-btn:hover {
+  background: var(--danger-soft);
+  border-color: rgba(239, 68, 68, 0.55);
 }
 
 /* Minimalist Universal & Google Onboarding Modal */
@@ -1378,7 +1479,7 @@ body.kunduzgi-rejim .spk-badge-young { background: rgba(79, 70, 229, 0.12); colo
 .gram-filtr-panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-sm); }
 .gram-qidiruv-qator { display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; align-items: center; }
 .gram-qidiruv { width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 13.5px; transition: border-color 0.2s, box-shadow 0.2s; }
-.gram-qidiruv:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
+.gram-qidiruv:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16); }
 .gram-select { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; }
 .gram-select:focus { border-color: var(--primary); }
 .gram-turkum-qator { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1396,11 +1497,11 @@ body.kunduzgi-rejim .spk-badge-young { background: rgba(79, 70, 229, 0.12); colo
 .gram-f-inkor { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(244, 63, 94, 0.4); }
 .gram-f-soroq { background: var(--primary-soft); color: var(--osmon); border: 1px solid var(--border-strong); }
 .gram-kalit-qator { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 14px; padding: 10px 14px; background: var(--card-alt); border-radius: 12px; border: 1px solid var(--border); }
-.gram-farq-blok { background: var(--primary-soft); border: 1px solid rgba(59, 130, 246, 0.25); border-left: 3px solid var(--primary); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+.gram-farq-blok { background: var(--primary-soft); border: 1px solid rgba(15, 118, 110, 0.25); border-left: 3px solid var(--primary); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
 .gram-farq-sarl { font-weight: 700; color: var(--osmon); font-size: 13.5px; margin-bottom: 8px; }
 .gram-farq-punkt { font-size: 13px; line-height: 1.65; color: var(--text); margin: 4px 0; }
 .misol-matn-qism { flex: 1; min-width: 0; }
-.misol-ovoz-btn { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 10px; background: var(--primary-soft); border: 1px solid rgba(59, 130, 246, 0.35); color: var(--osmon); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.18s; }
+.misol-ovoz-btn { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 10px; background: var(--primary-soft); border: 1px solid rgba(15, 118, 110, 0.30); color: var(--osmon); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.18s; }
 .misol-ovoz-btn:hover { background: var(--primary); color: #ffffff; }
 .gram-koprik-blok { background: var(--card-alt); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin: 14px 0; }
 .gram-koprik-sarl { font-weight: 700; font-size: 14px; color: var(--osmon); margin-bottom: 10px; }
@@ -1424,9 +1525,9 @@ body.kunduzgi-rejim .spk-badge-young { background: rgba(79, 70, 229, 0.12); colo
 .tfng-btn.tanlangan-true { background: var(--success-soft); border-color: var(--success); color: var(--success); }
 .tfng-btn.tanlangan-false { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
 .heading-box { background: var(--card-alt); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
-.paragraf-badge { display: inline-block; padding: 3px 9px; border-radius: 6px; background: var(--primary-soft); color: var(--osmon); font-family: 'Space Grotesk', monospace; font-weight: 800; font-size: 12px; margin-right: 6px; border: 1px solid rgba(59, 130, 246, 0.35); }
+.paragraf-badge { display: inline-block; padding: 3px 9px; border-radius: 6px; background: var(--primary-soft); color: var(--osmon); font-family: 'Space Grotesk', monospace; font-weight: 800; font-size: 12px; margin-right: 6px; border: 1px solid rgba(15, 118, 110, 0.30); }
 .list-input { padding: 8px 14px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; outline: none; width: 100%; max-width: 240px; }
-.list-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
+.list-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16); }
 .liga-karta { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); margin-bottom: 14px; }
 .ielts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 18px 0; }
 .ielts-karta { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s ease; box-shadow: var(--shadow-sm); }
@@ -1436,7 +1537,7 @@ body.kunduzgi-rejim .spk-badge-young { background: rgba(79, 70, 229, 0.12); colo
 .mock-map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 6px; margin-top: 10px; }
 .mock-map-btn { height: 36px; border-radius: 8px; border: 1.5px solid var(--border-strong); background: var(--card-alt); color: var(--text-secondary); font-weight: 700; font-size: 12.5px; cursor: pointer; transition: all 0.15s; }
 .mock-map-btn.yechildi { background: var(--success-soft); border-color: var(--success); color: var(--success); }
-.mock-map-btn.joriy { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28); color: var(--text); }
+.mock-map-btn.joriy { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.25); color: var(--text); }
 .essay-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .essay-para-card { background: var(--card-alt); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
 .essay-textarea { width: 100%; min-height: 92px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text); padding: 10px 12px; font-size: 13.5px; line-height: 1.55; resize: vertical; margin-top: 8px; }
@@ -1483,7 +1584,7 @@ body.kunduzgi-rejim .spk-badge-young { background: rgba(79, 70, 229, 0.12); colo
 .tq-royxat { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: var(--oq); line-height: 1.5; max-height: 360px; overflow-y: auto; }
 .tq-royxat .tq-chip { margin-left: 6px; }
 .tq-algo-step { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; transition: all 0.2s ease; }
-.tq-algo-step.active { border-color: var(--primary); box-shadow: 0 0 24px -6px rgba(56, 189, 248, 0.22); }
+.tq-algo-step.active { border-color: var(--primary); box-shadow: 0 0 24px -6px rgba(15, 118, 110, 0.22); }
 .tq-algo-step.done { border-color: rgba(16, 185, 129, 0.35); }
 .tq-algo-step.locked { opacity: 0.72; }
 .tq-chip-red { font-size: 11px; padding: 3px 9px; border-radius: 99px; background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(220, 38, 38, 0.35); font-weight: 700; }
@@ -1582,7 +1683,7 @@ body.kunduzgi-rejim .spk-badge-young { background: rgba(79, 70, 229, 0.12); colo
   gap: 8px;
   padding: 10px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  border: 1px solid rgba(15, 118, 110, 0.35);
   background: var(--primary-soft);
   color: var(--osmon);
   font-size: 13px;
@@ -2425,7 +2526,7 @@ body.kunduzgi-rejim .pinpoint-rule-btn { color: var(--primary); }
   align-items: center;
   justify-content: center;
   margin: 8px auto 12px;
-  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.5);
+  box-shadow: 0 8px 20px -6px rgba(15, 118, 110, 0.42);
   transition: transform 0.14s ease, background 0.14s ease;
 }
 .fc-audio-orb:hover { background: var(--primary-hover); transform: scale(1.04); }
@@ -2518,7 +2619,7 @@ body.kunduzgi-rejim .pinpoint-rule-btn { color: var(--primary); }
   padding: 5px 11px;
   border-radius: 999px;
   background: var(--primary-soft);
-  border: 1px solid rgba(37, 99, 235, 0.3);
+  border: 1px solid rgba(15, 118, 110, 0.28);
   color: var(--osmon);
   font-family: var(--font-sans);
   font-size: 13.5px;
@@ -2987,7 +3088,7 @@ body {
 body.kunduzgi-rejim { color-scheme: light; }
 h1, h2, h3, h4, h5 { font-family: var(--font-sans); letter-spacing: -0.02em; line-height: 1.3; }
 input, select, textarea, button { font-family: var(--font-sans); }
-::selection { background: rgba(37, 99, 235, 0.20); }
+::selection { background: rgba(15, 118, 110, 0.20); }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 button:focus:not(:focus-visible) { outline: none; }
 * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
@@ -3187,34 +3288,11 @@ h1, h2, h3, h4, .home-hero-title, .home-section-title, .ed-title, .sahifa-sarlav
   display: flex;
   flex-direction: column;
   gap: 0 !important;
-  background: linear-gradient(180deg, #0D1628 0%, #0C1426 68%, #0F1D3A 100%) !important;
-  border-right: 1px solid rgba(148, 163, 184, 0.10) !important;
+  background: #111827 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
   color: #CBD5E1;
   overflow: hidden !important;
   transition: transform 240ms var(--ease-ui);
-}
-.yon-panel::before {
-  content: '';
-  position: absolute;
-  left: -40px;
-  bottom: -45px;
-  width: 280px;
-  height: 185px;
-  background: radial-gradient(ellipse at 28% 82%, rgba(37, 99, 235, 0.42) 0%, rgba(29, 78, 216, 0.16) 45%, transparent 74%);
-  pointer-events: none;
-  z-index: 0;
-}
-.yon-panel::after {
-  content: '';
-  position: absolute;
-  left: -24px;
-  right: -24px;
-  bottom: -18px;
-  height: 92px;
-  background: radial-gradient(120% 80% at 30% 100%, rgba(59, 130, 246, 0.24) 0%, rgba(37, 99, 235, 0.08) 55%, transparent 78%);
-  border-radius: 50% 50% 0 0;
-  pointer-events: none;
-  z-index: 0;
 }
 .yon-panel > * { position: relative; z-index: 1; }
 
@@ -3243,7 +3321,7 @@ h1, h2, h3, h4, .home-hero-title, .home-section-title, .ed-title, .sahifa-sarlav
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  filter: drop-shadow(0 4px 12px rgba(37, 99, 235, 0.45));
+  filter: drop-shadow(0 3px 10px rgba(15, 118, 110, 0.35));
 }
 .yon-brand-name {
   font-family: var(--font-display);
@@ -3254,7 +3332,7 @@ h1, h2, h3, h4, .home-hero-title, .home-section-title, .ed-title, .sahifa-sarlav
   color: #FFFFFF;
 }
 .yon-brand-name span {
-  color: #60A5FA;
+  color: #2DD4BF;
 }
 .yon-close-mobile {
   display: none;
@@ -3301,9 +3379,9 @@ h1, h2, h3, h4, .home-hero-title, .home-section-title, .ed-title, .sahifa-sarlav
   color: #F8FAFC !important;
 }
 .yon-panel .modul-tugma.faol {
-  background: linear-gradient(90deg, #1D62EE 0%, #2D7BFF 100%) !important;
+  background: #0F766E !important;
   color: #FFFFFF !important;
-  box-shadow: 0 6px 18px -4px rgba(33, 98, 237, 0.60) !important;
+  box-shadow: 0 4px 12px -4px rgba(15, 118, 110, 0.45) !important;
 }
 .yon-panel .modul-icon {
   width: 19px !important;
@@ -3331,7 +3409,7 @@ h1, h2, h3, h4, .home-hero-title, .home-section-title, .ed-title, .sahifa-sarlav
   padding: 2px 7px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
-  color: #93C5FD;
+  color: #5EEAD4;
 }
 .yon-panel .modul-tugma.faol .modul-badge-mini {
   background: rgba(255, 255, 255, 0.22);
@@ -3368,7 +3446,7 @@ h1, h2, h3, h4, .home-hero-title, .home-section-title, .ed-title, .sahifa-sarlav
 .yon-theme-sun { color: #FBBF24; display: inline-flex; transition: opacity var(--dur-fast); }
 .yon-theme-moon { color: #94A3B8; display: inline-flex; transition: opacity var(--dur-fast), color var(--dur-fast); }
 body:not(.kunduzgi-rejim) .yon-theme-sun { opacity: 0.45; }
-body:not(.kunduzgi-rejim) .yon-theme-moon { color: #93C5FD; opacity: 1; }
+body:not(.kunduzgi-rejim) .yon-theme-moon { color: #5EEAD4; opacity: 1; }
 body.kunduzgi-rejim .yon-theme-sun { opacity: 1; }
 body.kunduzgi-rejim .yon-theme-moon { opacity: 0.45; }
 
@@ -3377,7 +3455,7 @@ body.kunduzgi-rejim .yon-theme-moon { opacity: 0.45; }
   width: 46px;
   height: 24px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #1D62EE, #3B82F6);
+  background: linear-gradient(90deg, #0F766E, #0D9488);
   position: relative;
   padding: 3px;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
@@ -3503,7 +3581,7 @@ body:not(.kunduzgi-rejim) .yon-theme-thumb {
 .global-search-box:focus-within {
   background: var(--surface);
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(33, 98, 237, 0.14);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
 }
 .global-search-icon {
   color: var(--text-muted);
@@ -3667,7 +3745,7 @@ body:not(.kunduzgi-rejim) .yon-theme-thumb {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2563EB, #60A5FA);
+  background: linear-gradient(135deg, #0F766E, #14B8A6);
   color: #FFFFFF;
   font-family: var(--font-display);
   font-size: 13px;
@@ -3744,19 +3822,13 @@ body:not(.kunduzgi-rejim) .yon-theme-thumb {
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
-  background:
-    linear-gradient(102deg, rgba(235, 243, 255, 0.97) 0%, rgba(230, 240, 255, 0.90) 52%, rgba(212, 230, 255, 0.45) 78%, rgba(37, 99, 235, 0.14) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 300' fill='none'%3E%3Ccircle cx='510' cy='96' r='82' fill='%232563EB' fill-opacity='0.14'/%3E%3Ccircle cx='565' cy='158' r='54' fill='%2360A5FA' fill-opacity='0.18'/%3E%3Cpath d='M360 300V172h26v-26l14-28 14 28v26h24v128H360zm112 0V144l18-56 18 56v156h-36zm52 0V196h42v-22h22v126h-64z' fill='%231D4ED8' fill-opacity='0.15'/%3E%3Cpath d='M290 250q75-52 150 0t150 0' stroke='%232563EB' stroke-opacity='0.20' stroke-width='4'/%3E%3C/svg%3E") right center / cover no-repeat,
-    linear-gradient(125deg, #E8F0FE 0%, #D8E7FE 48%, #93C5FD 100%);
-  border: 1px solid rgba(33, 98, 237, 0.16);
+  background: linear-gradient(135deg, #FFFFFF 0%, #F7F6F2 60%, #E6F4F1 100%);
+  border: 1px solid #E5E2D9;
   box-shadow: var(--shadow-card);
 }
 body:not(.kunduzgi-rejim) .home-hero-card {
-  background:
-    linear-gradient(102deg, rgba(16, 26, 48, 0.97) 0%, rgba(18, 32, 60, 0.90) 52%, rgba(22, 42, 82, 0.58) 78%, rgba(30, 64, 175, 0.30) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 300' fill='none'%3E%3Ccircle cx='510' cy='96' r='82' fill='%2360A5FA' fill-opacity='0.16'/%3E%3Ccircle cx='565' cy='158' r='54' fill='%2393C5FD' fill-opacity='0.14'/%3E%3Cpath d='M360 300V172h26v-26l14-28 14 28v26h24v128H360zm112 0V144l18-56 18 56v156h-36zm52 0V196h42v-22h22v126h-64z' fill='%2360A5FA' fill-opacity='0.16'/%3E%3Cpath d='M290 250q75-52 150 0t150 0' stroke='%2393C5FD' stroke-opacity='0.22' stroke-width='4'/%3E%3C/svg%3E") right center / cover no-repeat,
-    linear-gradient(125deg, #101B34 0%, #172B56 60%, #1E40AF 100%);
-  border-color: rgba(96, 165, 250, 0.24);
+  background: linear-gradient(135deg, #141C2B 0%, #101622 65%, #0D2926 100%);
+  border-color: rgba(20, 184, 166, 0.22);
 }
 .home-hero-content {
   position: relative;
@@ -3769,8 +3841,8 @@ body:not(.kunduzgi-rejim) .home-hero-card {
   gap: 6px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(37, 99, 235, 0.12);
-  border: 1px solid rgba(37, 99, 235, 0.24);
+  background: rgba(15, 118, 110, 0.10);
+  border: 1px solid rgba(15, 118, 110, 0.22);
   color: var(--primary-text);
   font-size: 12px;
   font-weight: 700;
@@ -3779,13 +3851,13 @@ body:not(.kunduzgi-rejim) .home-hero-card {
   transition: background var(--dur-fast), border-color var(--dur-fast);
 }
 .home-hero-badge:hover {
-  background: rgba(37, 99, 235, 0.20);
+  background: rgba(15, 118, 110, 0.18);
   border-color: var(--primary);
 }
 body:not(.kunduzgi-rejim) .home-hero-badge {
-  background: rgba(59, 130, 246, 0.20);
-  border-color: rgba(147, 197, 253, 0.30);
-  color: #BFDBFE;
+  background: rgba(20, 184, 166, 0.16);
+  border-color: rgba(94, 234, 212, 0.28);
+  color: #5EEAD4;
 }
 .home-hero-title {
   font-family: var(--font-display);
@@ -3793,16 +3865,16 @@ body:not(.kunduzgi-rejim) .home-hero-badge {
   font-weight: 800;
   line-height: 1.16;
   letter-spacing: -0.03em;
-  color: #0F172A;
+  color: #18181B;
   margin: 0 0 10px;
 }
 body:not(.kunduzgi-rejim) .home-hero-title { color: #F8FAFC; }
-.home-hero-title .hero-accent { color: #2162ED; }
-body:not(.kunduzgi-rejim) .home-hero-title .hero-accent { color: #60A5FA; }
+.home-hero-title .hero-accent { color: #0F766E; }
+body:not(.kunduzgi-rejim) .home-hero-title .hero-accent { color: #2DD4BF; }
 .home-hero-sub {
   font-size: 14px;
   line-height: 1.55;
-  color: #3E4E68;
+  color: #52525B;
   margin: 0 0 20px;
   max-width: 410px;
   font-weight: 500;
@@ -3821,9 +3893,9 @@ body:not(.kunduzgi-rejim) .home-hero-sub { color: #CBD5E1; }
   gap: 8px;
   min-height: 44px;
   padding: 0 24px;
-  border-radius: 999px;
+  border-radius: 12px;
   border: none;
-  background: linear-gradient(135deg, #1E63EE 0%, #2B78FF 100%);
+  background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%);
   color: #FFFFFF;
   font-family: var(--font-display);
   font-size: 14px;
@@ -3834,8 +3906,8 @@ body:not(.kunduzgi-rejim) .home-hero-sub { color: #CBD5E1; }
 }
 .home-btn-primary:hover {
   transform: translateY(-1px);
-  filter: brightness(1.05);
-  box-shadow: 0 12px 24px -6px rgba(33, 98, 237, 0.52);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 22px -6px rgba(15, 118, 110, 0.45);
 }
 .home-btn-primary:active { transform: translateY(0); }
 
@@ -3951,10 +4023,10 @@ body:not(.kunduzgi-rejim) .home-hero-sub { color: #CBD5E1; }
   font-size: 13px;
   flex-shrink: 0;
 }
-.home-stat-ic.star { background: rgba(59, 130, 246, 0.14); color: #2563EB; }
+.home-stat-ic.star { background: rgba(15, 118, 110, 0.12); color: #0F766E; }
 .home-stat-ic.cap { background: rgba(139, 92, 246, 0.14); color: #7C3AED; }
 .home-stat-ic.trophy { background: rgba(245, 158, 11, 0.16); color: #D97706; }
-body:not(.kunduzgi-rejim) .home-stat-ic.star { color: #60A5FA; }
+body:not(.kunduzgi-rejim) .home-stat-ic.star { background: rgba(20, 184, 166, 0.16); color: #5EEAD4; }
 body:not(.kunduzgi-rejim) .home-stat-ic.cap { color: #A78BFA; }
 body:not(.kunduzgi-rejim) .home-stat-ic.trophy { color: #FBBF24; }
 .home-stat-val {
@@ -4037,13 +4109,13 @@ body:not(.kunduzgi-rejim) .home-stat-ic.trophy { color: #FBBF24; }
   place-items: center;
   flex-shrink: 0;
 }
-.hq-icon.c-blue { background: rgba(59, 130, 246, 0.14); color: #2563EB; }
+.hq-icon.c-blue { background: rgba(15, 118, 110, 0.12); color: #0F766E; }
 .hq-icon.c-purple { background: rgba(139, 92, 246, 0.14); color: #7C3AED; }
 .hq-icon.c-green { background: rgba(16, 185, 129, 0.14); color: #059669; }
 .hq-icon.c-amber { background: rgba(245, 158, 11, 0.15); color: #D97706; }
 .hq-icon.c-violet { background: rgba(168, 85, 247, 0.14); color: #9333EA; }
 .hq-icon.c-rose { background: rgba(244, 63, 94, 0.14); color: #E11D48; }
-body:not(.kunduzgi-rejim) .hq-icon.c-blue { color: #60A5FA; }
+body:not(.kunduzgi-rejim) .hq-icon.c-blue { background: rgba(20, 184, 166, 0.16); color: #5EEAD4; }
 body:not(.kunduzgi-rejim) .hq-icon.c-purple { color: #A78BFA; }
 body:not(.kunduzgi-rejim) .hq-icon.c-green { color: #34D399; }
 body:not(.kunduzgi-rejim) .hq-icon.c-amber { color: #FBBF24; }
@@ -4130,7 +4202,7 @@ body:not(.kunduzgi-rejim) .hq-icon.c-rose { color: #FB7185; }
 .home-daily-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #1E63EE, #3B82F6);
+  background: linear-gradient(90deg, #0F766E, #0D9488);
   transition: width 350ms var(--ease-ui);
 }
 .home-daily-count {
@@ -4224,7 +4296,7 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
 .focus-step.hozirgi {
   border-color: var(--primary) !important;
   background: var(--primary-soft) !important;
-  box-shadow: 0 6px 18px -6px rgba(33, 98, 237, 0.25) !important;
+  box-shadow: 0 6px 18px -6px rgba(15, 118, 110, 0.25) !important;
 }
 .focus-step-dot {
   width: 28px !important;
@@ -4237,8 +4309,8 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
 
 /* Unified Primary & Secondary Buttons */
 .test-keyingi, .today-cta-btn, .uz-v2-btn-primary, .list-play-btn {
-  border-radius: 13px !important;
-  background: linear-gradient(135deg, #1E63EE 0%, #2B78FF 100%) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%) !important;
   border: none !important;
   color: #FFFFFF !important;
   font-family: var(--font-display) !important;
@@ -4263,10 +4335,10 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
   border-color: var(--primary) !important;
 }
 .daraja-tugma.tanlangan, .daraja-tugma.faol, .lex-pill.faol, .uz-v2-pill.faol {
-  background: linear-gradient(135deg, #1E63EE, #2B78FF) !important;
+  background: #0F766E !important;
   border-color: transparent !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 14px -4px rgba(33, 98, 237, 0.45) !important;
+  box-shadow: 0 4px 12px -4px rgba(15, 118, 110, 0.42) !important;
 }
 
 /* Interactive Option Cards (Tests, Grammar, Flashcards, Games) */
@@ -4333,7 +4405,7 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
 }
 .ielts-karta:hover {
   transform: translateY(-3px) !important;
-  border-color: rgba(33, 98, 237, 0.32) !important;
+  border-color: rgba(15, 118, 110, 0.34) !important;
   box-shadow: var(--shadow-card-hover) !important;
 }
 
@@ -4414,8 +4486,8 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
     align-items: stretch !important;
     padding: 20px 14px 20px !important;
     border-top: none !important;
-    border-right: 1px solid rgba(148, 163, 184, 0.12) !important;
-    background: linear-gradient(180deg, #0D1628 0%, #0C1426 68%, #0F1D3A 100%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+    background: #111827 !important;
   }
   .yon-panel .modul-tugma {
     flex: 0 0 auto !important;
@@ -4531,7 +4603,7 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
   overflow: hidden;
 }
 .gram-progress > div {
-  background: linear-gradient(90deg, #1E63EE, #3B82F6) !important;
+  background: linear-gradient(90deg, #0F766E, #0D9488) !important;
   border-radius: 999px;
 }
 .alifbo-kirish {
@@ -4640,7 +4712,7 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #2162ED, #60A5FA);
+  background: linear-gradient(90deg, #0F766E, #14B8A6);
 }
 .ielts-karta:nth-child(2)::before { background: linear-gradient(90deg, #F59E0B, #FB923C); }
 .ielts-karta:nth-child(3)::before { background: linear-gradient(90deg, #10B981, #34D399); }
@@ -4665,15 +4737,15 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
 }
 .fc-step-pill { border-radius: 10px !important; font-weight: 600 !important; }
 .fc-step-pill.faol {
-  background: linear-gradient(135deg, #1E63EE, #2B78FF) !important;
+  background: #0F766E !important;
   color: #FFFFFF !important;
   border-color: transparent !important;
 }
 .fc-audio-orb {
-  background: linear-gradient(135deg, #1E63EE, #3B82F6) !important;
+  background: linear-gradient(135deg, #0F766E, #0D9488) !important;
   color: #FFFFFF !important;
   border: none !important;
-  box-shadow: 0 12px 26px -6px rgba(33, 98, 237, 0.50) !important;
+  box-shadow: 0 10px 22px -6px rgba(15, 118, 110, 0.45) !important;
   transition: transform var(--dur-fast) var(--ease-ui), box-shadow var(--dur-fast);
 }
 .fc-audio-orb:hover { transform: scale(1.06); }
@@ -4699,14 +4771,10 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
   .ielts-grid { grid-template-columns: 1fr !important; }
   .global-search-wrap { flex: 1 1 auto !important; min-width: 0; }
   .home-hero-card {
-    background:
-      linear-gradient(108deg, rgba(235, 243, 255, 0.97) 0%, rgba(232, 241, 254, 0.92) 60%, rgba(215, 232, 255, 0.50) 88%, rgba(37, 99, 235, 0.16) 100%),
-      linear-gradient(125deg, #E8F0FE 0%, #D8E7FE 48%, #93C5FD 100%) !important;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F7F6F2 62%, #E6F4F1 100%) !important;
   }
   body:not(.kunduzgi-rejim) .home-hero-card {
-    background:
-      linear-gradient(108deg, rgba(16, 26, 48, 0.97) 0%, rgba(18, 32, 60, 0.92) 62%, rgba(22, 42, 82, 0.68) 88%, rgba(30, 64, 175, 0.42) 100%),
-      linear-gradient(125deg, #101B34 0%, #172B56 60%, #1E40AF 100%) !important;
+    background: linear-gradient(135deg, #141C2B 0%, #101622 65%, #0D2926 100%) !important;
   }
 }
 
@@ -5216,7 +5284,7 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
   background: rgba(148, 163, 184, 0.25);
   transition: height 0.4s ease;
 }
-.tq-bar7-col.faol .tq-bar7-fill { background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%); }
+.tq-bar7-col.faol .tq-bar7-fill { background: linear-gradient(180deg, #14B8A6 0%, #0F766E 100%); }
 .tq-bar7-col.bugun .tq-bar7-fill { background: linear-gradient(180deg, #10B981 0%, #059669 100%); }
 .tq-bar7-day {
   font-size: 11px;
@@ -5637,6 +5705,7 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
    ========================================================================== */
 
 /* 1. Strict 3-Tier Button Hierarchy */
+/* Tier 1 — Primary (Deep Oxford Teal) */
 .uz-btn-primary,
 .uz-v2-btn.uz-v2-btn-primary,
 .test-keyingi,
@@ -5650,14 +5719,14 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
   padding: 10px 20px;
   border-radius: 12px !important;
   border: none !important;
-  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+  background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%) !important;
   color: #FFFFFF !important;
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: -0.005em;
   cursor: pointer;
-  box-shadow: 0 8px 18px -8px rgba(37, 99, 235, 0.52) !important;
+  box-shadow: 0 6px 16px -6px rgba(15, 118, 110, 0.42) !important;
   transition: transform var(--dur-fast) var(--ease-ui), filter var(--dur-fast), box-shadow var(--dur-fast);
 }
 .uz-btn-primary:hover:not(:disabled),
@@ -5667,14 +5736,15 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
 .list-play-btn:hover:not(:disabled) {
   filter: brightness(1.06);
   transform: translateY(-1px);
-  box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.58) !important;
+  box-shadow: 0 10px 22px -6px rgba(15, 118, 110, 0.48) !important;
 }
 .list-play-btn.playing {
   background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%) !important;
   box-shadow: 0 8px 18px -8px rgba(220, 38, 38, 0.48) !important;
 }
 
-.uz-btn-ghost,
+/* Tier 2 — Secondary (Tactile Soft Neutral Surface) */
+.uz-btn-secondary,
 .uz-v2-btn:not(.uz-v2-btn-primary):not(.uz-v2-btn-success),
 .reset-tugma,
 .gram-turkum-btn,
@@ -5687,7 +5757,7 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
   padding: 8px 14px;
   border-radius: 12px !important;
   border: 1px solid var(--border-strong) !important;
-  background: var(--surface) !important;
+  background: var(--card-alt) !important;
   color: var(--text) !important;
   font-size: 13px;
   font-weight: 600;
@@ -5695,18 +5765,35 @@ body:not(.kunduzgi-rejim) .ichki-tab button.faol {
   box-shadow: none !important;
   transition: border-color var(--dur-fast), background var(--dur-fast), color var(--dur-fast);
 }
-body:not(.kunduzgi-rejim) .uz-btn-ghost,
-body:not(.kunduzgi-rejim) .uz-v2-btn:not(.uz-v2-btn-primary):not(.uz-v2-btn-success),
-body:not(.kunduzgi-rejim) .reset-tugma,
-body:not(.kunduzgi-rejim) .gram-turkum-btn,
-body:not(.kunduzgi-rejim) .daraja-tugma:not(.tanlangan) {
-  background: var(--card-alt) !important;
-}
-.uz-btn-ghost:hover:not(:disabled),
+.uz-btn-secondary:hover:not(:disabled),
 .uz-v2-btn:not(.uz-v2-btn-primary):not(.uz-v2-btn-success):hover:not(:disabled),
 .reset-tugma:hover:not(:disabled),
 .gram-turkum-btn:hover:not(:disabled),
 .daraja-tugma:not(.tanlangan):hover:not(:disabled) {
+  border-color: var(--primary) !important;
+  background: var(--primary-soft) !important;
+  color: var(--primary-text) !important;
+}
+
+/* Tier 3 — Ghost (Quiet Transparent Surface) */
+.uz-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 12px !important;
+  border: 1px solid var(--border) !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: border-color var(--dur-fast), background var(--dur-fast), color var(--dur-fast);
+}
+.uz-btn-ghost:hover:not(:disabled) {
   border-color: var(--primary) !important;
   background: var(--primary-soft) !important;
   color: var(--primary-text) !important;
@@ -5790,9 +5877,9 @@ body:not(.kunduzgi-rejim) .daraja-tugma:not(.tanlangan) {
   box-shadow: var(--shadow-xs);
 }
 body:not(.kunduzgi-rejim) .sub-mode-pill.faol {
-  background: rgba(37, 99, 235, 0.18);
-  border-color: rgba(59, 130, 246, 0.35);
-  color: #93C5FD;
+  background: rgba(20, 184, 166, 0.18);
+  border-color: rgba(20, 184, 166, 0.35);
+  color: #5EEAD4;
 }
 
 /* Calm Unified Cards (Matching .home-progress-card surface rhythm) */
@@ -5968,17 +6055,17 @@ body:not(.kunduzgi-rejim) .sub-mode-pill.faol {
           <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
             <defs>
               <linearGradient id="uzLogoL" x1="4" y1="6" x2="18" y2="30" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#3B82F6"/>
-                <stop offset="100%" stop-color="#1D4ED8"/>
+                <stop offset="0%" stop-color="#14B8A6"/>
+                <stop offset="100%" stop-color="#0F766E"/>
               </linearGradient>
               <linearGradient id="uzLogoR" x1="18" y1="6" x2="32" y2="30" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#60A5FA"/>
-                <stop offset="100%" stop-color="#2563EB"/>
+                <stop offset="0%" stop-color="#2DD4BF"/>
+                <stop offset="100%" stop-color="#0D9488"/>
               </linearGradient>
             </defs>
             <path d="M4 9.5C4 7.57 5.57 6 7.5 6H13.5C15.99 6 18 8.01 18 10.5V29.5C18 27.84 16.66 26.5 15 26.5H7.5C5.57 26.5 4 24.93 4 23V9.5Z" fill="url(#uzLogoL)"/>
             <path d="M32 9.5C32 7.57 30.43 6 28.5 6H22.5C20.01 6 18 8.01 18 10.5V29.5C18 27.84 19.34 26.5 21 26.5H28.5C30.43 26.5 32 24.93 32 23V9.5Z" fill="url(#uzLogoR)"/>
-            <path d="M8.5 12H14M8.5 16.5H13.5M22 12H27.5M22.5 16.5H27.5" stroke="#EFF6FF" stroke-opacity="0.88" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8.5 12H14M8.5 16.5H13.5M22 12H27.5M22.5 16.5H27.5" stroke="#F0FDFA" stroke-opacity="0.90" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </span>
         <span class="yon-brand-name"><span>Uz</span>Learn</span>
@@ -6107,18 +6194,35 @@ body:not(.kunduzgi-rejim) .sub-mode-pill.faol {
   <div class="sozlamalar-popover" id="yon-param-panel" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Sozlamalar">
     <div class="sozlamalar-header">
       <div class="sozlamalar-title-wrap">
-        <div class="sozlamalar-title"><span aria-hidden="true">⚙️</span><span>Sozlamalar</span></div>
+        <div class="sozlamalar-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Sozlamalar</span>
+        </div>
         <div class="sozlamalar-sub">Profil, British ovoz studiyasi, ko'rinish va zaxira</div>
       </div>
-      <button type="button" class="sozlamalar-yop-btn" onclick="parametrlarYop()" aria-label="Yopish">✕</button>
+      <button type="button" class="sozlamalar-yop-btn" onclick="parametrlarYop()" aria-label="Yopish">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
 
     <div class="set-studio-body">
       <nav class="set-studio-nav" role="tablist" aria-label="Sozlamalar bo'limlari">
-        <button type="button" class="set-tab-btn faol" id="set-tab-profil" data-set-tab="profil" role="tab" aria-selected="true" onclick="sozlamalarTabTanla('profil')"><span class="set-tab-ic" aria-hidden="true">👤</span><span>Profil</span></button>
-        <button type="button" class="set-tab-btn" id="set-tab-ovoz" data-set-tab="ovoz" role="tab" aria-selected="false" onclick="sozlamalarTabTanla('ovoz')"><span class="set-tab-ic" aria-hidden="true">🔊</span><span>Ovoz<span class="set-tab-long"> va Talaffuz</span></span></button>
-        <button type="button" class="set-tab-btn" id="set-tab-korinish" data-set-tab="korinish" role="tab" aria-selected="false" onclick="sozlamalarTabTanla('korinish')"><span class="set-tab-ic" aria-hidden="true">🎨</span><span>Ko'rinish</span></button>
-        <button type="button" class="set-tab-btn" id="set-tab-zaxira" data-set-tab="zaxira" role="tab" aria-selected="false" onclick="sozlamalarTabTanla('zaxira')"><span class="set-tab-ic" aria-hidden="true">💾</span><span>Zaxira</span></button>
+        <button type="button" class="set-tab-btn faol" id="set-tab-profil" data-set-tab="profil" role="tab" aria-selected="true" onclick="sozlamalarTabTanla('profil')">
+          <span class="set-tab-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span>Profil</span>
+        </button>
+        <button type="button" class="set-tab-btn" id="set-tab-ovoz" data-set-tab="ovoz" role="tab" aria-selected="false" onclick="sozlamalarTabTanla('ovoz')">
+          <span class="set-tab-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
+          <span>Ovoz<span class="set-tab-long"> va Talaffuz</span></span>
+        </button>
+        <button type="button" class="set-tab-btn" id="set-tab-korinish" data-set-tab="korinish" role="tab" aria-selected="false" onclick="sozlamalarTabTanla('korinish')">
+          <span class="set-tab-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span>
+          <span>Ko'rinish</span>
+        </button>
+        <button type="button" class="set-tab-btn" id="set-tab-zaxira" data-set-tab="zaxira" role="tab" aria-selected="false" onclick="sozlamalarTabTanla('zaxira')">
+          <span class="set-tab-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
+          <span>Zaxira</span>
+        </button>
       </nav>
 
       <div class="set-studio-content">
@@ -6130,7 +6234,10 @@ body:not(.kunduzgi-rejim) .sub-mode-pill.faol {
           </div>
           <div class="param-akkaunt-joy" id="akkaunt"></div>
           <div class="set-info-card">
-            <strong style="color:var(--text);">🔒 Mahalliy va hisob bo'yicha saqlash:</strong><br>
+            <div style="display:flex;align-items:center;gap:7px;color:var(--text);font-weight:700;margin-bottom:4px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Mahalliy va hisob bo'yicha saqlash</span>
+            </div>
             Barcha natijalaringiz, o'rganilgan so'zlar (SRS) va grammatika progressi aynan shu akkauntga bog'langan holda avtomatik saqlanadi.
           </div>
         </section>
@@ -6143,21 +6250,34 @@ body:not(.kunduzgi-rejim) .sub-mode-pill.faol {
           </div>
 
           <div class="param-audio-pill" id="tts-status-pill" role="status">
-            <span>🎧 Audio tayyor · Clara (40–45) va Sophie (20–25) · British English</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            <span>Audio tayyor · Clara (40–45) va Sophie (20–25) · British English</span>
           </div>
 
           <div class="param-voice-row">
             <div class="param-voice-head">
-              <div class="param-nom"><span>👩</span><span>Clara (40–45, UK · Asosiy)</span></div>
-              <button type="button" class="param-voice-play" onclick="gapirtir('Good morning. I am Clara. Welcome to UzLearn.', null, 'female_mature')" title="Clara ovozini sinash">🔊</button>
+              <div class="param-nom">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--text-secondary);flex-shrink:0;"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+                <span>Clara (40–45, UK · Asosiy)</span>
+              </div>
+              <button type="button" class="param-voice-play" onclick="paramOvozSinash(this, 'Good morning. I am Clara. Welcome to UzLearn.', 'female_mature')" title="Clara ovozini sinash" aria-label="Clara ovozini sinash">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span class="uz-eq-mini" aria-hidden="true"><i></i><i></i><i></i></span>
+              </button>
             </div>
             <select id="voice-select-female-mature" class="gram-select" style="width:100%;min-height:40px;font-size:13px;" onchange="ttsOvozTanla('female_mature', this.value)"></select>
           </div>
 
           <div class="param-voice-row">
             <div class="param-voice-head">
-              <div class="param-nom"><span>👧</span><span>Sophie (20–25, UK)</span></div>
-              <button type="button" class="param-voice-play" onclick="gapirtir('Hi there, I am Sophie! Shall we practise right now?', null, 'female_young')" title="Sophie ovozini sinash">🔊</button>
+              <div class="param-nom">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--text-secondary);flex-shrink:0;"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+                <span>Sophie (20–25, UK)</span>
+              </div>
+              <button type="button" class="param-voice-play" onclick="paramOvozSinash(this, 'Hi there, I am Sophie! Shall we practise right now?', 'female_young')" title="Sophie ovozini sinash" aria-label="Sophie ovozini sinash">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span class="uz-eq-mini" aria-hidden="true"><i></i><i></i><i></i></span>
+              </button>
             </div>
             <select id="voice-select-female-young" class="gram-select" style="width:100%;min-height:40px;font-size:13px;" onchange="ttsOvozTanla('female_young', this.value)"></select>
           </div>
@@ -6165,8 +6285,11 @@ body:not(.kunduzgi-rejim) .sub-mode-pill.faol {
           <div class="param-group">
             <div class="param-qator" style="cursor:default;">
               <div class="param-nom">
-                <span class="param-ic" aria-hidden="true">🗣️</span>
-                <span>Diktor tezligi</span>
+                <span class="param-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
+                <div class="param-label-stack">
+                  <span>Diktor tezligi</span>
+                  <span class="param-sub">Nutq va dialoglar o'qilish sur'ati</span>
+                </div>
               </div>
               <div class="param-speed-group" role="group" aria-label="Diktor tezligi">
                 <button type="button" class="param-speed-btn" id="spd-sekin" onclick="ttsTezlikOzgartir(0.62)">0.7x</button>
@@ -6177,18 +6300,28 @@ body:not(.kunduzgi-rejim) .sub-mode-pill.faol {
 
             <div class="param-qator" onclick="ovozEfektToggle()">
               <div class="param-nom">
-                <span class="param-ic" id="sfx-ikon" aria-hidden="true">🔔</span>
-                <span>Ovoz effektlari (SFX)</span>
+                <span class="param-ic" id="sfx-ikon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+                <div class="param-label-stack">
+                  <span>Ovoz effektlari (SFX)</span>
+                  <span class="param-sub">To'g'ri va xato javoblarda yumshoq signal</span>
+                </div>
               </div>
               <div class="param-switch faol" id="sfx-switch"><div class="param-switch-dot"></div></div>
             </div>
 
             <div class="param-qator" style="cursor:default;">
               <div class="param-nom">
-                <span class="param-ic" aria-hidden="true">🎧</span>
-                <span>Jonli ovoz tekshiruvi</span>
+                <span class="param-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span>
+                <div class="param-label-stack">
+                  <span>Jonli ovoz tekshiruvi</span>
+                  <span class="param-sub">Clara (UK) talaffuzini jonli tinglash</span>
+                </div>
               </div>
-              <button type="button" class="param-test-btn" onclick="gapirtir('Good morning. I am Clara. Welcome to UzLearn — let us practise calm, natural British English together.', null, 'female_mature')">🔊 Ovozni sinash</button>
+              <button type="button" class="param-test-btn" onclick="paramOvozSinash(this, 'Good morning. I am Clara. Welcome to UzLearn — let us practise calm, natural British English together.', 'female_mature')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span>Ovozni sinash</span>
+                <span class="uz-eq-mini" aria-hidden="true"><i></i><i></i><i></i></span>
+              </button>
             </div>
           </div>
         </section>
@@ -6203,22 +6336,31 @@ body:not(.kunduzgi-rejim) .sub-mode-pill.faol {
           <div class="param-group">
             <div class="param-qator" onclick="mavzuRejimToggle()">
               <div class="param-nom">
-                <span class="param-ic" id="mavzu-ikon" aria-hidden="true">🌙</span>
-                <span id="mavzu-matn">Tungi rejim</span>
+                <span class="param-ic" id="mavzu-ikon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+                <div class="param-label-stack">
+                  <span id="mavzu-matn">Tungi rejim</span>
+                  <span class="param-sub">Kechki o'qish uchun ko'zni asrovchi qorong'i mavzu</span>
+                </div>
               </div>
               <div class="param-switch" id="mavzu-switch"><div class="param-switch-dot"></div></div>
             </div>
 
             <div class="param-qator" onclick="parametrlarYop();modulAlmashtir('bugun');kunlikDarajaTanlashKo_rsatish();">
               <div class="param-nom">
-                <span class="param-ic" aria-hidden="true">🎯</span>
-                <span>Kunlik daraja (A1–C1)</span>
+                <span class="param-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+                <div class="param-label-stack">
+                  <span>Kunlik daraja (A1–C1)</span>
+                  <span class="param-sub">Kunlik vazifalar va lug'at murakkabligi</span>
+                </div>
               </div>
               <span class="param-badge" id="param-daraja-val">A1 ▾</span>
             </div>
           </div>
 
-          <button type="button" id="pwa-install-btn" class="pwa-install-btn" onclick="pwaOrnatish()">📲 Ilovani o'rnatish (Offline App)</button>
+          <button type="button" id="pwa-install-btn" class="pwa-install-btn" onclick="pwaOrnatish()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Ilovani o'rnatish (Offline App)</span>
+          </button>
         </section>
 
         <!-- 4. MA'LUMOTLAR VA ZAXIRA -->
@@ -6229,19 +6371,42 @@ body:not(.kunduzgi-rejim) .sub-mode-pill.faol {
           </div>
 
           <div class="backup-box" id="param-backup-box" style="margin-top:0;">
-            <div class="backup-title"><span>💾</span><span>Progressni saqlash / tiklash (UZLEARN_V1)</span></div>
+            <div class="backup-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--text-secondary);flex-shrink:0;"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <span>Progressni saqlash / tiklash (UZLEARN_V1)</span>
+            </div>
             <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
               Barcha XP, Streak, SRS so'zlar, grammatika natijalari va sozlamalarni <code>UZLEARN_V1:</code> kodi sifatida nusxalang yoki boshqa qurilmada tiklang.
             </div>
             <div class="backup-actions">
-              <button type="button" id="backup-export-btn" class="uz-v2-btn uz-v2-btn-primary uz-v2-btn-sm" onclick="backupExportNusxala()">📋 Kodni nusxalash</button>
-              <button type="button" id="backup-import-toggle-btn" class="uz-v2-btn uz-v2-btn-sm" onclick="backupImportPanelToggle()">📥 Koddan tiklash</button>
+              <button type="button" id="backup-export-btn" class="uz-v2-btn uz-v2-btn-primary uz-v2-btn-sm" onclick="backupExportNusxala()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Kodni nusxalash</span>
+              </button>
+              <button type="button" id="backup-import-toggle-btn" class="uz-v2-btn uz-v2-btn-sm" onclick="backupImportPanelToggle()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>Koddan tiklash</span>
+              </button>
             </div>
             <div id="backup-status" class="backup-status" role="status" aria-live="polite" style="display:none;"></div>
             <div id="backup-import-wrap" style="display:none;margin-top:4px;">
               <textarea id="backup-import-input" class="uz-v2-textarea" placeholder="UZLEARN_V1:... kodini shu yerga joylang"></textarea>
-              <button type="button" class="uz-v2-btn uz-v2-btn-primary uz-v2-btn-sm" style="width:100%;margin-top:8px;" onclick="backupImportTikla()">✅ Progressni tiklash</button>
+              <button type="button" class="uz-v2-btn uz-v2-btn-primary uz-v2-btn-sm" style="width:100%;margin-top:8px;" onclick="backupImportTikla()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Progressni tiklash</span>
+              </button>
             </div>
+          </div>
+
+          <div class="set-danger-zone">
+            <div class="set-danger-meta">
+              <span class="set-danger-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+              <div class="param-label-stack">
+                <div class="set-danger-title">Progressni nollash</div>
+                <span class="param-sub">Barcha mahalliy XP, streak va o'rganilgan so'zlar statistikasi o'chiriladi</span>
+              </div>
+            </div>
+            <button type="button" class="set-danger-btn" onclick="sozlamalarProgressTozala()">Tozalash</button>
           </div>
         </section>
       </div>
@@ -7477,7 +7642,7 @@ function modulAlmashtir(mod){
 
 /* ── TARAQQIYOT (PROGRESS) ── */
 /* ── TARAQQIYOT: zamonaviy dashboard (ma'lumot manbalari o'zgarmagan) ── */
-const TQ_RANG={A1:'#10b981',A2:'#38bdf8',B1:'#6366f1',B2:'#f59e0b',C1:'#f43f5e'};
+const TQ_RANG={A1:'#10b981',A2:'#0D9488',B1:'#6366f1',B2:'#f59e0b',C1:'#f43f5e'};
 function tqSanaKalit(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 
 const REJA_SOZ_CHEGARA=3;
@@ -7633,7 +7798,7 @@ function taraqqiyotKo_rsatish(){
     {
       kod: '0',
       nom: "0-Bosqich: Alifbo va Tovushlar",
-      rang: '#38bdf8',
+      rang: '#0D9488',
       holat: ap.otdi ? 'done' : 'active',
       foiz: ap.otdi ? 100 : Math.round((ap.done.length / ALIFBO_DARSLAR.length) * 100),
       stat: `Harflar: ${alifboHarfSoni()}/26 · Darslar: ${ap.done.length}/${ALIFBO_DARSLAR.length}`,
@@ -7642,7 +7807,7 @@ function taraqqiyotKo_rsatish(){
     }
   ];
 
-  const darajaRanglar = {A1:'#2563EB', A2:'#2563EB', B1:'#2563EB', B2:'#2563EB', C1:'#2563EB'};
+  const darajaRanglar = {A1:'#0F766E', A2:'#0F766E', B1:'#0F766E', B2:'#0F766E', C1:'#0F766E'};
   DARAJA_TARTIBI.forEach((d, idx) => {
     const r = darajaReja(d);
     const ochiq = darajaOchiqmi(d);
@@ -7674,7 +7839,7 @@ function taraqqiyotKo_rsatish(){
     bosqichlar.push({
       kod: d,
       nom: `${idx + 1}-Bosqich: ${DARAJA_NOMLARI[d] || d}`,
-      rang: r.foiz >= 100 ? '#10B981' : (darajaRanglar[d] || '#2563EB'),
+      rang: r.foiz >= 100 ? '#10B981' : (darajaRanglar[d] || '#0F766E'),
       holat: r.foiz >= 100 ? 'done' : (ochiq ? 'active' : 'locked'),
       foiz: r.foiz,
       stat: `Grammatika ${grBajar}/${gr.length} · So'zlar ${sozBajar}/${sozlar.length} · Matn ${mtBajar}/${mt.length}`,
@@ -8769,7 +8934,7 @@ function antonimKo_rsatish(){
             <div style="font-family:var(--font-sans);font-size:19px;font-weight:800;color:var(--danger-text);">${akEsc(w2)}</div>
           </div>
           <div style="font-size:13.5px;color:var(--primary-text);margin-bottom:10px;">🇺🇿 Asosiy ma'nosi: <strong>${akEsc(uz)}</strong></div>
-          ${misol ? `<div style="font-size:13px;color:var(--text);background:var(--card-alt);border-left:3px solid #3b82f6;border-radius:0 8px 8px 0;padding:8px 12px;margin-bottom:12px;line-height:1.5;">💬 ${akEsc(misol)}</div>` : ''}
+          ${misol ? `<div style="font-size:13px;color:var(--text);background:var(--card-alt);border-left:3px solid var(--primary);border-radius:0 8px 8px 0;padding:8px 12px;margin-bottom:12px;line-height:1.5;">💬 ${akEsc(misol)}</div>` : ''}
           <div style="display:flex;gap:6px;justify-content:space-between;">
             <button class="daraja-tugma" style="flex:1;padding:5px 8px !important;font-size:12px !important;" onclick="gapirtir('${w1.replace(/'/g,"\\'")}')">🔊 ${akEsc(w1)}</button>
             <button class="daraja-tugma" style="flex:1;padding:5px 8px !important;font-size:12px !important;" onclick="gapirtir('${w2.replace(/'/g,"\\'")}')">🔊 ${akEsc(w2)}</button>
@@ -10868,11 +11033,15 @@ function ttsOvozSelectYangila(){
   if (pill) {
     const supported = ('speechSynthesis' in window);
     const hasGB = enList.some(_isBritishVoice);
-    pill.textContent = supported
+    const pillSvg = supported
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+    const pillText = supported
       ? (hasGB
-        ? '🎧 Audio tayyor · Clara (40–45) & Sophie (20–25) · British (en-GB)'
-        : '🎧 Audio tayyor · Clara (40–45) & Sophie (20–25) · Faqat ayol ovozlari')
-      : "🔇 Bu brauzer ovoz sintezini qo'llamaydi";
+        ? 'Audio tayyor · Clara (40–45) & Sophie (20–25) · British (en-GB)'
+        : 'Audio tayyor · Clara (40–45) & Sophie (20–25) · Faqat ayol ovozlari')
+      : "Bu brauzer ovoz sintezini qo'llamaydi";
+    pill.innerHTML = pillSvg + '<span>' + escapeHTML(pillText) + '</span>';
   }
   const selMature = document.getElementById('voice-select-female-mature');
   const selYoung = document.getElementById('voice-select-female-young');
@@ -10887,7 +11056,7 @@ function ttsOvozSelectYangila(){
     const opts = finalList.length
       ? finalList.map(v => {
           const vid = _voiceId(v);
-          const gbTag = _isBritishVoice(v) ? '🇬🇧 ' : '';
+          const gbTag = _isBritishVoice(v) ? '[UK] ' : '';
           const label = (v.voiceURI && v.voiceURI !== v.name && v.name === 'English United States')
             ? `${gbTag}${v.name} [${v.voiceURI}]`
             : `${gbTag}${v.name} (${v.lang})`;
@@ -13528,7 +13697,7 @@ function tezGapirChiz(){
         </div>
         <div id="modal-jonli-matn" class="spk-live-stream-box" style="min-height:42px;font-size:14px;">🎙️ Inglizcha ayting — so'zlaringiz jonli ko'rinadi...</div>
         <div style="margin:6px 0 10px;">
-          <input id="modal-manual-input" type="text" placeholder="Yoki shu yerga yozing / tahrirlang..." style="width:100%;text-align:center;padding:8px 12px;border-radius:10px;background:var(--card-alt);border:1px solid rgba(56,189,248,0.35);color:var(--text);" value="${akEsc(_modalSpk.jonli || '')}">
+          <input id="modal-manual-input" type="text" placeholder="Yoki shu yerga yozing / tahrirlang..." style="width:100%;text-align:center;padding:8px 12px;border-radius:10px;background:var(--card-alt);border:1px solid rgba(15,118,110,0.35);color:var(--text);" value="${akEsc(_modalSpk.jonli || '')}">
         </div>
         <button class="spk-mik-katta spk-mik-stop" onclick="tezGapirToxtatVaBahola()">⏹️ Tugatish va Baholash</button>
       </div>`;
@@ -14291,7 +14460,7 @@ function tezkor5SavolChiz(){
         <span class="belgi">Savol ${_tezkor5State.idx + 1} / ${TEZKOR_5_TEST.length} · ${q.daraja}</span>
       </div>
       <div style="height:8px;background:rgba(148,163,184,0.18);border-radius:999px;overflow:hidden;">
-        <div style="width:${foiz}%;height:100%;background:linear-gradient(90deg,#2563eb,#10b981);transition:width 0.25s;"></div>
+        <div style="width:${foiz}%;height:100%;background:linear-gradient(90deg,#0F766E,#10B981);transition:width 0.25s;"></div>
       </div>
     </div>
     <div class="test-karta" style="max-width:none;padding:22px;text-align:left;">
@@ -14436,7 +14605,7 @@ function diagSavolKo_rsatish(){
         <span class="belgi">Savol ${_smartDiagIdx + 1} / ${SMART_7_ADAPTIVE.length} · ${q.daraja} daraja · ⏱ ${otganSoniya}s</span>
       </div>
       <div style="height:8px;background:rgba(148,163,184,0.18);border-radius:999px;overflow:hidden;">
-        <div style="width:${foiz}%;height:100%;background:linear-gradient(90deg,#38bdf8,#10b981);transition:width 0.25s;"></div>
+        <div style="width:${foiz}%;height:100%;background:linear-gradient(90deg,#0D9488,#10B981);transition:width 0.25s;"></div>
       </div>
     </div>
 
@@ -14651,8 +14820,8 @@ function bugunSahifaKo_rsatish(){
             <svg viewBox="0 0 120 120">
               <defs>
                 <linearGradient id="uzDonutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#1D5CEB"/>
-                  <stop offset="100%" stop-color="#4A90FF"/>
+                  <stop offset="0%" stop-color="#0F766E"/>
+                  <stop offset="100%" stop-color="#0D9488"/>
                 </linearGradient>
               </defs>
               <circle class="home-donut-track" cx="60" cy="60" r="${r}"/>
@@ -14971,7 +15140,7 @@ function _renderLoopStep2(info){
       ${trapsFound.map(t => `<div style="margin-top:4px;">• <strong>${akEsc(t.en)}</strong>: ${akEsc(t.trap)}</div>`).join('')}
     </div>` : '';
   const quickToggleHTML = window._starterQuick5 ? `
-    <div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;border-radius:12px;background:var(--primary-soft);border:1px solid rgba(37,99,235,0.28);margin-bottom:4px;">
+    <div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;border-radius:12px;background:var(--primary-soft);border:1px solid rgba(15,118,110,0.28);margin-bottom:4px;">
       <span style="font-size:14px;font-weight:600;color:var(--text);">🚀 Boshlang'ich 5 ta so'z (A1 — 1-dars). Har birini 🔊 bosib tinglang.</span>
       <button class="daraja-tugma" onclick="window._starterQuick5=false;kunlikRejaEkraniKo_rsatish();">Barcha 10 ta so'zni ko'rish</button>
     </div>` : '';
@@ -15214,7 +15383,7 @@ function _renderLoopStep4(info){
   let holatBlok = '';
   if (_loopHolat.shadowHolat === 'diktor') {
     holatBlok = `
-      <div style="padding:16px;background:var(--primary-soft);border:1.5px solid #38bdf8;border-radius:14px;margin:14px 0;">
+      <div style="padding:16px;background:var(--primary-soft);border:1.5px solid #0F766E;border-radius:14px;margin:14px 0;">
         <div style="font-size:16px;font-weight:800;color:var(--primary-text);">🔊 1-Qadam: Diktor o'qimoqda — diqqat bilan ohangni eshiting...</div>
       </div>
     `;
@@ -17565,11 +17734,36 @@ window._mavzuKunduzgi = (safeStorageGet('uzlearn_theme', 'light') !== 'dark');
 window._paramPanelOchiq = false;
 
 function parametrlarYop(){
+  window._paramPreviewTok = (window._paramPreviewTok || 0) + 1;
+  document.querySelectorAll('.param-voice-play.is-speaking, .param-test-btn.is-speaking').forEach(el => el.classList.remove('is-speaking'));
   window._paramPanelOchiq = false;
   const bd = document.getElementById('sozlamalar-backdrop');
   const btn = document.getElementById('top-btn-parametrlar');
   if (bd && bd.classList) bd.classList.add('yopiq');
   if (btn && btn.classList) btn.classList.remove('faol-param');
+}
+
+async function paramOvozSinash(btn, text, role){
+  const tok = (window._paramPreviewTok || 0) + 1;
+  window._paramPreviewTok = tok;
+  document.querySelectorAll('.param-voice-play.is-speaking, .param-test-btn.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+  if (btn && btn.classList) btn.classList.add('is-speaking');
+  try {
+    await gapirtir(text, null, role);
+  } finally {
+    if (window._paramPreviewTok === tok && btn && btn.classList) {
+      btn.classList.remove('is-speaking');
+    }
+  }
+}
+
+function sozlamalarProgressTozala(){
+  if (!confirm("Barcha mahalliy o'quv natijalari, XP, streak va o'rganilgan so'zlar statistikasi o'chiriladi. Davom etasizmi?")) return;
+  if (typeof progressniTozalash === 'function') progressniTozalash();
+  if (typeof navProfilYangila === 'function') navProfilYangila();
+  parametrlarUIYangila();
+  if (typeof ovozXabar === 'function') ovozXabar("Progress tozalandi.");
+  parametrlarYop();
 }
 
 function parametrlarUIYangila(){
@@ -17578,7 +17772,7 @@ function parametrlarUIYangila(){
     document.body.classList.toggle('kunduzgi-rejim', !!window._mavzuKunduzgi);
   }
   const tcMeta = document.querySelector('meta[name="theme-color"]');
-  if (tcMeta) tcMeta.setAttribute('content', window._mavzuKunduzgi ? '#F4F7FC' : '#080E1B');
+  if (tcMeta) tcMeta.setAttribute('content', window._mavzuKunduzgi ? '#F7F6F2' : '#0B0F17');
   const navMavzuBtn = document.getElementById('top-btn-mavzu');
   if (navMavzuBtn) {
     navMavzuBtn.title = window._mavzuKunduzgi ? "Tungi rejimga o'tish" : "Kunduzgi rejimga o'tish";
@@ -17590,14 +17784,22 @@ function parametrlarUIYangila(){
   const mIk = document.getElementById('mavzu-ikon');
   const mTx = document.getElementById('mavzu-matn');
   const mSw = document.getElementById('mavzu-switch');
-  if (mIk) mIk.textContent = window._mavzuKunduzgi ? '☀️' : '🌙';
+  if (mIk) {
+    mIk.innerHTML = window._mavzuKunduzgi
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  }
   if (mTx) mTx.textContent = window._mavzuKunduzgi ? 'Kunduzgi rejim' : 'Tungi rejim';
   if (mSw && mSw.classList) mSw.classList.toggle('faol', !!window._mavzuKunduzgi);
 
   // 2. SFX switch
   const ik = document.getElementById('sfx-ikon');
   const sSw = document.getElementById('sfx-switch');
-  if (ik) ik.textContent = _sfxYoqilgan ? '🔔' : '🔕';
+  if (ik) {
+    ik.innerHTML = _sfxYoqilgan
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+  }
   if (sSw && sSw.classList) sSw.classList.toggle('faol', !!_sfxYoqilgan);
 
   // 3. TTS Speed buttons (0.7x = 0.62, 1.0x = 0.78, 1.2x = 0.92)
@@ -18137,7 +18339,7 @@ function mockExamKo_rsatish(){
               if (oi === q.togri) cls += ' togri';
               else if (tanlangan && oi !== q.togri) cls += ' noto-gri';
             }
-            const st = (tanlangan && !_mockHolat.yakunlandi) ? 'border-color:#38bdf8;background:rgba(56,189,248,0.18);font-weight:700;' : '';
+            const st = (tanlangan && !_mockHolat.yakunlandi) ? 'border-color:#0F766E;background:rgba(15,118,110,0.16);font-weight:700;' : '';
             return `<button class="${cls}" style="${st}" onclick="mockSavolJavob(${_mockHolat.joriyIdx}, ${oi})">${akEsc(opt)}</button>`;
           }).join('')}
         </div>
@@ -18631,7 +18833,7 @@ const WRITING_TASK1_CHARTS = [
       <rect x="0" y="0" width="420" height="254" rx="12" fill="var(--card)"/>
       <text x="14" y="24" fill="var(--text)" font-size="15" font-weight="700">Weekly Self-Study Hours (h/week)</text>
       <g font-size="14" font-weight="600" fill="var(--text)">
-        <rect x="14" y="34" width="11" height="11" rx="3" fill="#2563EB"/><text x="30" y="44">Uzbekistan</text>
+        <rect x="14" y="34" width="11" height="11" rx="3" fill="#0F766E"/><text x="30" y="44">Uzbekistan</text>
         <rect x="132" y="34" width="11" height="11" rx="3" fill="#10B981"/><text x="148" y="44">UK</text>
       </g>
       <g stroke="var(--border-strong)" stroke-dasharray="4 4" stroke-width="1">
@@ -18643,19 +18845,19 @@ const WRITING_TASK1_CHARTS = [
         <text x="44" y="73">16h</text><text x="44" y="111">12h</text><text x="44" y="149">8h</text><text x="44" y="187">4h</text><text x="44" y="225">0h</text>
       </g>
       <!-- English: UZ 14h, UK 7h -->
-      <rect x="66" y="87" width="28" height="133" rx="5" fill="#2563EB"/><text x="80" y="80" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">14</text>
+      <rect x="66" y="87" width="28" height="133" rx="5" fill="#0F766E"/><text x="80" y="80" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">14</text>
       <rect x="98" y="154" width="28" height="66" rx="5" fill="#10B981"/><text x="112" y="147" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">7</text>
       <text x="96" y="242" fill="var(--text-secondary)" font-size="14" font-weight="700" text-anchor="middle">English</text>
       <!-- IT: UZ 12h, UK 13h -->
-      <rect x="154" y="106" width="28" height="114" rx="5" fill="#2563EB"/><text x="168" y="99" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">12</text>
+      <rect x="154" y="106" width="28" height="114" rx="5" fill="#0F766E"/><text x="168" y="99" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">12</text>
       <rect x="186" y="97" width="28" height="123" rx="5" fill="#10B981"/><text x="200" y="90" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">13</text>
       <text x="184" y="242" fill="var(--text-secondary)" font-size="14" font-weight="700" text-anchor="middle">IT</text>
       <!-- Maths: UZ 11h, UK 9h -->
-      <rect x="242" y="116" width="28" height="104" rx="5" fill="#2563EB"/><text x="256" y="109" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">11</text>
+      <rect x="242" y="116" width="28" height="104" rx="5" fill="#0F766E"/><text x="256" y="109" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">11</text>
       <rect x="274" y="135" width="28" height="85" rx="5" fill="#10B981"/><text x="288" y="128" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">9</text>
       <text x="272" y="242" fill="var(--text-secondary)" font-size="14" font-weight="700" text-anchor="middle">Maths</text>
       <!-- Business: UZ 8h, UK 11h -->
-      <rect x="330" y="144" width="28" height="76" rx="5" fill="#2563EB"/><text x="344" y="137" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">8</text>
+      <rect x="330" y="144" width="28" height="76" rx="5" fill="#0F766E"/><text x="344" y="137" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">8</text>
       <rect x="362" y="116" width="28" height="104" rx="5" fill="#10B981"/><text x="376" y="109" fill="var(--text)" font-size="14" font-weight="800" text-anchor="middle">11</text>
       <text x="360" y="242" fill="var(--text-secondary)" font-size="14" font-weight="700" text-anchor="middle">Business</text>
     </svg>`
@@ -20609,29 +20811,29 @@ function _natijaCanvasYarat(){
   ctx.fillStyle = '#0b1120';
   ctx.fillRect(0, 0, W, H);
 
-  // Subtle top radial blue glow (#2563eb)
+  // Subtle top radial teal glow (#0f766e)
   const glow = ctx.createRadialGradient(W * 0.5, 180, 40, W * 0.5, 180, 640);
-  glow.addColorStop(0, 'rgba(37, 99, 235, 0.28)');
-  glow.addColorStop(1, 'rgba(11, 17, 32, 0)');
+  glow.addColorStop(0, 'rgba(15, 118, 110, 0.28)');
+  glow.addColorStop(1, 'rgba(11, 15, 23, 0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
 
-  // Main inner card (#141d2e) with crisp #2563eb accent border
+  // Main inner card (#141C2B) with crisp #0F766E accent border
   _canvasRoundRect(ctx, 64, 72, W - 128, H - 144, 42);
-  ctx.fillStyle = '#141d2e';
+  ctx.fillStyle = '#141C2B';
   ctx.fill();
   ctx.lineWidth = 4;
-  ctx.strokeStyle = '#2563eb';
+  ctx.strokeStyle = '#0F766E';
   ctx.stroke();
 
-  // UzLearn vector book logo inside #2563eb badge
-  ctx.fillStyle = '#2563eb';
+  // UzLearn vector book logo inside #0F766E badge
+  ctx.fillStyle = '#0F766E';
   _canvasRoundRect(ctx, 120, 136, 78, 78, 20);
   ctx.fill();
   ctx.fillStyle = '#ffffff';
   _canvasRoundRect(ctx, 134, 152, 23, 46, 5);
   ctx.fill();
-  ctx.fillStyle = '#bfdbfe';
+  ctx.fillStyle = '#ccfbf1';
   _canvasRoundRect(ctx, 161, 152, 23, 46, 5);
   ctx.fill();
 
@@ -20646,7 +20848,7 @@ function _natijaCanvasYarat(){
 
   // Date label
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#60a5fa';
+  ctx.fillStyle = '#5eead4';
   ctx.font = '700 24px Inter, -apple-system, sans-serif';
   ctx.fillText(bugunSana(), W - 120, 184);
 
@@ -20663,7 +20865,7 @@ function _natijaCanvasYarat(){
   ctx.fillStyle = '#0f172a';
   ctx.fill();
   ctx.lineWidth = 2;
-  ctx.strokeStyle = 'rgba(37, 99, 235, 0.50)';
+  ctx.strokeStyle = 'rgba(20, 184, 166, 0.48)';
   ctx.stroke();
 
   ctx.textAlign = 'center';
@@ -20675,14 +20877,14 @@ function _natijaCanvasYarat(){
   ctx.font = '800 108px "Space Grotesk", Inter, -apple-system, sans-serif';
   ctx.fillText(daraja, W / 2, 476);
 
-  ctx.fillStyle = '#60a5fa';
+  ctx.fillStyle = '#5eead4';
   ctx.font = '600 28px Inter, -apple-system, sans-serif';
   ctx.fillText(dNom, W / 2, 524);
 
   // 3 Core Stat Tiles: Streak, Total XP, Learned Words
   const tiles = [
     { icon: '🔥', val: `${streak} kun`, lbl: 'Streak seriyasi', color: '#fbbf24' },
-    { icon: '⭐', val: `${xp} XP`, lbl: 'Umumiy tajriba', color: '#60a5fa' },
+    { icon: '⭐', val: `${xp} XP`, lbl: 'Umumiy tajriba', color: '#5eead4' },
     { icon: '📖', val: `${learnedWords}`, lbl: "O'rganilgan so'zlar", color: '#34d399' }
   ];
   const tileY = 598;
@@ -20715,9 +20917,9 @@ function _natijaCanvasYarat(){
 
   // Grammar & Accuracy summary panel
   _canvasRoundRect(ctx, 120, 872, W - 240, 168, 26);
-  ctx.fillStyle = '#0b1120';
+  ctx.fillStyle = '#0b0f17';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(37, 99, 235, 0.35)';
+  ctx.strokeStyle = 'rgba(20, 184, 166, 0.35)';
   ctx.lineWidth = 2;
   ctx.stroke();
 
@@ -20733,7 +20935,7 @@ function _natijaCanvasYarat(){
   ctx.font = '600 24px Inter, -apple-system, sans-serif';
   ctx.fillText('100% Oflayn · A1–C1 Ingliz Tili Platformasi', W / 2, 1138);
 
-  ctx.fillStyle = '#60a5fa';
+  ctx.fillStyle = '#5eead4';
   ctx.font = '700 32px "Space Grotesk", Inter, -apple-system, sans-serif';
   ctx.fillText('soginbek-sss.github.io/uzlearn', W / 2, 1194);
 
@@ -20818,9 +21020,15 @@ function _base64ToUtf8(b64){
 function _backupStatusKorsat(matn, isOk){
   const el = document.getElementById('backup-status');
   if (!el) return;
-  el.textContent = matn;
+  const cleanMsg = String(matn || '').replace(/^[✅⚠️❌]\s*/u, '');
+  const icSvg = isOk
+    ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+    : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+  el.innerHTML = icSvg + '<span>' + escapeHTML(cleanMsg) + '</span>';
   el.className = 'backup-status ' + (isOk ? 'ok' : 'err');
-  el.style.display = 'block';
+  el.style.display = 'flex';
+  el.style.alignItems = 'center';
+  el.style.gap = '8px';
 }
 
 function backupExportNusxala(){
@@ -20844,21 +21052,21 @@ function backupExportNusxala(){
     const btn = document.getElementById('backup-export-btn');
     _uzCopyText(
       encoded,
-      `💾 Progress kodi nusxalandi (${keyCount} ta bo'lim)! Xavfsiz joyga saqlang.`,
+      `Progress kodi nusxalandi (${keyCount} ta bo'lim)! Xavfsiz joyga saqlang.`,
       () => {
-        _backupStatusKorsat(`✅ UZLEARN_V1 kodi nusxalandi (${keyCount} ta bo'lim).`, true);
+        _backupStatusKorsat(`UZLEARN_V1 kodi nusxalandi (${keyCount} ta bo'lim).`, true);
         if (btn) {
-          const prev = btn.textContent;
-          btn.textContent = '✅ Nusxalandi';
-          setTimeout(() => { if (btn) btn.textContent = prev; }, 2200);
+          const prevHTML = btn.innerHTML;
+          btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Nusxalandi</span>';
+          setTimeout(() => { if (btn) btn.innerHTML = prevHTML; }, 2200);
         }
       },
       () => {
-        _backupStatusKorsat("⚠️ Clipboard ruxsati yo'q — qayta urinib ko'ring.", false);
+        _backupStatusKorsat("Clipboard ruxsati yo'q — qayta urinib ko'ring.", false);
       }
     );
   } catch(e) {
-    _backupStatusKorsat("❌ Saqlash kodini yaratishda xatolik yuz berdi.", false);
+    _backupStatusKorsat("Saqlash kodini yaratishda xatolik yuz berdi.", false);
     ovozXabar("Saqlash kodini yaratishda xatolik yuz berdi.");
   }
 }
@@ -22478,7 +22686,7 @@ function sertifikatCanvasYarat(lvl, mode){
   // Subtle gold radial highlight
   const glow = ctx.createRadialGradient(W * 0.5, H * 0.36, 40, W * 0.5, H * 0.36, 600);
   glow.addColorStop(0, 'rgba(251, 191, 36, 0.14)');
-  glow.addColorStop(0.6, 'rgba(37, 99, 235, 0.08)');
+  glow.addColorStop(0.6, 'rgba(15, 118, 110, 0.10)');
   glow.addColorStop(1, 'rgba(11, 18, 34, 0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
@@ -22503,18 +22711,18 @@ function sertifikatCanvasYarat(lvl, mode){
   });
 
   // Top emblem (UzLearn open book crest)
-  ctx.fillStyle = '#2563EB';
+  ctx.fillStyle = '#0F766E';
   _canvasRoundRect(ctx, W / 2 - 42, 92, 84, 84, 22);
   ctx.fill();
   ctx.fillStyle = '#FFFFFF';
   _canvasRoundRect(ctx, W / 2 - 26, 110, 24, 48, 5);
   ctx.fill();
-  ctx.fillStyle = '#BFDBFE';
+  ctx.fillStyle = '#CCFBF1';
   _canvasRoundRect(ctx, W / 2 + 2, 110, 24, 48, 5);
   ctx.fill();
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#93C5FD';
+  ctx.fillStyle = '#5EEAD4';
   ctx.font = '700 22px Inter, sans-serif';
   ctx.fillText('UZLEARN · ENGLISH LANGUAGE PLATFORM', W / 2, 214);
 
@@ -22550,7 +22758,7 @@ function sertifikatCanvasYarat(lvl, mode){
   const titleLine = mode === 'weekly'
     ? '7-Day Weekly English Mastery Challenge'
     : `CEFR ${lvl} — ${(DARAJA_NOMLARI[lvl] || lvl).replace(/^[^—]+—\s*/, '')} (90%+ Mastery)`;
-  ctx.fillStyle = '#93C5FD';
+  ctx.fillStyle = '#5EEAD4';
   ctx.font = '700 34px "Plus Jakarta Sans", Inter, sans-serif';
   ctx.fillText(titleLine, W / 2, 558);
 
@@ -22590,7 +22798,7 @@ function sertifikatCanvasYarat(lvl, mode){
   ctx.fillStyle = '#CBD5E1';
   ctx.font = '600 20px Inter, sans-serif';
   ctx.fillText('UzLearn Offline Platform', 120, 868);
-  ctx.fillStyle = '#60A5FA';
+  ctx.fillStyle = '#5EEAD4';
   ctx.font = '600 18px Inter, sans-serif';
   ctx.fillText('soginbek-sss.github.io/uzlearn', 120, 898);
 
@@ -22909,7 +23117,7 @@ function ozingniEshitNamunaPlay(slow){
   const t0 = performance.now();
   const stepAnim = (now) => {
     const frac = Math.min(1, (now - t0) / estMs);
-    _oeDrawBars('wf-ref-canvas', _OE_STATE.refPeaks, '#2563EB', 'rgba(37, 99, 235, 0.28)', frac);
+    _oeDrawBars('wf-ref-canvas', _OE_STATE.refPeaks, '#0F766E', 'rgba(15, 118, 110, 0.28)', frac);
     if (frac < 1) _OE_STATE.refAnimId = requestAnimationFrame(stepAnim);
     else _OE_STATE.refAnimId = null;
   };
@@ -23200,7 +23408,7 @@ function ozingniEshitRender(){
   `;
 
   setTimeout(() => {
-    _oeDrawBars('wf-ref-canvas', _OE_STATE.refPeaks, '#2563EB', 'rgba(37, 99, 235, 0.28)');
+    _oeDrawBars('wf-ref-canvas', _OE_STATE.refPeaks, '#0F766E', 'rgba(15, 118, 110, 0.28)');
     _oeDrawBars('wf-user-canvas', _OE_STATE.userPeaks, '#10B981', 'rgba(16, 185, 129, 0.25)');
   }, 20);
 }
@@ -23375,7 +23583,7 @@ if (typeof window !== 'undefined') {
     clearTimeout(_uzResizeTmr);
     _uzResizeTmr = setTimeout(function(){
       if (typeof _joriyFaolModul !== 'undefined' && _joriyFaolModul === 'gapir' && typeof spkRejim !== 'undefined' && spkRejim === 'ozingni_eshit' && typeof _oeDrawBars === 'function') {
-        _oeDrawBars('wf-ref-canvas', _OE_STATE.refPeaks, '#2563EB', 'rgba(37, 99, 235, 0.28)');
+        _oeDrawBars('wf-ref-canvas', _OE_STATE.refPeaks, '#0F766E', 'rgba(15, 118, 110, 0.28)');
         _oeDrawBars('wf-user-canvas', _OE_STATE.userPeaks, '#10B981', 'rgba(16, 185, 129, 0.25)');
       }
       if (window.innerWidth > 560) {
