@@ -1411,7 +1411,8 @@ body.kunduzgi-rejim .spk-badge-young { background: rgba(79, 70, 229, 0.12); colo
 .gram-amal-tugmalar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .gram-mashqlar { margin-top: 16px; }
 .gram-nav-pastki { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
-.spk-soz-token.xato-soz { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); text-decoration: underline wavy rgba(244, 63, 94, 0.7); }
+.spk-soz-token.yaqin-soz { background: var(--warning-soft); border-color: var(--warning); color: var(--warning-text); text-decoration: underline dotted var(--warning); }
+.spk-soz-token.xato-soz { background: var(--danger-soft); border-color: var(--danger); color: var(--danger-text); text-decoration: underline wavy rgba(244, 63, 94, 0.72); }
 .mock-map-btn.xato-katak { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
 
 /* ==========================================================================
@@ -1502,8 +1503,61 @@ body.kunduzgi-rejim .spk-badge-young { background: rgba(79, 70, 229, 0.12); colo
   font-weight: 600;
   border: 1px solid var(--chegara);
 }
-.spk-honest-badge.ok { background: var(--success-soft); color: var(--success); border-color: rgba(16, 185, 129, 0.35); }
-.spk-honest-badge.miss { background: var(--danger-soft); color: var(--danger); border-color: rgba(239, 68, 68, 0.35); }
+.spk-honest-badge.ok { background: var(--success-soft); color: var(--success-text); border-color: rgba(16, 185, 129, 0.35); }
+.spk-honest-badge.warn { background: var(--warning-soft); color: var(--warning-text); border-color: rgba(245, 158, 11, 0.42); }
+.spk-honest-badge.miss { background: var(--danger-soft); color: var(--danger-text); border-color: rgba(239, 68, 68, 0.35); }
+.spk-missed-box {
+  max-width: 600px;
+  margin: 12px auto;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--danger-soft);
+  border: 1px solid rgba(239, 68, 68, 0.32);
+  color: var(--text);
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.spk-missed-title {
+  font-weight: 800;
+  color: var(--danger-text);
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.spk-missed-sent {
+  padding: 6px 9px;
+  margin-top: 5px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: var(--text);
+  font-size: 12.5px;
+}
+.spk-missed-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.spk-missed-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 68, 68, 0.38);
+  background: var(--surface);
+  color: var(--danger-text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.spk-missed-chip:hover { background: var(--danger-soft); }
+.spk-missed-chip.near {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: var(--warning-text);
+}
+.spk-missed-chip.near:hover { background: var(--warning-soft); }
 
 /* Reading Speed Controls */
 .reading-audio-bar {
@@ -12023,7 +12077,7 @@ function gapirRaund(){
   _spkRecStartMs = 0;
   _spkRecDurSec = 0;
   _spkConfList = [];
-  O.javoblandi=false; O.holat=''; O.eshitildi=''; O.jonliMatn=''; O.builderText=''; O.foiz=null; O.sozTahlil=[]; O.ortiqchaSozlar=[]; O.kwEval=null; O.structEval=null; O.fourMetrics=null; O.offlineRecorded=false;
+  O.javoblandi=false; O.holat=''; O.eshitildi=''; O.jonliMatn=''; O.builderText=''; O.foiz=null; O.sozTahlil=[]; O.diffResult=null; O.silenceFailed=false; O.ortiqchaSozlar=[]; O.kwEval=null; O.structEval=null; O.fourMetrics=null; O.offlineRecorded=false;
   gapirChiz();
 }
 
@@ -12036,6 +12090,155 @@ let _mediaRecorder = null;
 let _ovozChunks = [];
 let _oxirgiOvozUrl = null;
 let _mikRuxsatHolat = 'kutmoqda';
+
+/* =========================================================================
+   ZERO-SCORE SILENCE GATE & REAL WEB AUDIO API ENERGY MONITOR (RMS / dBFS)
+   ========================================================================= */
+const _SPK_SILENCE_RMS_THRESHOLD = 0.018;
+const _SPK_SILENCE_PEAK_THRESHOLD = 0.045;
+const _SPK_MIN_ACTIVE_FRAMES = 3;
+const _SPK_SILENCE_WARNING = "⚠️ Ovoz aniqlanmadi yoki matn aytilmadi. Mikrofonga aniqroq gapirib qayta urinib ko'ring.";
+
+const _spkEnergy = {
+  active: false,
+  hasAnalyser: false,
+  ctx: null,
+  analyser: null,
+  source: null,
+  ownStream: null,
+  timerId: null,
+  startMs: 0,
+  maxRms: 0,
+  maxPeak: 0,
+  lastRms: 0,
+  lastDb: -60,
+  speechFrames: 0,
+  totalFrames: 0
+};
+
+function _spkEnergyReset(){
+  _spkEnergy.active = false;
+  _spkEnergy.hasAnalyser = false;
+  _spkEnergy.startMs = Date.now();
+  _spkEnergy.maxRms = 0;
+  _spkEnergy.maxPeak = 0;
+  _spkEnergy.lastRms = 0;
+  _spkEnergy.lastDb = -60;
+  _spkEnergy.speechFrames = 0;
+  _spkEnergy.totalFrames = 0;
+}
+
+function _spkEnergyStop(){
+  if (_spkEnergy.timerId) { clearInterval(_spkEnergy.timerId); _spkEnergy.timerId = null; }
+  if (_spkEnergy.source) { try { _spkEnergy.source.disconnect(); } catch(e){} _spkEnergy.source = null; }
+  if (_spkEnergy.ctx) { try { _spkEnergy.ctx.close(); } catch(e){} _spkEnergy.ctx = null; }
+  if (_spkEnergy.ownStream) { try { _spkEnergy.ownStream.getTracks().forEach(t => t.stop()); } catch(e){} _spkEnergy.ownStream = null; }
+  _spkEnergy.analyser = null;
+  _spkEnergy.active = false;
+}
+
+function _spkEnergyStart(stream, ownsStream){
+  _spkEnergyStop();
+  _spkEnergyReset();
+  _spkEnergy.active = true;
+  if (ownsStream && stream) _spkEnergy.ownStream = stream;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC && stream) {
+      const ctx = new AC();
+      if (ctx.state === 'suspended' && ctx.resume) ctx.resume().catch(() => {});
+      const src = ctx.createMediaStreamSource(stream);
+      const an = ctx.createAnalyser();
+      an.fftSize = 512;
+      an.smoothingTimeConstant = 0.45;
+      src.connect(an);
+      _spkEnergy.ctx = ctx;
+      _spkEnergy.source = src;
+      _spkEnergy.analyser = an;
+      _spkEnergy.hasAnalyser = true;
+    }
+  } catch(e) {
+    _spkEnergy.hasAnalyser = false;
+  }
+
+  const timeBuf = _spkEnergy.analyser ? new Uint8Array(_spkEnergy.analyser.fftSize) : null;
+  const freqBuf = _spkEnergy.analyser ? new Uint8Array(_spkEnergy.analyser.frequencyBinCount) : null;
+
+  _spkEnergy.timerId = setInterval(function(){
+    const faol = (O && O.holat === 'tinglanyapti') || (_modalSpk && _modalSpk.holat === 'tinglanyapti') || (_loopHolat && _loopHolat.shadowHolat === 'mikrofon') || (_CUE_STATE && _CUE_STATE.phase === 'speak' && _CUE_STATE.recRunning);
+    if (!faol || !_spkEnergy.active) {
+      _spkEnergyStop();
+      return;
+    }
+    let rms = 0, peak = 0, db = -60, pct = 0;
+    if (_spkEnergy.analyser && timeBuf && freqBuf) {
+      _spkEnergy.analyser.getByteTimeDomainData(timeBuf);
+      let sumSq = 0;
+      for (let i = 0; i < timeBuf.length; i++) {
+        const v = (timeBuf[i] - 128) / 128;
+        const av = Math.abs(v);
+        if (av > peak) peak = av;
+        sumSq += v * v;
+      }
+      rms = Math.sqrt(sumSq / timeBuf.length);
+      db = rms > 0.0001 ? Math.max(-60, Math.round(20 * Math.log10(rms))) : -60;
+      pct = Math.max(0, Math.min(100, Math.round((db + 60) * (100 / 54))));
+      _spkEnergy.lastRms = rms;
+      _spkEnergy.lastDb = db;
+      _spkEnergy.totalFrames++;
+      if (rms > _spkEnergy.maxRms) _spkEnergy.maxRms = rms;
+      if (peak > _spkEnergy.maxPeak) _spkEnergy.maxPeak = peak;
+      const isVoice = (rms >= _SPK_SILENCE_RMS_THRESHOLD || peak >= _SPK_SILENCE_PEAK_THRESHOLD);
+      if (isVoice) {
+        _spkEnergy.speechFrames++;
+        _spkOxirgiNutqVaqt = Date.now();
+      }
+      _spkEnergy.analyser.getByteFrequencyData(freqBuf);
+      const step = Math.max(1, Math.floor(freqBuf.length / 18));
+      for (let b = 0; b < 12; b++) {
+        const el = document.getElementById('spk-bar-' + b);
+        if (el) {
+          const val = freqBuf[Math.min(freqBuf.length - 1, b * step + 2)] || 0;
+          const hPx = isVoice ? Math.max(8, Math.round((val / 255) * 40)) : 5;
+          el.style.height = hPx + 'px';
+          el.style.background = isVoice ? '#10b981' : '#94a3b8';
+        }
+      }
+    } else {
+      for (let b = 0; b < 12; b++) {
+        const el = document.getElementById('spk-bar-' + b);
+        if (el) { el.style.height = '5px'; el.style.background = '#94a3b8'; }
+      }
+    }
+    const dbFill = document.getElementById('spk-db-fill');
+    const dbTxt = document.getElementById('spk-db-txt');
+    if (dbFill) {
+      dbFill.style.width = pct + '%';
+      dbFill.style.background = (rms >= _SPK_SILENCE_RMS_THRESHOLD || peak >= _SPK_SILENCE_PEAK_THRESHOLD) ? 'var(--success)' : 'var(--text-muted)';
+    }
+    if (dbTxt) {
+      dbTxt.textContent = (rms >= _SPK_SILENCE_RMS_THRESHOLD || peak >= _SPK_SILENCE_PEAK_THRESHOLD)
+        ? `🟢 Ovoz aniqlanmoqda (${db} dBFS)`
+        : `🎙️ Jimlik (${db} dBFS) — mikrofonga aniq gapiring...`;
+    }
+  }, 80);
+}
+
+function _spkEnergySnapshot(){
+  const durSec = _spkEnergy.startMs ? Math.max(0, Number(((Date.now() - _spkEnergy.startMs) / 1000).toFixed(1))) : 0;
+  const hasVoiceEnergy = !_spkEnergy.hasAnalyser
+    ? true
+    : (_spkEnergy.speechFrames >= _SPK_MIN_ACTIVE_FRAMES && (_spkEnergy.maxRms >= _SPK_SILENCE_RMS_THRESHOLD || _spkEnergy.maxPeak >= _SPK_SILENCE_PEAK_THRESHOLD));
+  return {
+    hasAnalyser: _spkEnergy.hasAnalyser,
+    maxRms: Number(_spkEnergy.maxRms.toFixed(4)),
+    maxPeak: Number(_spkEnergy.maxPeak.toFixed(4)),
+    speechFrames: _spkEnergy.speechFrames,
+    totalFrames: _spkEnergy.totalFrames,
+    durSec: durSec,
+    hasVoiceEnergy: hasVoiceEnergy
+  };
+}
 
 function mikStreamFaolmi(){
   return !!(_globalMicStream && _globalMicStream.active && _globalMicStream.getAudioTracks().some(t => t.readyState === 'live'));
@@ -12070,6 +12273,7 @@ function mikStreamOlish(cb, errCb){
 function mikToxtatSeans(){
   if (_mikAnimId) { cancelAnimationFrame(_mikAnimId); _mikAnimId = null; }
   if (_spkWaveTimer) { clearInterval(_spkWaveTimer); _spkWaveTimer = null; }
+  _spkEnergyStop();
   if (_mikR) {
     try { _mikR.onend = null; _mikR.onerror = null; _mikR.stop(); } catch(e){}
     _mikR = null;
@@ -12171,6 +12375,7 @@ function gapirOvozYozishniBoshla(onStopCallback){
     .then(function(stream){
       _recStreamOwn = stream;
       _mikRuxsatHolat = 'tayyor';
+      _spkEnergyStart(stream, false);
       const mime = _mediaRecorderMime();
       let mr;
       try {
@@ -12249,29 +12454,17 @@ let _spkBarchaVariantlar = [];
 let _spkOxirgiNutqVaqt = 0;
 
 function gapirJonliTolqinAnimatsiya(){
-  if (_spkWaveTimer) clearInterval(_spkWaveTimer);
-  _spkWaveTimer = setInterval(function(){
-    const faol = (O && O.holat === 'tinglanyapti') || (_modalSpk && _modalSpk.holat === 'tinglanyapti') || (_loopHolat && _loopHolat.shadowHolat === 'mikrofon');
-    if (!faol) {
-      clearInterval(_spkWaveTimer);
-      _spkWaveTimer = null;
-      return;
-    }
-    const nutqBor = (Date.now() - _spkOxirgiNutqVaqt) < 900;
-    for (let b = 0; b < 12; b++) {
-      const base = nutqBor ? (18 + Math.floor(Math.random() * 26)) : (7 + Math.floor(Math.random() * 8));
-      const el = document.getElementById('spk-bar-' + b);
-      if (el) {
-        el.style.height = base + 'px';
-        el.style.background = nutqBor ? '#10b981' : '#38bdf8';
-      }
-    }
-    const db = nutqBor ? Math.min(96, 58 + Math.floor(Math.random() * 34)) : (20 + Math.floor(Math.random() * 10));
-    const dbFill = document.getElementById('spk-db-fill');
-    const dbTxt = document.getElementById('spk-db-txt');
-    if (dbFill) dbFill.style.width = db + '%';
-    if (dbTxt) dbTxt.textContent = nutqBor ? `🟢 Ovoz eshitilmoqda (${db} dB)` : `🎙️ Mikrofon sizni tinglamoqda...`;
-  }, 110);
+  // Real Web Audio API AnalyserNode (_spkEnergyStart) drives all live bars & dBFS meter.
+  // Keep idle bars at silent baseline until live audio energy exceeds threshold.
+  if (_spkWaveTimer) { clearInterval(_spkWaveTimer); _spkWaveTimer = null; }
+  for (let b = 0; b < 12; b++) {
+    const el = document.getElementById('spk-bar-' + b);
+    if (el) { el.style.height = '5px'; el.style.background = '#94a3b8'; }
+  }
+  const dbFill = document.getElementById('spk-db-fill');
+  const dbTxt = document.getElementById('spk-db-txt');
+  if (dbFill) { dbFill.style.width = '0%'; dbFill.style.background = 'var(--text-muted)'; }
+  if (dbTxt) dbTxt.textContent = "🎙️ Jimlik (-60 dBFS) — mikrofonga aniq gapiring...";
 }
 
 function mikBoshla(){
@@ -12289,29 +12482,55 @@ function mikBoshla(){
   _spkConfList = [];
   _spkRecStartMs = Date.now();
   _spkRecDurSec = 0;
-  _spkOxirgiNutqVaqt = Date.now();
+  _spkOxirgiNutqVaqt = 0;
+  _spkEnergyReset();
+
+  // 4. Unsupported browser protection — NEVER give fake green evaluation!
+  if (!R) {
+    O.javoblandi = false;
+    O.holat = 'qollamaydi';
+    gapirChiz();
+    return;
+  }
+
+  O.javoblandi = false;
   O.holat = 'tinglanyapti';
   O.jonliMatn = '';
   O.offlineRecorded = false;
+  O.silenceFailed = false;
   gapirChiz();
   gapirJonliTolqinAnimatsiya();
-  const recPromise = gapirOvozYozishniBoshla();
 
-  if (!R) {
-    // Oflayn / Safari MediaRecorder-only rejimi — xatosiz ishlaydi!
-    recPromise.then(ok => {
-      if (!ok && O.holat === 'tinglanyapti') {
-        O.holat = _mikRuxsatHolat === 'xato' ? 'ruxsat' : 'qollamaydi';
-        gapirChiz();
-      }
-    });
-    return;
-  }
+  // Start real MediaRecorder + AudioContext/AnalyserNode RMS energy monitoring
+  const recPromise = gapirOvozYozishniBoshla();
+  recPromise.then(ok => {
+    if (!ok && _mikRuxsatHolat === 'xato' && O.holat === 'tinglanyapti') {
+      mikToxtatSeans();
+      O.holat = 'ruxsat';
+      gapirChiz();
+    } else if (!ok && O.holat === 'tinglanyapti' && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(st => {
+        if (O.holat === 'tinglanyapti') _spkEnergyStart(st, true);
+        else { try { st.getTracks().forEach(t => t.stop()); } catch(e){} }
+      }).catch(err => {
+        const n = err && err.name;
+        if (n === 'NotAllowedError' || n === 'SecurityError') {
+          _mikRuxsatHolat = 'xato';
+          mikToxtatSeans();
+          O.holat = 'ruxsat';
+          gapirChiz();
+        }
+      });
+    }
+  });
 
   let r;
   try {
     r = new R();
   } catch(e) {
+    mikToxtatSeans();
+    O.holat = 'qollamaydi';
+    gapirChiz();
     return;
   }
   _mikR = r;
@@ -12324,7 +12543,6 @@ function mikBoshla(){
 
   r.onstart = function(){
     _mikRuxsatHolat = 'tayyor';
-    _spkOxirgiNutqVaqt = Date.now();
   };
 
   r.onspeechstart = function(){
@@ -12370,18 +12588,25 @@ function mikBoshla(){
   r.onerror = function(e){
     if (yakunlandi) return;
     const errCode = e && e.error;
-    // Oflayn (network) holatda MediaRecorder yozishni to'xtatmaymiz — foydalanuvchi Clara bilan taqqoslay oladi!
-    if ((errCode === 'no-speech' || errCode === 'aborted' || errCode === 'network') && !_spkFoydalanuvchiToxtatdi && O.holat === 'tinglanyapti') {
-      const jonliEl = document.getElementById('gapir-jonli-matn');
-      if (errCode === 'network' && jonliEl) {
-        jonliEl.innerHTML = `📴 Oflayn ovoz yozish faol — gapirib bo'lgach «⏹️ To'xtatish» tugmasini bosing va Clara bilan solishtiring.`;
-      }
+    if ((errCode === 'no-speech' || errCode === 'aborted') && !_spkFoydalanuvchiToxtatdi && O.holat === 'tinglanyapti') {
       return;
     }
     if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
       _mikRuxsatHolat = 'xato';
       mikToxtatSeans();
       O.holat = 'ruxsat';
+      gapirChiz();
+      return;
+    }
+    if (errCode === 'audio-capture') {
+      mikToxtatSeans();
+      O.holat = 'mikrofon';
+      gapirChiz();
+      return;
+    }
+    if (errCode === 'network') {
+      mikToxtatSeans();
+      O.holat = 'tarmoq';
       gapirChiz();
     }
   };
@@ -12394,61 +12619,47 @@ function mikBoshla(){
       O.jonliMatn = _spkCommittedMatn;
     }
     if (!_spkFoydalanuvchiToxtatdi && O.holat === 'tinglanyapti') {
-      // Agar oflayn bo'lib MediaRecorder ishlab turgan bo'lsa, yozishni davom ettiramiz
-      if (_mediaRecorder && _mediaRecorder.state === 'recording') return;
       try {
         r.start();
         return;
       } catch(e){}
     }
-    if (O.jonliMatn && O.jonliMatn.trim().length > 0) {
-      yakunlandi = true;
-      _spkRecDurSec = _spkRecStartMs ? Math.max(0.6, Number(((Date.now() - _spkRecStartMs) / 1000).toFixed(1))) : 0;
-      mikToxtatSeans();
-      gapirBahoKo_pVariant([O.jonliMatn, ..._spkBarchaVariantlar]);
-      return;
-    }
+    yakunlandi = true;
+    const energySnap = _spkEnergySnapshot();
+    _spkRecDurSec = _spkRecStartMs ? Math.max(0.4, Number(((Date.now() - _spkRecStartMs) / 1000).toFixed(1))) : 0;
     mikToxtatSeans();
-    if (O.holat === 'tinglanyapti') {
-      O.holat = 'jim';
-      gapirChiz();
+    if (O.jonliMatn && O.jonliMatn.trim().length > 0) {
+      gapirBahoKo_pVariant([O.jonliMatn, ..._spkBarchaVariantlar], { fromMic: true, energy: energySnap });
+    } else {
+      gapirBahoKo_pVariant([''], { fromMic: true, energy: energySnap });
     }
   };
 
   try {
     r.start();
   } catch(e) {
-    // MediaRecorder oflayn ishlashda davom etadi
+    mikToxtatSeans();
+    O.holat = 'xato';
+    gapirChiz();
   }
 }
 
 function mikToxtatVaTekshir(){
   _spkFoydalanuvchiToxtatdi = true;
   clearTimeout(_spkSilenceTimer);
-  _spkRecDurSec = _spkRecStartMs ? Math.max(0.6, Number(((Date.now() - _spkRecStartMs) / 1000).toFixed(1))) : 0;
+  const energySnap = _spkEnergySnapshot();
+  _spkRecDurSec = _spkRecStartMs ? Math.max(0.4, Number(((Date.now() - _spkRecStartMs) / 1000).toFixed(1))) : 0;
   const inpEl = document.getElementById('gapir-manual-input');
   const qoldaMatn = inpEl && inpEl.value ? inpEl.value.trim() : '';
-  const jamiMatn = (qoldaMatn || O.jonliMatn || [_spkCommittedMatn.trim(), _spkSessionMatn.trim()].filter(Boolean).join(' ')).trim();
-  const hadRecording = !!(_mediaRecorder && _mediaRecorder.state === 'recording') || _ovozChunks.length > 0 || !!_oxirgiOvozUrl;
+  const sttMatn = (O.jonliMatn || [_spkCommittedMatn.trim(), _spkSessionMatn.trim()].filter(Boolean).join(' ')).trim();
+  const isManualOverride = !!(qoldaMatn && qoldaMatn !== sttMatn);
+  const jamiMatn = (qoldaMatn || sttMatn).trim();
   mikToxtatSeans();
-  if (jamiMatn) {
-    gapirBahoKo_pVariant([jamiMatn, ..._spkBarchaVariantlar]);
-  } else if (hadRecording) {
-    // Oflayn ovoz yozish rejimi: Clara (Namuna) + Mening ovozim yonma-yon chiqadi!
-    O.holat = '';
-    O.javoblandi = true;
-    O.offlineRecorded = true;
-    O.foiz = null;
-    spkJavobOchiq = true;
-    O.togri++;
-    O.xp += 5;
-    xpQoshish(5, 'oyin');
-    amaliyotQaydEt(O.daraja || 'A1', 'speaking');
-    setTimeout(() => gapirChiz(), 180);
-  } else {
-    O.holat = 'jim';
-    gapirChiz();
-  }
+  // ZERO-SCORE SILENCE GATE: NEVER auto-pass empty recordings!
+  gapirBahoKo_pVariant([jamiMatn, ..._spkBarchaVariantlar], {
+    fromMic: !isManualOverride,
+    energy: energySnap
+  });
 }
 
 /* Qisqartmalar, omonim talaffuzlar va raqamlarni normallashtirish */
@@ -12486,8 +12697,8 @@ const TALAFUZ_OMONIMLAR = {
 
 function sozlarTozala(s){
   let t=String(s || '').toLowerCase().replace(/[’‘`]/g,"'");
-  t=t.replace(/wanna\b/g,'want to').replace(/gonna\b/g,'going to').replace(/gotta\b/g,'got to');
-  t=t.replace(/cannot\b/g,'can not').replace(/won't\b/g,'will not').replace(/shan't\b/g,'shall not');
+  t=t.replace(/\bwanna\b/g,'want to').replace(/\bgonna\b/g,'going to').replace(/\bgotta\b/g,'got to');
+  t=t.replace(/\blet's\b/g,'let us').replace(/\bcannot\b/g,'can not').replace(/\bcan't\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/\bshan't\b/g,'shall not');
   t=t.replace(/n't\b/g,' not').replace(/'re\b/g,' are').replace(/'m\b/g,' am').replace(/'ll\b/g,' will').replace(/'ve\b/g,' have').replace(/'d\b/g,' would').replace(/'s\b/g,' is');
   return t.replace(/[^a-z0-9' ]/g,' ').replace(/'/g,'').split(/\s+/).filter(Boolean).map(w => RAQAM_SOZ[w] || w);
 }
@@ -12526,164 +12737,318 @@ function _levMasofa(a, b){
   return dp[m][n];
 }
 
-function sozMosmi(targetW, spokenList){
-  if (!targetW) return true;
-  if (spokenList.includes(targetW)) return true;
-  const omonimlar = TALAFUZ_OMONIMLAR[targetW] || [];
-  if (omonimlar.some(o => spokenList.includes(o))) return true;
-  const fTarget = _fonetikKod(targetW);
-  return spokenList.some(sw => {
-    if (!sw) return false;
-    if (sw === targetW) return true;
-    if (fTarget && fTarget.length >= 2 && _fonetikKod(sw) === fTarget) return true;
-    if (targetW.length >= 3 && sw.length >= 3 && (sw.slice(0, 3) === targetW.slice(0, 3) || targetW.includes(sw) || sw.includes(targetW))) return true;
-    const d = _levMasofa(targetW, sw);
-    if (targetW.length <= 4 && d <= 1) return true;
-    if (targetW.length > 4 && d <= 2) return true;
-    if (targetW.length >= 8 && d <= 3) return true;
-    return false;
-  });
+/* =========================================================================
+   HONEST WORD-BY-WORD & SENTENCE-BY-SENTENCE DIFF ENGINE
+   - Levenshtein similarity >= 0.80 -> 'exact' (Green .togri-soz)
+   - Levenshtein similarity 0.50–0.79 -> 'near' (Yellow .yaqin-soz)
+   - < 0.50 or omitted -> 'miss' (Red .xato-soz)
+   ========================================================================= */
+function _spkWordSim(a, b){
+  if (!a || !b) return 0;
+  if (a === b) return 1;
+  const om = TALAFUZ_OMONIMLAR[a] || [];
+  if (om.includes(b)) return 1;
+  const maxL = Math.max(a.length, b.length);
+  if (!maxL) return 0;
+  return 1 - (_levMasofa(a, b) / maxL);
 }
 
-function gapirBahoKo_pVariant(variantlar){
-  const h = sozlarTozala(O.en);
-  let engYaxshiMos = -1;
-  let engYaxshiMatn = variantlar[0] || '';
-  let engYaxshiTahlil = [];
-  let engYaxshiSpoken = [];
+function sozMosmi(targetW, spokenList){
+  if (!targetW) return false;
+  if (!Array.isArray(spokenList) || !spokenList.length) return false;
+  return spokenList.some(sw => _spkWordSim(targetW, sw) >= 0.80);
+}
 
-  // Honest comparison: evaluate each distinct transcript candidate cleanly (no inflated merging!)
-  const cleanCandidates = variantlar.map(v => String(v || '').trim()).filter(Boolean);
-  if (!cleanCandidates.length) cleanCandidates.push('');
+function spkDiffEvaluate(targetText, spokenText){
+  const rawTarget = String(targetText || '').trim();
+  const rawSpoken = String(spokenText || '').trim();
 
-  cleanCandidates.forEach((v) => {
-    const a = sozlarTozala(v);
-    const tahlil = h.map(w => sozMosmi(w, a));
-    const mosSoni = tahlil.filter(Boolean).length;
-    if (mosSoni > engYaxshiMos) {
-      engYaxshiMos = mosSoni;
-      engYaxshiMatn = v;
-      engYaxshiTahlil = tahlil;
-      engYaxshiSpoken = a;
-    }
+  // Split into sentences preserving punctuation
+  const rawSentences = (rawTarget.match(/[^.!?]+[.!?]*/g) || [rawTarget])
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  // Build flat display-word table with sentence index + normalized expanded token slice
+  const displayWords = [];
+  const targetTokens = [];
+  rawSentences.forEach((sent, sIdx) => {
+    const parts = sent.split(/\s+/).filter(Boolean);
+    parts.forEach(rawW => {
+      const cleanW = rawW.replace(/[^a-zA-Z0-9']/g, '');
+      const subToks = sozlarTozala(rawW);
+      const startTok = targetTokens.length;
+      subToks.forEach(tk => targetTokens.push(tk));
+      displayWords.push({
+        raw: rawW,
+        clean: cleanW,
+        sIdx: sIdx,
+        startTok: startTok,
+        tokCount: subToks.length,
+        isWord: !!(cleanW && subToks.length)
+      });
+    });
   });
 
-  const jami = h.length || 1;
-  const aniqFoiz = Math.round((Math.max(0, engYaxshiMos) / jami) * 100);
-  const ortiqcha = engYaxshiSpoken.filter(sw => sw.length >= 2 && !h.some(tw => sozMosmi(tw, [sw])));
+  const spokenTokens = sozlarTozala(rawSpoken);
+  const M = targetTokens.length;
+  const N = spokenTokens.length;
 
-  // Honest Keyword + Core Structure Coverage Evaluation
+  // Order-preserving Needleman-Wunsch sequence alignment
+  const tokenAligned = new Array(M);
+  if (M > 0 && N > 0) {
+    const dp = Array.from({ length: M + 1 }, () => new Float32Array(N + 1));
+    const bt = Array.from({ length: M + 1 }, () => new Uint8Array(N + 1)); // 1=diag, 2=up(omit target), 3=left(extra spoken)
+    const GAP = -1.0;
+    for (let i = 1; i <= M; i++) { dp[i][0] = i * GAP; bt[i][0] = 2; }
+    for (let j = 1; j <= N; j++) { dp[0][j] = j * GAP; bt[0][j] = 3; }
+
+    for (let i = 1; i <= M; i++) {
+      for (let j = 1; j <= N; j++) {
+        const sim = _spkWordSim(targetTokens[i - 1], spokenTokens[j - 1]);
+        const subScore = sim >= 0.80 ? 3.0 : (sim >= 0.50 ? (1.15 + sim) : -2.2);
+        const sDiag = dp[i - 1][j - 1] + subScore;
+        const sUp = dp[i - 1][j] + GAP;
+        const sLeft = dp[i][j - 1] + GAP;
+        if (sDiag >= sUp && sDiag >= sLeft) {
+          dp[i][j] = sDiag; bt[i][j] = 1;
+        } else if (sUp >= sLeft) {
+          dp[i][j] = sUp; bt[i][j] = 2;
+        } else {
+          dp[i][j] = sLeft; bt[i][j] = 3;
+        }
+      }
+    }
+
+    let i = M, j = N;
+    while (i > 0 || j > 0) {
+      const dir = bt[i][j];
+      if (i > 0 && j > 0 && dir === 1) {
+        const sim = _spkWordSim(targetTokens[i - 1], spokenTokens[j - 1]);
+        const status = sim >= 0.80 ? 'exact' : (sim >= 0.50 ? 'near' : 'miss');
+        tokenAligned[i - 1] = { target: targetTokens[i - 1], spoken: spokenTokens[j - 1], sim, status };
+        i--; j--;
+      } else if (i > 0 && (j === 0 || dir === 2)) {
+        tokenAligned[i - 1] = { target: targetTokens[i - 1], spoken: '', sim: 0, status: 'miss' };
+        i--;
+      } else {
+        j--;
+      }
+    }
+  } else {
+    for (let i = 0; i < M; i++) {
+      tokenAligned[i] = { target: targetTokens[i], spoken: '', sim: 0, status: 'miss' };
+    }
+  }
+
+  // Collapse expanded token statuses back onto display words
+  let totalWords = 0, exactCount = 0, nearCount = 0, missCount = 0;
+  const wordItems = displayWords.map(dw => {
+    if (!dw.isWord) return Object.assign({}, dw, { status: 'punct', sim: 1, heard: '' });
+    totalWords++;
+    const slice = tokenAligned.slice(dw.startTok, dw.startTok + dw.tokCount);
+    const allExact = slice.length > 0 && slice.every(x => x && x.status === 'exact');
+    const anyMatch = slice.some(x => x && (x.status === 'exact' || x.status === 'near'));
+    const minSim = slice.length ? Math.min(...slice.map(x => x ? x.sim : 0)) : 0;
+    const heard = slice.map(x => (x && x.spoken) || '').filter(Boolean).join(' ');
+    let status = 'miss';
+    if (allExact) { status = 'exact'; exactCount++; }
+    else if (anyMatch && slice.every(x => x && x.status !== 'miss')) { status = 'near'; nearCount++; }
+    else if (anyMatch && dw.tokCount === 1) { status = 'near'; nearCount++; }
+    else { status = 'miss'; missCount++; }
+    return Object.assign({}, dw, { status, sim: Number(minSim.toFixed(2)), heard });
+  });
+
+  // Sentence-by-sentence breakdown (detect completely skipped or partially omitted sentences)
+  const sentences = rawSentences.map((text, sIdx) => {
+    const sw = wordItems.filter(w => w.sIdx === sIdx && w.isWord);
+    const sExact = sw.filter(w => w.status === 'exact').length;
+    const sNear = sw.filter(w => w.status === 'near').length;
+    const sMissed = sw.filter(w => w.status === 'miss');
+    const completelyMissed = sw.length > 0 && sExact === 0 && sNear === 0;
+    const partiallyMissed = sw.length > 0 && !completelyMissed && sMissed.length > 0;
+    return {
+      text: text,
+      total: sw.length,
+      exact: sExact,
+      near: sNear,
+      missedCount: sMissed.length,
+      missedWords: sMissed.map(w => w.clean || w.raw),
+      completelyMissed: completelyMissed,
+      partiallyMissed: partiallyMissed
+    };
+  });
+
+  const missedSentences = sentences.filter(s => s.completelyMissed || s.partiallyMissed);
+  const missedWords = wordItems.filter(w => w.isWord && w.status === 'miss');
+  const nearWords = wordItems.filter(w => w.isWord && w.status === 'near');
+  const accuracyPct = totalWords > 0 ? Math.round((exactCount / totalWords) * 100) : 0;
+
+  return {
+    targetText: rawTarget,
+    spokenText: rawSpoken,
+    spokenTokens: spokenTokens,
+    targetTokens: targetTokens,
+    tokenAligned: tokenAligned,
+    wordItems: wordItems,
+    totalWords: totalWords,
+    exactCount: exactCount,
+    nearCount: nearCount,
+    missCount: missCount,
+    accuracyPct: accuracyPct,
+    sentences: sentences,
+    missedSentences: missedSentences,
+    missedWords: missedWords,
+    nearWords: nearWords
+  };
+}
+
+function spkMissedFeedbackHTML(diff, silenceFailed){
+  if (!diff) return '';
+  if (!silenceFailed && !diff.missedSentences.length && !diff.missedWords.length && !diff.nearWords.length) return '';
+
+  const sentRows = (diff.missedSentences || []).map(s => {
+    if (s.completelyMissed) {
+      return `<div class="spk-missed-sent">❌ <strong>Aytilmagan gap:</strong> «${akEsc(s.text)}» <span style="color:var(--danger-text);font-weight:700;">(${s.missedCount} ta so'z qolib ketdi)</span></div>`;
+    }
+    return `<div class="spk-missed-sent">⚠️ <strong>To'liq aytilmagan gap:</strong> «${akEsc(s.text)}» <span style="color:var(--danger-text);font-weight:700;">(${s.missedCount} ta so'z qolib ketdi: ${akEsc(s.missedWords.join(', '))})</span></div>`;
+  }).join('');
+
+  const missedChips = (diff.missedWords || []).slice(0, 14).map(w => {
+    const clean = (w.clean || w.raw).replace(/'/g, "\\'");
+    return `<button type="button" class="spk-missed-chip" onclick="gapirtir('${clean}', TTS_SPEED_PRESETS.slow, 'female_mature')" title="British talaffuzini eshitish">🔊 ${akEsc(w.clean || w.raw)}</button>`;
+  }).join('');
+
+  const nearChips = (diff.nearWords || []).slice(0, 12).map(w => {
+    const clean = (w.clean || w.raw).replace(/'/g, "\\'");
+    return `<button type="button" class="spk-missed-chip near" onclick="gapirtir('${clean}', TTS_SPEED_PRESETS.slow, 'female_mature')" title="To'g'ri British talaffuzini eshitish">🔊 ${akEsc(w.clean || w.raw)}${w.heard ? ` <small style="opacity:0.8;">(eshitildi: ${akEsc(w.heard)})</small>` : ''}</button>`;
+  }).join('');
+
+  return `
+    <div class="spk-missed-box">
+      <div class="spk-missed-title">${silenceFailed ? '❌ Aytilmagan matn (0% — ovoz yoki nutq aniqlanmadi):' : '❌ Aytilmagan gaplar va so\'zlar tahlili:'}</div>
+      ${sentRows}
+      ${missedChips ? `<div style="margin-top:8px;font-size:12px;font-weight:700;color:var(--danger-text);">🔴 Aytilmagan so'zlar (bosing — Claradan eshiting):</div><div class="spk-missed-chips">${missedChips}</div>` : ''}
+      ${nearChips ? `<div style="margin-top:8px;font-size:12px;font-weight:700;color:var(--warning-text);">🟡 Talaffuzda noaniqlik (bosing — to'g'ri talaffuz):</div><div class="spk-missed-chips">${nearChips}</div>` : ''}
+    </div>`;
+}
+
+function gapirBahoKo_pVariant(variantlar, opts){
+  const cfg = opts || {};
+  const fromMic = !!cfg.fromMic;
+  const energy = cfg.energy || null;
+
+  const cleanCandidates = (Array.isArray(variantlar) ? variantlar : [variantlar])
+    .map(v => String(v || '').trim())
+    .filter(Boolean);
+
+  // Pick best honest candidate by exact word accuracy (then exact+near)
+  let bestDiff = null;
+  if (cleanCandidates.length) {
+    cleanCandidates.forEach(cand => {
+      const d = spkDiffEvaluate(O.en, cand);
+      if (!bestDiff || d.accuracyPct > bestDiff.accuracyPct || (d.accuracyPct === bestDiff.accuracyPct && d.nearCount > bestDiff.nearCount)) {
+        bestDiff = d;
+      }
+    });
+  } else {
+    bestDiff = spkDiffEvaluate(O.en, '');
+  }
+
+  // 1. STRICT ZERO-SCORE SILENCE GATE
+  const emptyTranscript = !bestDiff.spokenText || bestDiff.spokenTokens.length === 0;
+  const noMicEnergy = fromMic && energy && energy.hasAnalyser && !energy.hasVoiceEnergy;
+  const silenceFailed = emptyTranscript || noMicEnergy;
+
+  if (silenceFailed) {
+    bestDiff = spkDiffEvaluate(O.en, '');
+  }
+
+  const engYaxshiMatn = silenceFailed ? '' : bestDiff.spokenText;
+  const engYaxshiSpoken = silenceFailed ? [] : bestDiff.spokenTokens;
+  const h = bestDiff.targetTokens;
+  const jami = bestDiff.totalWords || 1;
+  const aniqFoiz = silenceFailed ? 0 : bestDiff.accuracyPct;
+  const ortiqcha = silenceFailed ? [] : engYaxshiSpoken.filter(sw => sw.length >= 2 && !h.some(tw => _spkWordSim(tw, sw) >= 0.50));
+
+  // Keyword coverage
   const kwList = (O.kalit && O.kalit.length) ? O.kalit : h.filter(w => w.length >= 4).slice(0, 3);
-  const kwMatched = kwList.filter(kw => {
+  const kwMatched = silenceFailed ? [] : kwList.filter(kw => {
     const kwToks = sozlarTozala(kw);
     return kwToks.length > 0 && kwToks.every(kt => sozMosmi(kt, engYaxshiSpoken));
   });
   const kwMissing = kwList.filter(kw => !kwMatched.includes(kw));
 
-  const targetTrim = String(O.en || '').trim();
-  const expectsQuestion = targetTrim.endsWith('?');
-  const userRawLower = String(engYaxshiMatn || '').trim().toLowerCase();
-  const hasQuestionCue = /^(what|where|when|why|who|how|could|can|do|does|did|is|are|was|were|would|have|has)\b/.test(userRawLower) || userRawLower.endsWith('?');
-  const structChecks = [];
-  structChecks.push({
-    ok: engYaxshiSpoken.length >= Math.max(2, Math.floor(h.length * 0.55)),
-    label: engYaxshiSpoken.length >= Math.max(2, Math.floor(h.length * 0.55)) ? "To'liq gap uzunligi" : "Gap juda qisqa"
-  });
-  if (expectsQuestion) {
-    structChecks.push({
-      ok: hasQuestionCue,
-      label: hasQuestionCue ? "Savol strukturasi saqlangan" : "Savol boshlanishi (Wh-/Could/Do...) yetishmaydi"
-    });
-  } else {
-    const coreAnchors = ['would like','have been','could you','prefer','depends on','delayed','will','should','must','going to','used to','if'];
-    const anchor = coreAnchors.find(a => targetTrim.toLowerCase().includes(a));
-    if (anchor) {
-      const anchorOk = sozlarTozala(anchor).every(t => sozMosmi(t, engYaxshiSpoken));
-      structChecks.push({
-        ok: anchorOk,
-        label: anchorOk ? `Asosiy qolip («${anchor}») to'g'ri` : `Asosiy qolip («${anchor}») tushib qolgan`
-      });
-    } else {
-      structChecks.push({
-        ok: engYaxshiMos >= Math.ceil(jami * 0.6),
-        label: engYaxshiMos >= Math.ceil(jami * 0.6) ? "Asosiy ma'no strukturasi aniq" : "Asosiy gap tuzilmasini namunaga solishtiring"
-      });
-    }
+  // 4-metric honest breakdown (ALL 0 on silence; overall accuracy strictly faithful to word-by-word diff!)
+  let clarityScore = 0, fluencyScore = 0, completenessScore = 0, wpm = 0;
+  const durSec = _spkRecDurSec > 0 ? _spkRecDurSec : (engYaxshiSpoken.length ? Math.max(1.0, engYaxshiSpoken.length * 0.48) : 0);
+
+  if (!silenceFailed) {
+    const confAvg = _spkConfList.length
+      ? Math.round((_spkConfList.reduce((s, v) => s + v, 0) / _spkConfList.length) * 100)
+      : aniqFoiz;
+    clarityScore = Math.max(0, Math.min(100, Math.round(confAvg * 0.45 + aniqFoiz * 0.55)));
+    wpm = durSec > 0 ? Math.round((engYaxshiSpoken.length / Math.max(0.5, durSec)) * 60) : 0;
+    const idealMin = (O.daraja === 'A1') ? 80 : ((O.daraja === 'A2' || O.daraja === 'B1') ? 100 : 115);
+    const idealMax = (O.daraja === 'A1') ? 140 : ((O.daraja === 'A2' || O.daraja === 'B1') ? 160 : 180);
+    if (wpm < idealMin) fluencyScore = Math.max(20, Math.round((wpm / idealMin) * 100));
+    else if (wpm > idealMax) fluencyScore = Math.max(50, Math.round(100 - ((wpm - idealMax) * 0.5)));
+    else fluencyScore = 100;
+    const coveredWords = bestDiff.exactCount + Math.round(bestDiff.nearCount * 0.5);
+    completenessScore = Math.max(0, Math.min(100, Math.round((coveredWords / jami) * 100)));
   }
 
-  // 4-mezonli $0 baholash: So'z aniqligi (45%), Talaffuz tiniqligi (20%), Ravonlik / WPM (20%), To'liqlik (15%)
-  const exactMatches = h.filter(w => engYaxshiSpoken.includes(w)).length;
-  const exactRatio = Math.round((exactMatches / jami) * 100);
-  const confAvg = _spkConfList.length
-    ? Math.round((_spkConfList.reduce((s, v) => s + v, 0) / _spkConfList.length) * 100)
-    : exactRatio;
-  const clarityScore = Math.max(0, Math.min(100, Math.round(confAvg * 0.55 + exactRatio * 0.45)));
-
-  const durSec = _spkRecDurSec > 0 ? _spkRecDurSec : Math.max(1.2, engYaxshiSpoken.length * 0.48);
-  const wpm = Math.round((engYaxshiSpoken.length / Math.max(0.5, durSec)) * 60);
-  const idealMin = (O.daraja === 'A1') ? 80 : ((O.daraja === 'A2' || O.daraja === 'B1') ? 100 : 115);
-  const idealMax = (O.daraja === 'A1') ? 140 : ((O.daraja === 'A2' || O.daraja === 'B1') ? 160 : 180);
-  let fluencyScore = 100;
-  if (!engYaxshiSpoken.length) fluencyScore = 0;
-  else if (wpm < idealMin) fluencyScore = Math.max(35, Math.round((wpm / idealMin) * 100));
-  else if (wpm > idealMax) fluencyScore = Math.max(55, Math.round(100 - ((wpm - idealMax) * 0.5)));
-
-  const lenRatio = Math.min(1, engYaxshiSpoken.length / jami);
-  const kwRatio = kwList.length ? (kwMatched.length / kwList.length) : lenRatio;
-  const completenessScore = Math.round((lenRatio * 0.55 + kwRatio * 0.45) * 100);
-  const weightedTotal = Math.max(0, Math.min(100, Math.round(
-    aniqFoiz * 0.45 + clarityScore * 0.20 + fluencyScore * 0.20 + completenessScore * 0.15
-  )));
-
   O.fourMetrics = {
-    total: weightedTotal,
+    total: aniqFoiz,
     wordAcc: aniqFoiz,
     clarity: clarityScore,
     fluency: fluencyScore,
     completeness: completenessScore,
     wpm: wpm,
-    durSec: Number(durSec.toFixed(1))
+    durSec: Number(durSec.toFixed(1)),
+    maxRms: energy ? energy.maxRms : null
   };
+  O.diffResult = bestDiff;
+  O.silenceFailed = silenceFailed;
+  O.offlineRecorded = false;
   O.kwEval = { matched: kwMatched, missing: kwMissing, total: kwList.length };
-  O.structEval = { checks: structChecks, okCount: structChecks.filter(c => c.ok).length, total: structChecks.length };
   O.builderText = engYaxshiMatn;
-  O.foiz = weightedTotal;
+  O.foiz = aniqFoiz;
   O.eshitildi = engYaxshiMatn;
-  O.sozTahlil = engYaxshiTahlil;
+  O.sozTahlil = bestDiff.tokenAligned.map(x => x ? x.status : 'miss');
   O.ortiqchaSozlar = ortiqcha.slice(0, 6);
   O.holat = '';
   O.javoblandi = true;
   spkJavobOchiq = true;
 
-  if (O.foiz >= 70) {
+  // STRICT >= 70% PASS GATE: 0 XP and NOT completed if silent or < 70%!
+  if (!silenceFailed && aniqFoiz >= 70) {
     ovozEfekt('togri');
     O.togri++;
-    const mukofot = O.foiz >= 95 ? 10 : 7;
+    const mukofot = aniqFoiz >= 95 ? 10 : 7;
     O.xp += mukofot;
     xpQoshish(mukofot, 'oyin');
     kunlikQayd(0, 1, 1, 'oyin');
     amaliyotQaydEt(O.daraja || 'A1', 'speaking');
   } else {
     ovozEfekt('xato');
-    kunlikQayd(0, 1, 0, 'oyin');
+    if (!silenceFailed) kunlikQayd(0, 1, 0, 'oyin');
   }
 
-  // Adaptive Error Clinic wiring: log missed target words & heal accurately spoken weak words
-  if (h.length && engYaxshiTahlil.length) {
+  // Adaptive Error Clinic wiring (only when user actually attempted speech)
+  if (!silenceFailed && h.length && bestDiff.tokenAligned.length) {
     const d = O.daraja || 'A1';
     const levels = [d, ...DARAJA_TARTIBI.filter(x => x !== d)];
     let loggedMisses = 0;
-    h.forEach((w, idx) => {
-      if (w.length < 3) return;
-      const matched = !!engYaxshiTahlil[idx];
-      if (!matched && loggedMisses < 2) {
+    bestDiff.tokenAligned.forEach((tk) => {
+      if (!tk || !tk.target || tk.target.length < 3) return;
+      if (tk.status !== 'exact' && loggedMisses < 2) {
         for (const lvl of levels) {
-          const found = (SOZLAR_DB[lvl] || []).find(x => x[0].toLowerCase() === w);
+          const found = (SOZLAR_DB[lvl] || []).find(x => x[0].toLowerCase() === tk.target);
           if (found) { zaifBelgila('soz', sozKaliti(lvl, found[0]), false); loggedMisses++; break; }
         }
-      } else if (matched) {
+      } else if (tk.status === 'exact') {
         for (const lvl of levels) {
-          const found = (SOZLAR_DB[lvl] || []).find(x => x[0].toLowerCase() === w);
+          const found = (SOZLAR_DB[lvl] || []).find(x => x[0].toLowerCase() === tk.target);
           if (found && PROGRESS.zaif && PROGRESS.zaif[sozKaliti(lvl, found[0])]) {
             zaifBelgila('soz', sozKaliti(lvl, found[0]), true);
             break;
@@ -12695,26 +13060,18 @@ function gapirBahoKo_pVariant(variantlar){
   gapirChiz();
 }
 
-function gapirBaho(t){
-  gapirBahoKo_pVariant([t]);
-}
-
-function gapirMenAyttim(){
-  if(O.javoblandi)return;
-  mikToxtatStream();
-  ovozEfekt('klik');
-  O.javoblandi=true;O.foiz=null;O.eshitildi='';O.sozTahlil=[];spkJavobOchiq=true;O.togri++;O.xp+=3;xpQoshish(3,'oyin');
-  gapirChiz();
+function gapirBaho(t, opts){
+  gapirBahoKo_pVariant([t], opts);
 }
 
 const GAPIR_XABARLAR={
-  qollamaydi:"ℹ️ Bu brauzerda jonli ovozni tanish (SpeechRecognition) qo'llab-quvvatlanmaydi. Soxta ball ko'rsatilmaydi — buning o'rniga British audio namunani tinglab ovoz chiqarib takrorlang yoki Chrome/Edge'da oching.",
+  qollamaydi:"⚠️ Bu brauzerda jonli nutqni tanish (Web Speech API) qo'llab-quvvatlanmaydi. Talaffuzni aniq baholash uchun Google Chrome yoki Microsoft Edge brauzerida oching, yoki pastdagi matn maydoniga yozib tekshiring.",
   ruxsat_sorov:"🔐 Brauzer mikrofon ruxsatini so'ramoqda — «Allow / Ruxsat berish» tugmasini bosing.",
-  ruxsat:"🔐 Mikrofonga ruxsat cheklangan. Manzil satridagi 🔒 belgisidan Mikrofonni yoqing yoki British audio namunani tinglab takrorlang.",
-  mikrofon:"🎤 Qurilmada faol mikrofon topilmadi. Mikrofonni ulang yoki tinglab takrorlash rejimida davom eting.",
-  tarmoq:"🌐 Ovozni tanish xizmatiga ulanib bo'lmadi. Internet aloqasini tekshiring yoki qayta urinib ko'ring.",
-  jim:"🎙️ Ovoz aniqlanmadi. Yaqinroq turib aniq gapiring va tugagach «⏹️ Tugatish va Tekshirish» tugmasini bosing.",
-  xato:"ℹ️ Ovozni tanishda texnik uzilish bo'ldi. Qayta urinib ko'ring."
+  ruxsat:"🔐 Mikrofon ruxsati berilmagan. Brauzer manzil satridagi 🔒 belgisini bosib Mikrofonga ruxsat bering va qayta urinib ko'ring.",
+  mikrofon:"🎤 Qurilmada faol mikrofon topilmadi. Mikrofonni ulang va qayta urinib ko'ring.",
+  tarmoq:"🌐 Nutqni tanish xizmatiga ulanib bo'lmadi. Internet aloqasini tekshirib qayta urinib ko'ring (soxta ball berilmaydi).",
+  jim:_SPK_SILENCE_WARNING,
+  xato:"⚠️ Nutqni tanishda texnik uzilish bo'ldi. Qayta urinib ko'ring."
 };
 function mikXatoHolati(kod){
   if(kod==='not-allowed'||kod==='service-not-allowed') return 'ruxsat';
@@ -12742,10 +13099,10 @@ function spkSubmitTyped(){
   const el = document.getElementById('spk-builder-inp');
   const raw = (el ? el.value : (O.builderText || '')).trim();
   if (!raw) {
-    ovozXabar("Avval inglizcha javob yozing, tayanch chip bosing yoki mikrofonda ayting.");
+    gapirBahoKo_pVariant([''], { fromMic: false });
     return;
   }
-  gapirBahoKo_pVariant([raw]);
+  gapirBahoKo_pVariant([raw], { fromMic: false });
 }
 
 function gapirChiz(){
@@ -12758,25 +13115,26 @@ function gapirChiz(){
   const builderVal = O.builderText || O.jonliMatn || '';
   const builderNorm = sozlarTozala(builderVal);
 
-  let _tIdx = 0;
-  const sozTokenlarHTML = aslSozlar.map((rawW) => {
-    const cleanW = rawW.replace(/[^a-zA-Z0-9']/g, '');
-    const subToks = sozlarTozala(rawW);
-    if (!cleanW || !subToks.length) {
-      return `<span style="padding:4px 2px;color:var(--text-muted);font-weight:700;">${akEsc(rawW)}</span>`;
-    }
-    let holatKlass = '';
-    if (O.javoblandi && O.foiz !== null && O.sozTahlil && O.sozTahlil.length) {
-      const sliceOk = [];
-      for (let s = 0; s < subToks.length; s++) {
-        sliceOk.push(!!O.sozTahlil[Math.min(_tIdx + s, O.sozTahlil.length - 1)]);
-      }
-      holatKlass = sliceOk.every(Boolean) ? 'togri-soz' : 'xato-soz';
-    }
-    _tIdx += subToks.length;
-    const clickRate = holatKlass === 'xato-soz' ? 'TTS_SPEED_PRESETS.slow' : 'null';
-    return `<button class="spk-soz-token ${holatKlass}" onclick="gapirtir('${cleanW.replace(/'/g,"\\'")}', ${clickRate}, 'female_mature')" title="Bosing — «${akEsc(cleanW)}» British talaffuzi">${akEsc(rawW)}</button>`;
-  }).join('');
+  const wordItems = (O.javoblandi && O.diffResult && Array.isArray(O.diffResult.wordItems)) ? O.diffResult.wordItems : null;
+  const sozTokenlarHTML = wordItems
+    ? wordItems.map((wi) => {
+        if (!wi.isWord) {
+          return `<span style="padding:4px 2px;color:var(--text-muted);font-weight:700;">${akEsc(wi.raw)}</span>`;
+        }
+        const holatKlass = wi.status === 'exact' ? 'togri-soz' : (wi.status === 'near' ? 'yaqin-soz' : 'xato-soz');
+        const clickRate = wi.status === 'exact' ? 'null' : 'TTS_SPEED_PRESETS.slow';
+        const tip = wi.status === 'exact'
+          ? `✅ To'g'ri aytilgan — «${wi.clean}»`
+          : (wi.status === 'near'
+            ? `🟡 Talaffuz noaniq${wi.heard ? ` (eshitildi: «${wi.heard}»)` : ''} — bosing, British talaffuzni eshiting`
+            : `🔴 Aytilmagan so'z — bosing, «${wi.clean}» British talaffuzini eshiting`);
+        return `<button type="button" class="spk-soz-token ${holatKlass}" onclick="gapirtir('${wi.clean.replace(/'/g,"\\'")}', ${clickRate}, 'female_mature')" title="${akEsc(tip)}">${akEsc(wi.raw)}</button>`;
+      }).join('')
+    : aslSozlar.map((rawW) => {
+        const cleanW = rawW.replace(/[^a-zA-Z0-9']/g, '');
+        if (!cleanW) return `<span style="padding:4px 2px;color:var(--text-muted);font-weight:700;">${akEsc(rawW)}</span>`;
+        return `<button type="button" class="spk-soz-token" onclick="gapirtir('${cleanW.replace(/'/g,"\\'")}', null, 'female_mature')" title="Bosing — «${akEsc(cleanW)}» British talaffuzi">${akEsc(rawW)}</button>`;
+      }).join('');
 
   const darajaPills = [['hammasi','Ochilganlar'], ...DARAJA_TARTIBI.map(d => [d, d])].map(([k, nom]) => {
     const ochiq = k === 'hammasi' || darajaOchiqmi(k);
@@ -12788,73 +13146,81 @@ function gapirChiz(){
 
   let pastki = '';
   if (O.javoblandi) {
-    const mukofot = O.foiz === null ? 5 : (O.foiz >= 95 ? 10 : (O.foiz >= 70 ? 7 : 0));
-    const jamiS = (O.sozTahlil && O.sozTahlil.length) ? O.sozTahlil.length : normTarget.length;
-    const mosS = (O.sozTahlil && O.sozTahlil.length) ? O.sozTahlil.filter(Boolean).length : 0;
-    const fm = O.fourMetrics;
-    const scoreColor = !fm ? 'var(--success-text)' : (fm.total >= 80 ? 'var(--success-text)' : (fm.total >= 60 ? 'var(--warning-text)' : 'var(--danger-text)'));
+    const diff = O.diffResult || spkDiffEvaluate(O.en, O.eshitildi || '');
+    const silenceFailed = !!O.silenceFailed;
+    const passed = !silenceFailed && diff.accuracyPct >= 70;
+    const mukofot = passed ? (diff.accuracyPct >= 95 ? 10 : 7) : 0;
+    const fm = O.fourMetrics || { total: 0, wordAcc: 0, clarity: 0, fluency: 0, completeness: 0, wpm: 0, durSec: 0 };
+    const scoreColor = passed ? 'var(--success-text)' : (diff.accuracyPct >= 50 ? 'var(--warning-text)' : 'var(--danger-text)');
 
-    const bahoSarl = O.offlineRecorded
-      ? `🎧 Oflayn ovoz yozildi (${_spkRecDurSec || 1}s · +5 XP) — Clara bilan solishtiring!`
-      : (O.foiz === null
-        ? `✅ Takrorlash qayd etildi (+3 XP)`
-        : (O.foiz >= 80
-          ? `✅ A'lo natija! Umumiy ball: ${O.foiz}% (${mosS}/${jamiS} so'z · +${mukofot} XP)`
-          : (O.foiz >= 60
-            ? `👍 Yaxshi urinish! Umumiy ball: ${O.foiz}% (${mosS}/${jamiS} so'z — qizil so'zni bosib Claradan eshiting)`
-            : `🔁 Umumiy ball: ${O.foiz}% (${mosS}/${jamiS} so'z) — qizil so'zlarni bosib Clara bilan mashq qiling`)));
+    const bahoSarl = silenceFailed
+      ? _SPK_SILENCE_WARNING
+      : (passed
+        ? `✅ A'lo natija! Aniqlik: ${diff.accuracyPct}% (${diff.exactCount}/${diff.totalWords} so'z · +${mukofot} XP)`
+        : `❌ Yetarli emas — Aniqlik: ${diff.accuracyPct}% (${diff.exactCount}/${diff.totalWords} so'z). Yakunlash uchun kamida 70% kerak — qayta ayting!`);
 
-    const fourMetricsHTML = fm ? `
+    const honestMetaHTML = `
+      <div class="spk-honest-meta">
+        <span class="spk-honest-badge ok">🟢 To'g'ri: ${diff.exactCount} / ${diff.totalWords}</span>
+        ${diff.nearCount > 0 ? `<span class="spk-honest-badge warn">🟡 Talaffuzda xato: ${diff.nearCount}</span>` : ''}
+        <span class="spk-honest-badge miss">🔴 Aytilmagan: ${diff.missCount}</span>
+      </div>`;
+
+    const fourMetricsHTML = `
       <div class="spk-4m-card">
         <div class="spk-4m-head">
           <div>
-            <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">4 Mezonli $0 Baholash (en-GB)</div>
-            <div style="font-size:13px;color:var(--text-secondary);">Temp: <strong>${fm.wpm} WPM</strong> · Davomiylik: <strong>${fm.durSec}s</strong></div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Haqqoniy Talaffuz Tahlili (en-GB)</div>
+            <div style="font-size:13px;color:var(--text-secondary);">Aniqlik: <strong>${diff.exactCount}/${diff.totalWords} so'z</strong> · Temp: <strong>${fm.wpm} WPM</strong> · ${fm.durSec}s</div>
           </div>
-          <div class="spk-4m-total" style="color:${scoreColor};">${fm.total}%</div>
+          <div class="spk-4m-total" style="color:${scoreColor};">${diff.accuracyPct}%</div>
         </div>
-        <div class="spk-4m-grid">
+        ${honestMetaHTML}
+        <div class="spk-4m-grid" style="margin-top:10px;">
           <div class="spk-4m-item">
-            <div class="spk-4m-lbl"><span>So'z aniqligi (45%)</span><strong>${fm.wordAcc}%</strong></div>
-            <div class="spk-4m-bar"><div style="width:${fm.wordAcc}%;background:var(--success);"></div></div>
+            <div class="spk-4m-lbl"><span>So'z aniqligi (Asosiy)</span><strong>${fm.wordAcc}%</strong></div>
+            <div class="spk-4m-bar"><div style="width:${fm.wordAcc}%;background:${passed ? 'var(--success)' : 'var(--danger)'};"></div></div>
           </div>
           <div class="spk-4m-item">
-            <div class="spk-4m-lbl"><span>Talaffuz tiniqligi (20%)</span><strong>${fm.clarity}%</strong></div>
+            <div class="spk-4m-lbl"><span>Talaffuz tiniqligi</span><strong>${fm.clarity}%</strong></div>
             <div class="spk-4m-bar"><div style="width:${fm.clarity}%;background:var(--primary);"></div></div>
           </div>
           <div class="spk-4m-item">
-            <div class="spk-4m-lbl"><span>Ravonlik / WPM (20%)</span><strong>${fm.fluency}%</strong></div>
+            <div class="spk-4m-lbl"><span>Ravonlik / WPM</span><strong>${fm.fluency}%</strong></div>
             <div class="spk-4m-bar"><div style="width:${fm.fluency}%;background:#8b5cf6;"></div></div>
           </div>
           <div class="spk-4m-item">
-            <div class="spk-4m-lbl"><span>To'liqlik (15%)</span><strong>${fm.completeness}%</strong></div>
+            <div class="spk-4m-lbl"><span>To'liqlik</span><strong>${fm.completeness}%</strong></div>
             <div class="spk-4m-bar"><div style="width:${fm.completeness}%;background:#f59e0b;"></div></div>
           </div>
         </div>
-      </div>` : '';
+      </div>`;
+
+    const missedHTML = spkMissedFeedbackHTML(diff, silenceFailed);
 
     pastki = `
-      <div class="test-fikr ${O.foiz===null || O.foiz>=70 ? 'yaxshi' : 'yomon'}" style="max-width:600px;margin:14px auto;text-align:left;">
+      <div class="test-fikr ${passed ? 'yaxshi' : 'yomon'}" style="max-width:600px;margin:14px auto;text-align:left;">
         <div style="font-size:15px;font-weight:700;">${bahoSarl}</div>
-        ${O.eshitildi ? `<div style="font-size:13px;margin-top:6px;">💬 Sizning javobingiz: <strong style="color:var(--text);">«${akEsc(O.eshitildi)}»</strong></div>` : ''}
+        ${O.eshitildi ? `<div style="font-size:13px;margin-top:6px;">💬 Tanilgan nutq: <strong style="color:var(--text);">«${akEsc(O.eshitildi)}»</strong></div>` : ''}
       </div>
       ${fourMetricsHTML}
+      ${missedHTML}
       <div class="spk-compare-row">
         <button type="button" class="uz-btn-ghost" onclick="gapirtir(O.en, null, 'female_mature')">👩 Clara (Namuna)</button>
         <button type="button" id="spk-own-voice-btn" class="uz-btn-ghost" style="${_oxirgiOvozUrl ? 'display:inline-flex;' : 'display:none;'}" onclick="uzOvoziniEshit()">🎧 Mening ovozim</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;">
-        <button type="button" class="uz-btn-ghost" onclick="O.javoblandi=false;O.holat='';gapirChiz()">🔁 Qayta urinish</button>
-        <button type="button" class="uz-btn-primary" onclick="gapirKeyingiGap()">Keyingi gap (#${O.i + 2}) →</button>
+        <button type="button" class="${passed ? 'uz-btn-ghost' : 'uz-btn-primary'}" onclick="O.javoblandi=false;O.holat='';O.silenceFailed=false;O.diffResult=null;gapirChiz()">🔁 Qayta aytish</button>
+        <button type="button" class="${passed ? 'uz-btn-primary' : 'uz-btn-ghost'}" onclick="gapirKeyingiGap()">Keyingi gap (#${O.i + 2}) →</button>
       </div>
     `;
   } else if (O.holat === 'tinglanyapti') {
     pastki = `
       <div class="spk-wave-box">
         <div class="spk-db-wrap">
-          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--success);">
-            <span id="spk-db-txt">🟢 Mikrofon yozmoqda (en-GB)...</span>
-            <span>Jonli ovoz</span>
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--text-secondary);">
+            <span id="spk-db-txt">🎙️ Jimlik (-60 dBFS) — mikrofonga aniq gapiring...</span>
+            <span>Real RMS / dBFS</span>
           </div>
           <div class="spk-db-bar-bg"><div class="spk-db-bar-fill" id="spk-db-fill"></div></div>
         </div>
@@ -13008,11 +13374,28 @@ function tezGapirMikBoshla(){
   _modalToxtatildi = false;
   _modalCommitted = '';
   _modalSession = '';
-  _spkOxirgiNutqVaqt = Date.now();
+  _spkOxirgiNutqVaqt = 0;
+  _spkEnergyReset();
   _modalSpk.holat = 'tinglanyapti';
   _modalSpk.jonli = '';
+  _modalSpk.diffResult = null;
+  _modalSpk.silenceFailed = false;
   tezGapirChiz();
   gapirJonliTolqinAnimatsiya();
+
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(st => {
+      if (_modalSpk.holat === 'tinglanyapti') _spkEnergyStart(st, true);
+      else { try { st.getTracks().forEach(t => t.stop()); } catch(e){} }
+    }).catch(err => {
+      const n = err && err.name;
+      if (n === 'NotAllowedError' || n === 'SecurityError') {
+        mikToxtatSeans();
+        _modalSpk.holat = 'ruxsat';
+        tezGapirChiz();
+      }
+    });
+  }
 
   let r;
   try { r = new R(); } catch(e) { _modalSpk.holat = 'qollamaydi'; tezGapirChiz(); return; }
@@ -13050,6 +13433,10 @@ function tezGapirMikBoshla(){
       mikToxtatSeans();
       _modalSpk.holat = 'ruxsat';
       tezGapirChiz();
+    } else if (code === 'network') {
+      mikToxtatSeans();
+      _modalSpk.holat = 'tarmoq';
+      tezGapirChiz();
     }
   };
   r.onend = function(){
@@ -13062,39 +13449,49 @@ function tezGapirMikBoshla(){
     if (!_modalToxtatildi && _modalSpk.holat === 'tinglanyapti') {
       try { r.start(); return; } catch(e){}
     }
-    if (_modalSpk.jonli) { yakun = true; mikToxtatSeans(); tezGapirBaho([_modalSpk.jonli]); return; }
+    yakun = true;
+    const energySnap = _spkEnergySnapshot();
     mikToxtatSeans();
-    if (_modalSpk.holat === 'tinglanyapti') { _modalSpk.holat = 'jim'; tezGapirChiz(); }
+    tezGapirBaho([_modalSpk.jonli || ''], { fromMic: true, energy: energySnap });
   };
-  try { r.start(); } catch(e) { _modalSpk.holat = 'xato'; tezGapirChiz(); }
+  try { r.start(); } catch(e) { mikToxtatSeans(); _modalSpk.holat = 'xato'; tezGapirChiz(); }
 }
 
 function tezGapirToxtatVaBahola(){
   _modalToxtatildi = true;
   clearTimeout(_modalSilenceTimer);
+  const energySnap = _spkEnergySnapshot();
   const inp = document.getElementById('modal-manual-input');
   const qolda = inp && inp.value ? inp.value.trim() : '';
-  const matn = (qolda || _modalSpk.jonli || [_modalCommitted.trim(), _modalSession.trim()].filter(Boolean).join(' ')).trim();
+  const sttMatn = (_modalSpk.jonli || [_modalCommitted.trim(), _modalSession.trim()].filter(Boolean).join(' ')).trim();
+  const isManual = !!(qolda && qolda !== sttMatn);
+  const matn = (qolda || sttMatn).trim();
   mikToxtatSeans();
-  if (matn) tezGapirBaho([matn]);
-  else { _modalSpk.holat = 'jim'; tezGapirChiz(); }
+  tezGapirBaho([matn], { fromMic: !isManual, energy: energySnap });
 }
 
-function tezGapirBaho(variantlar){
-  const h = sozlarTozala(_modalSpk.en);
-  let bestF = -1, bestM = variantlar[0] || '', bestTahlil = [];
-  variantlar.forEach(v => {
-    const a = sozlarTozala(v);
-    const tahlil = h.map(w => sozMosmi(w, a));
-    const mos = tahlil.filter(Boolean).length;
-    const f = h.length ? Math.round((mos / h.length) * 100) : 100;
-    if (f > bestF) { bestF = f; bestM = v; bestTahlil = tahlil; }
+function tezGapirBaho(variantlar, opts){
+  const cfg = opts || {};
+  const fromMic = !!cfg.fromMic;
+  const energy = cfg.energy || null;
+  const cands = (Array.isArray(variantlar) ? variantlar : [variantlar]).map(v => String(v || '').trim()).filter(Boolean);
+  let bestDiff = cands.length ? spkDiffEvaluate(_modalSpk.en, cands[0]) : spkDiffEvaluate(_modalSpk.en, '');
+  cands.slice(1).forEach(v => {
+    const d = spkDiffEvaluate(_modalSpk.en, v);
+    if (d.accuracyPct > bestDiff.accuracyPct) bestDiff = d;
   });
-  _modalSpk.foiz = Math.max(0, bestF);
-  _modalSpk.eshitildi = bestM;
-  _modalSpk.sozTahlil = bestTahlil;
+  const emptyTranscript = !bestDiff.spokenText || bestDiff.spokenTokens.length === 0;
+  const noMicEnergy = fromMic && energy && energy.hasAnalyser && !energy.hasVoiceEnergy;
+  const silenceFailed = emptyTranscript || noMicEnergy;
+  if (silenceFailed) bestDiff = spkDiffEvaluate(_modalSpk.en, '');
+
+  _modalSpk.diffResult = bestDiff;
+  _modalSpk.silenceFailed = silenceFailed;
+  _modalSpk.foiz = silenceFailed ? 0 : bestDiff.accuracyPct;
+  _modalSpk.eshitildi = silenceFailed ? '' : bestDiff.spokenText;
+  _modalSpk.sozTahlil = bestDiff.tokenAligned.map(x => x ? x.status : 'miss');
   _modalSpk.holat = 'baholandi';
-  if (_modalSpk.foiz >= 60) { ovozEfekt('togri'); xpQoshish(5, 'oyin'); }
+  if (!silenceFailed && _modalSpk.foiz >= 70) { ovozEfekt('togri'); xpQoshish(5, 'oyin'); }
   else { ovozEfekt('xato'); }
   tezGapirChiz();
 }
@@ -13109,13 +13506,15 @@ function tezGapirChiz(){
   }
   const enEsc = _modalSpk.en.replace(/'/g, "\\'");
   const aslSozlar = String(_modalSpk.en).split(/\s+/);
-  const rangliSozlar = aslSozlar.map((w, i) => {
-    let cls = '';
-    if (_modalSpk.holat === 'baholandi' && _modalSpk.sozTahlil && _modalSpk.sozTahlil.length) {
-      cls = _modalSpk.sozTahlil[i] ? 'togri-soz' : 'xato-soz';
-    }
-    return `<span class="spk-soz-token ${cls}" style="cursor:pointer;" onclick="gapirtir('${w.replace(/[^a-zA-Z']/g,'')}', null, 'female_mature')">${akEsc(w)}</span>`;
-  }).join(' ');
+  const wItems = (_modalSpk.holat === 'baholandi' && _modalSpk.diffResult && Array.isArray(_modalSpk.diffResult.wordItems)) ? _modalSpk.diffResult.wordItems : null;
+  const rangliSozlar = wItems
+    ? wItems.map((wi) => {
+        if (!wi.isWord) return `<span>${akEsc(wi.raw)}</span>`;
+        const cls = wi.status === 'exact' ? 'togri-soz' : (wi.status === 'near' ? 'yaqin-soz' : 'xato-soz');
+        const rate = wi.status === 'exact' ? 'null' : 'TTS_SPEED_PRESETS.slow';
+        return `<span class="spk-soz-token ${cls}" style="cursor:pointer;" onclick="gapirtir('${wi.clean.replace(/'/g,"\\'")}', ${rate}, 'female_mature')">${akEsc(wi.raw)}</span>`;
+      }).join(' ')
+    : aslSozlar.map((w) => `<span class="spk-soz-token" style="cursor:pointer;" onclick="gapirtir('${w.replace(/[^a-zA-Z']/g,'')}', null, 'female_mature')">${akEsc(w)}</span>`).join(' ');
 
   let holatHTML = '';
   if (_modalSpk.holat === 'tinglanyapti') {
@@ -13123,7 +13522,7 @@ function tezGapirChiz(){
       <div class="spk-wave-box" style="margin:12px 0;">
         <div class="spk-db-wrap" style="margin-bottom:8px;">
           <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--success-text);font-weight:700;">
-            <span id="spk-db-txt">🟢 Mikrofon eshitmoqda...</span><span>Uzluksiz rejim</span>
+            <span id="spk-db-txt">🎙️ Jimlik (-60 dBFS) — gapiring...</span><span>Jonli tahlil</span>
           </div>
           <div class="spk-db-bar-bg"><div class="spk-db-bar-fill" id="spk-db-fill"></div></div>
         </div>
@@ -13134,17 +13533,21 @@ function tezGapirChiz(){
         <button class="spk-mik-katta spk-mik-stop" onclick="tezGapirToxtatVaBahola()">⏹️ Tugatish va Baholash</button>
       </div>`;
   } else if (_modalSpk.holat === 'baholandi') {
-    const ok = _modalSpk.foiz >= 60;
-    const jS = (_modalSpk.sozTahlil && _modalSpk.sozTahlil.length) ? _modalSpk.sozTahlil.length : aslSozlar.length;
-    const mS = (_modalSpk.sozTahlil && _modalSpk.sozTahlil.length) ? _modalSpk.sozTahlil.filter(Boolean).length : 0;
-    const xS = Math.max(0, jS - mS);
+    const diff = _modalSpk.diffResult || spkDiffEvaluate(_modalSpk.en, _modalSpk.eshitildi || '');
+    const silenceFailed = !!_modalSpk.silenceFailed;
+    const ok = !silenceFailed && diff.accuracyPct >= 70;
     holatHTML = `
-      <div class="test-fikr ${ok?'yaxshi':'yomon'}" style="margin:12px 0;">
-        <div style="font-size:16px;font-weight:700;">${ok ? `✅ ${mS} / ${jS} so'z tanildi (+5 XP)` : `🔁 ${mS} / ${jS} so'z tanildi — qizil so'zlarni eshitib qayta ayting`}</div>
-        <div class="spk-honest-meta"><span class="spk-honest-badge ok">🟢 Tanilgan: ${mS}</span><span class="spk-honest-badge miss">🔴 Tushib qolgan: ${xS}</span></div>
-        <div style="font-size:13px;margin-top:6px;">🎙️ Tanilgan matn: <strong>"${akEsc(_modalSpk.eshitildi)}"</strong></div>
+      <div class="test-fikr ${ok?'yaxshi':'yomon'}" style="margin:12px 0;text-align:left;">
+        <div style="font-size:15px;font-weight:700;">${silenceFailed ? _SPK_SILENCE_WARNING : (ok ? `✅ Aniqlik: ${diff.accuracyPct}% (${diff.exactCount}/${diff.totalWords} so'z · +5 XP)` : `❌ Aniqlik: ${diff.accuracyPct}% (${diff.exactCount}/${diff.totalWords} so'z) — kamida 70% kerak`)}</div>
+        <div class="spk-honest-meta">
+          <span class="spk-honest-badge ok">🟢 To'g'ri: ${diff.exactCount}</span>
+          ${diff.nearCount > 0 ? `<span class="spk-honest-badge warn">🟡 Noaniq: ${diff.nearCount}</span>` : ''}
+          <span class="spk-honest-badge miss">🔴 Aytilmagan: ${diff.missCount}</span>
+        </div>
+        ${_modalSpk.eshitildi ? `<div style="font-size:13px;margin-top:6px;">🎙️ Tanilgan matn: <strong>«${akEsc(_modalSpk.eshitildi)}»</strong></div>` : ''}
       </div>
-      <button class="spk-mik-katta" onclick="tezGapirMikBoshla()">🔁 Qayta aytib ko'rish</button>`;
+      ${spkMissedFeedbackHTML(diff, silenceFailed)}
+      <button class="uz-btn-primary" onclick="tezGapirMikBoshla()">🔁 Qayta aytish</button>`;
   } else {
     const err = GAPIR_XABARLAR[_modalSpk.holat] || '';
     holatHTML = `
@@ -14798,13 +15201,15 @@ function _renderLoopStep4(info){
   const aslSozlar = String(joriyGap.en).split(/\s+/);
   const enEsc = joriyGap.en.replace(/'/g, "\\'");
 
-  const tokenHTML = aslSozlar.map((w, idx) => {
-    let cls = '';
-    if (_loopHolat.shadowHolat === 'baholandi' && _loopHolat.shadowTahlil && _loopHolat.shadowTahlil.length) {
-      cls = _loopHolat.shadowTahlil[idx] ? 'togri-soz' : 'xato-soz';
-    }
-    return `<span class="spk-soz-token ${cls}" style="cursor:pointer;" onclick="gapirtir('${w.replace(/[^a-zA-Z']/g,'')}', null, 'female_mature')">${akEsc(w)}</span>`;
-  }).join(' ');
+  const shadowWItems = (_loopHolat.shadowHolat === 'baholandi' && _loopHolat.shadowDiff && Array.isArray(_loopHolat.shadowDiff.wordItems)) ? _loopHolat.shadowDiff.wordItems : null;
+  const tokenHTML = shadowWItems
+    ? shadowWItems.map((wi) => {
+        if (!wi.isWord) return `<span>${akEsc(wi.raw)}</span>`;
+        const cls = wi.status === 'exact' ? 'togri-soz' : (wi.status === 'near' ? 'yaqin-soz' : 'xato-soz');
+        const rate = wi.status === 'exact' ? 'null' : 'TTS_SPEED_PRESETS.slow';
+        return `<span class="spk-soz-token ${cls}" style="cursor:pointer;" onclick="gapirtir('${wi.clean.replace(/'/g,"\\'")}', ${rate}, 'female_mature')">${akEsc(wi.raw)}</span>`;
+      }).join(' ')
+    : aslSozlar.map((w) => `<span class="spk-soz-token" style="cursor:pointer;" onclick="gapirtir('${w.replace(/[^a-zA-Z']/g,'')}', null, 'female_mature')">${akEsc(w)}</span>`).join(' ');
 
   let holatBlok = '';
   if (_loopHolat.shadowHolat === 'diktor') {
@@ -14823,40 +15228,66 @@ function _renderLoopStep4(info){
   } else if (_loopHolat.shadowHolat === 'mikrofon') {
     holatBlok = `
       <div class="spk-wave-box" style="margin:14px 0;">
+        <div class="spk-db-wrap" style="width:100%;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-secondary);font-weight:700;">
+            <span id="spk-db-txt">🎙️ Jimlik (-60 dBFS) — mikrofonga aniq gapiring...</span><span>Shadowing</span>
+          </div>
+          <div class="spk-db-bar-bg"><div class="spk-db-bar-fill" id="spk-db-fill"></div></div>
+        </div>
         <div id="shadow-jonli-matn" class="spk-live-stream-box">🎙️ Hozir diktor ohangida gapni qaytaring...</div>
-        <button class="spk-mik-katta spk-mik-stop" onclick="shadowMikToxtatVaBahola()">⏹️ Tugatish va Tekshirish</button>
+        <button type="button" class="spk-mik-katta spk-mik-stop" onclick="shadowMikToxtatVaBahola()">⏹️ Tugatish va Tekshirish</button>
+      </div>
+    `;
+  } else if (_loopHolat.shadowHolat === 'xato_stt') {
+    const errText = _loopHolat.shadowErrMsg || GAPIR_XABARLAR.qollamaydi;
+    holatBlok = `
+      <div class="test-fikr yomon" style="margin:14px auto;max-width:560px;text-align:left;">
+        ${akEsc(errText)}
+      </div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;">
+        <button type="button" class="uz-btn-primary" onclick="shadowBoshlaOqim()">🔁 Qayta urinish</button>
       </div>
     `;
   } else if (_loopHolat.shadowHolat === 'baholandi') {
-    const ok = (_loopHolat.shadowFoiz === null || _loopHolat.shadowFoiz >= 60);
+    const diff = _loopHolat.shadowDiff || spkDiffEvaluate(joriyGap.en, _loopHolat.shadowEshitildi || '');
+    const silenceFailed = !!_loopHolat.shadowSilenceFailed;
+    const ok = !silenceFailed && diff.accuracyPct >= 70;
     holatBlok = `
-      <div class="test-fikr ${ok ? 'yaxshi' : 'yomon'}" style="margin:14px 0;">
-        <div style="font-size:16px;font-weight:800;">
-          ${_loopHolat.shadowFoiz === null ? '✅ Tinglab takrorlash tasdiqlandi!' : `🎙️ So'zma-so'z natija: ${(_loopHolat.shadowTahlil||[]).filter(Boolean).length} / ${(_loopHolat.shadowTahlil||[]).length || 1} so'z tanildi (yashil = to'g'ri, qizil = tushib qolgan)`}
+      <div class="test-fikr ${ok ? 'yaxshi' : 'yomon'}" style="margin:14px auto;max-width:600px;text-align:left;">
+        <div style="font-size:15.5px;font-weight:800;">
+          ${silenceFailed
+            ? _SPK_SILENCE_WARNING
+            : (ok
+              ? `✅ Ajoyib Shadowing! Aniqlik: ${diff.accuracyPct}% (${diff.exactCount}/${diff.totalWords} so'z · +8 XP)`
+              : `❌ Aniqlik yetarli emas: ${diff.accuracyPct}% (${diff.exactCount}/${diff.totalWords} so'z). Yakunlash uchun kamida 70% kerak!`)}
         </div>
-        ${_loopHolat.shadowEshitildi ? `<div style="font-size:13px;margin-top:4px;">Siz aytdingiz: <strong>"${akEsc(_loopHolat.shadowEshitildi)}"</strong></div>` : ''}
+        <div class="spk-honest-meta">
+          <span class="spk-honest-badge ok">🟢 To'g'ri: ${diff.exactCount} / ${diff.totalWords}</span>
+          ${diff.nearCount > 0 ? `<span class="spk-honest-badge warn">🟡 Noaniq: ${diff.nearCount}</span>` : ''}
+          <span class="spk-honest-badge miss">🔴 Aytilmagan: ${diff.missCount}</span>
+        </div>
+        ${_loopHolat.shadowEshitildi ? `<div style="font-size:13px;margin-top:6px;">💬 Tanilgan nutq: <strong>«${akEsc(_loopHolat.shadowEshitildi)}»</strong></div>` : ''}
       </div>
-      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-        <button class="reset-tugma" onclick="shadowBoshlaOqim()">🔁 Qayta Shadowing qilish</button>
-        <button class="test-keyingi" style="margin:0;" onclick="shadowKeyingiGap()">
+      ${spkMissedFeedbackHTML(diff, silenceFailed)}
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;">
+        <button type="button" class="${ok ? 'uz-btn-ghost' : 'uz-btn-primary'}" onclick="shadowBoshlaOqim()">🔁 Qayta aytish</button>
+        ${ok ? `<button type="button" class="uz-btn-primary" onclick="shadowKeyingiGap()">
           ${_loopHolat.shadowIdx < shadowGaplar.length - 1 ? 'Keyingi gap (' + (_loopHolat.shadowIdx + 2) + '/' + shadowGaplar.length + ') →' : '🏁 Kunlik Halqani Yakunlash (🔥 Streak +1)'}
-        </button>
+        </button>` : ''}
       </div>
     `;
   } else {
     holatBlok = `
-      ${!(window.SpeechRecognition || window.webkitSpeechRecognition) || location.protocol === 'file:' ? `
-        <div class="test-fikr yomon" style="margin:12px auto;max-width:520px;">
-          ℹ️ Mikrofon ushbu muhitda cheklangan — tinglab takrorlang. Har bir gapni tinglab bo'lgach, pastdagi tugma bilan tasdiqlang.
+      ${!(window.SpeechRecognition || window.webkitSpeechRecognition) ? `
+        <div class="test-fikr yomon" style="margin:12px auto;max-width:560px;text-align:left;">
+          ${GAPIR_XABARLAR.qollamaydi}
         </div>
         <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;">
-          <button class="daraja-tugma" onclick="gapirtir('${joriyGap.en.replace(/'/g,"\\'")}')">🔊 Gapni tinglash</button>
-          <button class="test-keyingi" style="margin:0;" onclick="shadowQoldaTasdiq()">✅ Tingladim va takrorladim (${_loopHolat.shadowIdx + 1}/${shadowGaplar.length})</button>
+          <button type="button" class="uz-btn-ghost" onclick="gapirtir('${joriyGap.en.replace(/'/g,"\\'")}')">🔊 Gapni tinglash</button>
         </div>
       ` : `
         <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px;">
-          <button class="spk-mik-katta" onclick="shadowBoshlaOqim()">▶️ Shadowing Boshlash (Diktor → 3s Pauza → Mikrofon)</button>
-          <button class="reset-tugma" onclick="shadowQoldaTasdiq()">✅ Tingladim va takrorladim</button>
+          <button type="button" class="uz-btn-primary" onclick="shadowBoshlaOqim()">▶️ Shadowing Boshlash (Diktor → 3s Pauza → Mikrofon)</button>
         </div>
       `}
     `;
@@ -14938,17 +15369,48 @@ function shadowMikrofonBoshla(targetEn){
     try { _globalMicStream.getTracks().forEach(t => t.stop()); } catch(e){}
     _globalMicStream = null;
   }
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) {
+    _loopHolat.shadowHolat = 'xato_stt';
+    _loopHolat.shadowErrMsg = GAPIR_XABARLAR.qollamaydi;
+    kunlikRejaEkraniKo_rsatish();
+    return;
+  }
+
   _loopHolat.shadowHolat = 'mikrofon';
+  _loopHolat.shadowDiff = null;
+  _loopHolat.shadowSilenceFailed = false;
+  _loopHolat.shadowErrMsg = '';
   _shadowCommitted = '';
   _shadowSession = '';
-  _spkOxirgiNutqVaqt = Date.now();
+  _spkOxirgiNutqVaqt = 0;
+  _spkEnergyReset();
   kunlikRejaEkraniKo_rsatish();
   gapirJonliTolqinAnimatsiya();
 
-  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!R) return;
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(st => {
+      if (_loopHolat.bosqich === 4 && _loopHolat.shadowHolat === 'mikrofon') _spkEnergyStart(st, true);
+      else { try { st.getTracks().forEach(t => t.stop()); } catch(e){} }
+    }).catch(err => {
+      const n = err && err.name;
+      if (n === 'NotAllowedError' || n === 'SecurityError') {
+        mikToxtatSeans();
+        _loopHolat.shadowHolat = 'xato_stt';
+        _loopHolat.shadowErrMsg = GAPIR_XABARLAR.ruxsat;
+        kunlikRejaEkraniKo_rsatish();
+      }
+    });
+  }
+
   let r;
-  try { r = new R(); } catch(e) { return; }
+  try { r = new R(); } catch(e) {
+    mikToxtatSeans();
+    _loopHolat.shadowHolat = 'xato_stt';
+    _loopHolat.shadowErrMsg = GAPIR_XABARLAR.qollamaydi;
+    kunlikRejaEkraniKo_rsatish();
+    return;
+  }
   _mikR = r;
   r.lang = 'en-GB';
   r.continuous = true;
@@ -14971,7 +15433,20 @@ function shadowMikrofonBoshla(targetEn){
       el.innerHTML = `🗣️ <strong style="color:var(--success-text);">${akEsc([_shadowCommitted.trim(), yf.trim()].filter(Boolean).join(' '))}</strong> <span style="color:var(--primary-text);">${akEsc(inter.trim())}</span>`;
     }
   };
-  r.onerror = function(){};
+  r.onerror = function(e){
+    const code = e && e.error;
+    if (code === 'not-allowed' || code === 'service-not-allowed') {
+      mikToxtatSeans();
+      _loopHolat.shadowHolat = 'xato_stt';
+      _loopHolat.shadowErrMsg = GAPIR_XABARLAR.ruxsat;
+      kunlikRejaEkraniKo_rsatish();
+    } else if (code === 'network') {
+      mikToxtatSeans();
+      _loopHolat.shadowHolat = 'xato_stt';
+      _loopHolat.shadowErrMsg = GAPIR_XABARLAR.tarmoq;
+      kunlikRejaEkraniKo_rsatish();
+    }
+  };
   r.onend = function(){
     if (_shadowSession) {
       _shadowCommitted = [_shadowCommitted.trim(), _shadowSession.trim()].filter(Boolean).join(' ');
@@ -14981,33 +15456,52 @@ function shadowMikrofonBoshla(targetEn){
       try { r.start(); } catch(e){}
     }
   };
-  try { r.start(); } catch(e){}
+  try { r.start(); } catch(e) {
+    mikToxtatSeans();
+    _loopHolat.shadowHolat = 'xato_stt';
+    _loopHolat.shadowErrMsg = GAPIR_XABARLAR.xato;
+    kunlikRejaEkraniKo_rsatish();
+  }
 }
 
 function shadowMikToxtatVaBahola(){
   clearTimeout(_shadowSilenceTimer);
-  const aytilgan = [_shadowCommitted.trim(), _shadowSession.trim()].filter(Boolean).join(' ');
+  const energySnap = _spkEnergySnapshot();
+  const aytilgan = [_shadowCommitted.trim(), _shadowSession.trim()].filter(Boolean).join(' ').trim();
   mikToxtatSeans();
   const info = _kunlikMa_lumotlarTuz();
   const joriyGap = info.shadowGaplar[_loopHolat.shadowIdx] || info.shadowGaplar[0];
-  shadowBahola(joriyGap.en, aytilgan || joriyGap.en);
+  // NEVER fall back to joriyGap.en! Evaluate real spoken transcript with strict silence gate!
+  shadowBahola(joriyGap.en, aytilgan, { fromMic: true, energy: energySnap });
 }
 
-function shadowBahola(targetEn, spokenText){
-  const h = sozlarTozala(targetEn);
-  const a = sozlarTozala(spokenText);
-  const tahlil = h.map(w => sozMosmi(w, a));
-  const mos = tahlil.filter(Boolean).length;
-  const foiz = h.length ? Math.round((mos / h.length) * 100) : 100;
+function shadowBahola(targetEn, spokenText, opts){
+  const cfg = opts || {};
+  const fromMic = cfg.fromMic !== false;
+  const energy = cfg.energy || null;
+  let diff = spkDiffEvaluate(targetEn, spokenText || '');
+  const emptyTranscript = !diff.spokenText || diff.spokenTokens.length === 0;
+  const noMicEnergy = fromMic && energy && energy.hasAnalyser && !energy.hasVoiceEnergy;
+  const silenceFailed = emptyTranscript || noMicEnergy;
+  if (silenceFailed) diff = spkDiffEvaluate(targetEn, '');
+
+  const foiz = silenceFailed ? 0 : diff.accuracyPct;
+  const passed = !silenceFailed && foiz >= 70;
 
   _loopHolat.shadowFoiz = foiz;
-  _loopHolat.shadowEshitildi = spokenText;
-  _loopHolat.shadowTahlil = tahlil;
+  _loopHolat.shadowEshitildi = silenceFailed ? '' : diff.spokenText;
+  _loopHolat.shadowTahlil = diff.tokenAligned.map(x => x ? x.status : 'miss');
+  _loopHolat.shadowDiff = diff;
+  _loopHolat.shadowSilenceFailed = silenceFailed;
   _loopHolat.shadowDoneMap = _loopHolat.shadowDoneMap || {};
-  _loopHolat.shadowDoneMap[_loopHolat.shadowIdx] = true;
+  if (passed) {
+    _loopHolat.shadowDoneMap[_loopHolat.shadowIdx] = true;
+    ovozEfekt('togri');
+    xpQoshish(8, 'oyin');
+  } else {
+    ovozEfekt('xato');
+  }
   _loopHolat.shadowHolat = 'baholandi';
-  if (foiz >= 60) { ovozEfekt('togri'); xpQoshish(8, 'oyin'); }
-  else { ovozEfekt('xato'); }
   kunlikRejaEkraniKo_rsatish();
 }
 
@@ -21615,6 +22109,7 @@ function cueCardSpeakBoshla(){
 }
 
 function cueCardYakunla(){
+  const energySnap = _spkEnergySnapshot();
   const ta = document.getElementById('cue-live-transcript');
   if (ta) _CUE_STATE.transcript = ta.value.trim();
   _CUE_STATE.spokenSec = Math.max(1, Math.min(120, Math.round((Date.now() - (_CUE_STATE.speakStartMs || Date.now())) / 1000)));
@@ -21624,18 +22119,24 @@ function cueCardYakunla(){
   const card = IELTS_CUE_CARDS[_CUE_STATE.idx];
   const words = _CUE_STATE.transcript ? _CUE_STATE.transcript.split(/\s+/).filter(Boolean) : [];
   const wpm = words.length ? Math.round((words.length / _CUE_STATE.spokenSec) * 60) : 0;
+  const noSpeech = words.length === 0 || (energySnap.hasAnalyser && !energySnap.hasVoiceEnergy && words.length === 0);
+  _CUE_STATE.silenceFailed = noSpeech;
 
-  PROGRESS.ieltsCueCards = PROGRESS.ieltsCueCards || { completedIds: [], history: [] };
-  if (!Array.isArray(PROGRESS.ieltsCueCards.completedIds)) PROGRESS.ieltsCueCards.completedIds = [];
-  if (!Array.isArray(PROGRESS.ieltsCueCards.history)) PROGRESS.ieltsCueCards.history = [];
-  if (!PROGRESS.ieltsCueCards.completedIds.includes(card.id)) PROGRESS.ieltsCueCards.completedIds.push(card.id);
-  PROGRESS.ieltsCueCards.history.unshift({ id: card.id, title: card.title, date: bugunSana(), sec: _CUE_STATE.spokenSec, words: words.length, wpm });
-  PROGRESS.ieltsCueCards.history = PROGRESS.ieltsCueCards.history.slice(0, 50);
-  xpQoshish(25, 'ielts_speaking');
-  kunlikQayd(0, 1, 1, 'ielts_speaking');
-  streakYangilash();
-  progressSaqlash(PROGRESS);
-  ovozEfekt('fanfar');
+  if (!noSpeech) {
+    PROGRESS.ieltsCueCards = PROGRESS.ieltsCueCards || { completedIds: [], history: [] };
+    if (!Array.isArray(PROGRESS.ieltsCueCards.completedIds)) PROGRESS.ieltsCueCards.completedIds = [];
+    if (!Array.isArray(PROGRESS.ieltsCueCards.history)) PROGRESS.ieltsCueCards.history = [];
+    if (!PROGRESS.ieltsCueCards.completedIds.includes(card.id)) PROGRESS.ieltsCueCards.completedIds.push(card.id);
+    PROGRESS.ieltsCueCards.history.unshift({ id: card.id, title: card.title, date: bugunSana(), sec: _CUE_STATE.spokenSec, words: words.length, wpm });
+    PROGRESS.ieltsCueCards.history = PROGRESS.ieltsCueCards.history.slice(0, 50);
+    xpQoshish(25, 'ielts_speaking');
+    kunlikQayd(0, 1, 1, 'ielts_speaking');
+    streakYangilash();
+    progressSaqlash(PROGRESS);
+    ovozEfekt('fanfar');
+  } else {
+    ovozEfekt('xato');
+  }
 
   ieltsCueCardRender();
 }
@@ -21699,21 +22200,24 @@ function ieltsCueCardRender(){
       </div>
     `;
   } else {
+    const cueSilent = !!st.silenceFailed || wordCount === 0;
     phasePanel = `
-      <div class="uz-v2-subcard" style="margin-bottom:14px;border-color:var(--success);">
-        <div style="font-size:13px;font-weight:800;color:var(--success-text);margin-bottom:8px;">✅ Part 2 Yakunlandi (+25 XP) · Lokal Nutq Tahlili</div>
+      <div class="uz-v2-subcard" style="margin-bottom:14px;border-color:${cueSilent ? 'var(--danger)' : 'var(--success)'};">
+        <div style="font-size:13.5px;font-weight:800;color:${cueSilent ? 'var(--danger-text)' : 'var(--success-text)'};margin-bottom:8px;">
+          ${cueSilent ? _SPK_SILENCE_WARNING : '✅ Part 2 Yakunlandi (+25 XP) · Lokal Nutq Tahlili'}
+        </div>
         <div class="cefr-skill-grid">
           <div class="cefr-skill-tile"><div class="val" style="color:var(--primary-text);">${st.spokenSec}s</div><div class="lbl">Gapirish davomiyligi</div></div>
-          <div class="cefr-skill-tile"><div class="val" style="color:var(--success-text);">${wordCount}</div><div class="lbl">So'zlar soni</div></div>
+          <div class="cefr-skill-tile"><div class="val" style="color:${cueSilent ? 'var(--danger-text)' : 'var(--success-text)'};">${wordCount}</div><div class="lbl">So'zlar soni</div></div>
           <div class="cefr-skill-tile"><div class="val" style="color:var(--warning-text);">${wpm} WPM</div><div class="lbl">Nutq tezligi</div></div>
         </div>
-        <div style="font-size:13px;color:var(--text-secondary);margin-top:6px;">📊 ${akEsc(paceVerdict)}</div>
+        <div style="font-size:13px;color:var(--text-secondary);margin-top:6px;">📊 ${cueSilent ? "0% — Nutq aniqlanmadi, qayta gapirib ko'ring." : akEsc(paceVerdict)}</div>
         <div style="margin-top:12px;">
           <audio id="cue-recorded-audio" class="cue-audio-player" controls ${ _oxirgiOvozUrl ? `src="${_oxirgiOvozUrl}"` : 'style="display:none;"' }></audio>
           <div class="uz-v2-row" style="margin-top:6px;">
-            <button type="button" id="spk-own-voice-btn" class="uz-v2-btn uz-v2-btn-primary uz-v2-btn-sm" onclick="uzOvoziniEshit()">🎧 O'z ovozimni qayta eshitish</button>
-            <button type="button" class="uz-v2-btn uz-v2-btn-sm" onclick="cueCardPrepBoshla()">🔁 Qayta topshirish</button>
-            <button type="button" class="uz-v2-btn uz-v2-btn-sm" onclick="cueCardTanla(_CUE_STATE.idx + 1)">Keyingi Cue Card →</button>
+            <button type="button" class="${cueSilent ? 'uz-btn-primary' : 'uz-btn-ghost'}" onclick="cueCardSpeakBoshla()">🔁 Qayta aytish</button>
+            <button type="button" id="spk-own-voice-btn" class="uz-btn-ghost" onclick="uzOvoziniEshit()">🎧 O'z ovozimni eshitish</button>
+            <button type="button" class="${cueSilent ? 'uz-btn-ghost' : 'uz-btn-primary'}" onclick="cueCardTanla(_CUE_STATE.idx + 1)">Keyingi Cue Card →</button>
           </div>
         </div>
       </div>
@@ -22486,32 +22990,44 @@ function ozingniEshitYozishToggle(){
                 const bars = 72;
                 const blockSize = Math.max(1, Math.floor(ch.length / bars));
                 const peaks = [];
-                let maxP = 0.01;
+                let maxP = 0;
+                let sumSqAll = 0;
                 for (let b = 0; b < bars; b++) {
                   let sum = 0;
                   const s0 = b * blockSize;
                   for (let j = 0; j < blockSize && (s0 + j) < ch.length; j++) {
-                    sum += Math.abs(ch[s0 + j]);
+                    const v = ch[s0 + j];
+                    sum += Math.abs(v);
+                    sumSqAll += v * v;
                   }
                   const avg = sum / blockSize;
                   if (avg > maxP) maxP = avg;
                   peaks.push(avg);
                 }
-                _OE_STATE.userPeaks = peaks.map(v => Number(Math.max(0.06, Math.min(0.98, v / maxP)).toFixed(3)));
-                _OE_STATE.userDuration = Number(audioBuf.duration.toFixed(1)) || durSec;
+                const globalRms = ch.length ? Math.sqrt(sumSqAll / ch.length) : 0;
+                const isSilentRec = (maxP < _SPK_SILENCE_RMS_THRESHOLD && globalRms < _SPK_SILENCE_RMS_THRESHOLD);
                 try { decCtx.close(); } catch(e){}
-                xpQoshish(6, 'speaking');
-                streakYangilash();
+                if (isSilentRec) {
+                  _OE_STATE.userPeaks = peaks.map(() => 0.05);
+                  _OE_STATE.errMsg = _SPK_SILENCE_WARNING;
+                  ovozEfekt('xato');
+                } else {
+                  const normDen = Math.max(0.02, maxP);
+                  _OE_STATE.userPeaks = peaks.map(v => Number(Math.max(0.06, Math.min(0.98, v / normDen)).toFixed(3)));
+                  _OE_STATE.userDuration = Number(audioBuf.duration.toFixed(1)) || durSec;
+                  _OE_STATE.errMsg = '';
+                  xpQoshish(6, 'speaking');
+                  streakYangilash();
+                }
                 ozingniEshitRender();
               }).catch(() => {
                 try { decCtx.close(); } catch(e){}
-                if (!_OE_STATE.userPeaks.length) _OE_STATE.userPeaks = _oeBuildRefEnvelope('sample recording ok', 72).peaks;
-                xpQoshish(6, 'speaking');
+                _OE_STATE.errMsg = _SPK_SILENCE_WARNING;
                 ozingniEshitRender();
               });
             }).catch(() => { ozingniEshitRender(); });
           } else {
-            xpQoshish(6, 'speaking');
+            _OE_STATE.errMsg = _SPK_SILENCE_WARNING;
             ozingniEshitRender();
           }
         } else {
